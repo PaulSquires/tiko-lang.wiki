@@ -2,16 +2,12 @@
 
 # BitWidth
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 How many bits are needed to represent the value.
 
 ## Syntax
 
 ```freebasic
-BitWidth( byval x as T ) as long
+BitWidth( byval x as T ) as int32
 ```
 
 ## Notes
@@ -23,22 +19,22 @@ BitWidth( byval x as T ) as long
 ## Examples
 
 ```freebasic
-#include once "fb/mathint.bi"
+#import "std/numeric"
 using FB
 
-dim as ulong x = 8
+dim as uint32 x = 8
 print BitWidth( x )          '' 4 -- 1000 needs four bits
 
-dim as ulong y = 7
+dim as uint32 y = 7
 print BitWidth( y )          '' 3 -- 111 needs three
 
-dim as ulong zero_ = 0
+dim as uint32 zero_ = 0
 print BitWidth( zero_ )      '' 0 -- zero needs none
 ```
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

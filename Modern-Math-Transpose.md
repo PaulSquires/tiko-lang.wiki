@@ -2,10 +2,6 @@
 
 # Transpose
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 A matrix with its rows and columns exchanged.
 
 ## Syntax
@@ -23,11 +19,11 @@ Transpose( byref a as Mat4 ) as Mat4
 ## Examples
 
 ```freebasic
-#include once "fb/vector.bi"
+#import "std/numeric"
 using FB
 
 dim as Mat4 m
-for i as long = 0 to 15
+for i as int32 = 0 to 15
     m.m( i ) = i
 next
 
@@ -40,7 +36,7 @@ print Transpose( t ).m( 1 )  '' 1
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

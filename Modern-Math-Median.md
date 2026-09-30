@@ -2,16 +2,12 @@
 
 # Median
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The middle value, or the mean of the two middle values.
 
 ## Syntax
 
 ```freebasic
-Median( a( ) as T ) as double
+Median( a( ) as T ) as float64
 ```
 
 ## Notes
@@ -23,22 +19,22 @@ Median( a( ) as T ) as double
 ## Examples
 
 ```freebasic
-#include once "fb/stats.bi"
+#import "std/numeric"
 using FB
 
-dim as double a( 0 to 4 ) = { 2.0, 4.0, 4.0, 4.0, 6.0 }
+dim as float64 a( 0 to 4 ) = { 2.0, 4.0, 4.0, 4.0, 6.0 }
 
 print Median( a( ) )         '' 4
 
 '' One absurd value moves the mean and leaves the median alone
-dim as double b( 0 to 4 ) = { 2.0, 4.0, 4.0, 4.0, 1e9 }
+dim as float64 b( 0 to 4 ) = { 2.0, 4.0, 4.0, 4.0, 1e9 }
 print Median( b( ) )         '' 4
 print Mean( b( ) ) > 1e8     '' -1 (true)
 ```
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

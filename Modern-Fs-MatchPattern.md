@@ -2,10 +2,6 @@
 
 # MatchPattern
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Filesystem Library](Category-Filesystem), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 boolean. PURE -- no syscalls.
 
 ## Syntax
@@ -21,25 +17,25 @@ MatchPattern( s, pattern )
 ## Examples
 
 ```freebasic
-#include once "fb/filesystem.bi"
+#import "std/fs"
 using FB
 
 '' PURE -- no syscalls. It matches TEXT against a glob, and never asks
 '' whether anything exists.
-print MatchPattern( "main.bas", "*.bas" )          '' true
-print MatchPattern( "main.bi", "*.bas" )           '' false
+print MatchPattern( "main.tiko", "*.tiko" )          '' true
+print MatchPattern( "main.ti", "*.tiko" )           '' false
 
 '' ? is one character, [] is a set
-print MatchPattern( "a1.bas", "a?.bas" )           '' true
-print MatchPattern( "a1.bas", "a[0-9].bas" )       '' true
+print MatchPattern( "a1.tiko", "a?.tiko" )           '' true
+print MatchPattern( "a1.tiko", "a[0-9].tiko" )       '' true
 
 '' Case follows the grammar, so this is true on Windows
-print MatchPattern( "MAIN.BAS", "*.bas" )
+print MatchPattern( "MAIN.TIKO", "*.tiko" )
 ```
 
 ---
 
-**Library:** [Filesystem Library](Category-Filesystem) ✨  
+**Library:** [Filesystem Library](Category-Filesystem)  
 **Category:** [Filesystem](Category-Filesystem)  
 **Documented under:** Glob  
-**Source:** `docs/filesystem/filesystem.txt` in the tiko-lang repository.
+**Source:** `docs/filesystem/filesystem.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

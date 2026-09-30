@@ -2,10 +2,6 @@
 
 # LoanPrincipalBetween
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Finance](Category-Finance), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -15,7 +11,7 @@ LoanPrincipalBetween( loanTerms, fromPeriod, toPeriod )
 ## Examples
 
 ```freebasic
-#include once "fb/finance.bi"
+#import "std/money"
 using FB
 
 '' Principal retired across a range -- including any extra payments made
@@ -36,7 +32,7 @@ print laterIsMore                        '' true
 
 ---
 
-**Library:** [Finance](Category-Finance) ✨  
+**Library:** [Finance](Category-Finance)  
 **Category:** [Finance](Category-Finance)  
 **Documented under:** Nothing Becomes A Keyword  
-**Source:** `src/inc/fb/finloan.bi` in the tiko-lang repository.
+**Source:** `src/inc/fb/finloan.bi` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

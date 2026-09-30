@@ -2,18 +2,14 @@
 
 # Terminal TUI Library
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang category.** Everything below is new in tiko-lang and is not part of stock FreeBASIC 1.20.0.
-
-> 📘 **Working examples:** [hello.bas](Modern-Tui-Example-Hello) ✨ · [form.bas](Modern-Tui-Example-Form) ✨ · [dashboard.bas](Modern-Tui-Example-Dashboard) ✨ — complete programs, in `docs/tui/examples/` in the tiko-lang repository.
+> 📘 **Working examples:** [hello.tiko](Modern-Tui-Example-Hello) · [form.tiko](Modern-Tui-Example-Form) · [dashboard.tiko](Modern-Tui-Example-Dashboard) — complete programs, in `docs/tui/examples/` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 ```freebasic
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 type HelloApp extends TuiApp
-    as long presses
+    as int32 presses
     declare function Init( ) as TuiCmd override
     declare function Update( byref e as TuiEvent ) as TuiCmd override
     declare sub View( byref f as TuiFrame ) override
@@ -56,12 +52,12 @@ It ships ALONGSIDE the legacy console and changes none of it. SCREEN, LOCATE, CO
 
 LIBRARY ONLY. Every line is FreeBASIC. No compiler change, no new runtime C -- the terminal is driven by declaring Win32 and libc entry points from FB.
 
-TARGETS: win64 and linux-x86_64. Those are the two platforms tiko-lang supports; 32-bit was dropped upstream.
+TARGETS: tiko's three, all x86-64 -- win64-msvc (the default on Windows), win64 and linux-x86_64. There is no 32-bit target.
 
 ## What You Get
 
 ```freebasic
-A CELL GRID that is double-buffered and DIFFED, so an unchanged frame
+A CELL GRID that is float64-buffered and DIFFED, so an unchanged frame
   costs zero bytes and a changed one costs only what changed.
 24-BIT COLOUR with an automatic downgrade ladder -- truecolour, 256,
   ANSI-16 or mono, chosen from what the terminal actually reports.
@@ -87,12 +83,12 @@ And one thing you do not get, which is worth knowing before you start: there is 
 Working programs, not sketches. They live in examples/ next to this file:
 
 ```freebasic
-examples/hello.bas       the smallest complete program -- one box, one
+examples/hello.tiko       the smallest complete program -- one box, one
                          keypress counter, a clean exit
-examples/form.bas        focus traversal across text inputs, a checkbox,
+examples/form.tiko        focus traversal across text inputs, a checkbox,
                          a radio group and a select, with a confirm
                          dialog on submit
-examples/dashboard.bas   the btop-style screen this module was measured
+examples/dashboard.tiko   the btop-style screen this module was measured
                          against: braille history plots, gradient meters,
                          a scrolling process table with a scrollbar, a
                          status bar, mouse support and a 250 ms tick
@@ -101,13 +97,14 @@ examples/dashboard.bas   the btop-style screen this module was measured
 Build and run:
 
 ```freebasic
-fbc64 -i <tiko-lang>/src/inc examples/hello.bas        ' win64
-fbc examples/hello.bas                                  ' linux-x86_64
+tiko examples/hello.tiko        ' win64-msvc on Windows, linux-x86_64 on Linux
 ```
 
-With a toolchain install, the -i is unnecessary on both. Run them from a REAL TERMINAL -- redirected output is rejected with an honest error rather than a dashboard drawn into a pipe.
+With a packaged toolchain no -i and no -p are needed: the headers and the runtime are in it. Run them from a REAL TERMINAL -- redirected output is rejected with an honest error rather than a dashboard drawn into a pipe.
 
-Read dashboard.bas if you read only one. Everything in this document appears in it.
+tiko builds all three with no diagnostics for win64-msvc and win64, and compiles them for linux-x86_64 with `-c` -- measured 2026-09-24 at origin/master 50c71751; they were built, not run, because they need a real terminal. fbc builds all three.
+
+Read dashboard.tiko if you read only one. Everything in this document appears in it.
 
 ## The Immediate-Mode Bargain
 
@@ -131,7 +128,7 @@ WIDGETS THAT HOLD FOCUS OR EDITING STATE MUST OUTLIVE THE FRAME.
 
 A TuiParagraph can be a local because nothing points at it afterwards. A TuiTextInput cannot: the focus ring holds a TuiWidget PTR, and a local dies at END SUB. Make focusable widgets FIELDS OF YOUR APP.
 
-This is not a hypothetical. examples/form.bas was written with its inputs as locals and could not Tab to any of them; it is defect 2 in the docset README.
+This is not a hypothetical. examples/form.tiko was written with its inputs as locals and could not Tab to any of them; it is defect 2 in the docset README.
 
 ```freebasic
 type FormApp extends TuiApp
@@ -273,7 +270,7 @@ THE MOUSE IS OPT-IN, and this catches people. A program that never asks will nev
 
 ```freebasic
 dim as TuiTermOptions opts = TuiTermOptionsDefault( )
-opts.mouse = TRUE                '' examples/dashboard.bas does exactly this
+opts.mouse = TRUE                '' examples/dashboard.tiko does exactly this
 TuiRun( app, opts )
 ```
 
@@ -305,7 +302,7 @@ ON WINDOWS, two settings are not optional and are handled for you:
 SetConsoleOutputCP( 65001 ). Render( ) emits UTF-8 and Flush( ) sends it
 with WriteFile, which the console decodes in its OUTPUT code page -- 437 or
 1252 by default. Without this every non-ASCII glyph is mojibake, one cell
-per UTF-8 byte.
+per UTF-8 int8.
 
 ENABLE_QUICK_EDIT_MODE cleared, ENABLE_EXTENDED_FLAGS set. QuickEdit is on
 by default in most Windows consoles and CONSUMES EVERY MOUSE EVENT for text
@@ -473,7 +470,7 @@ TuiSplitV( area, cs )       stacked
 TuiSolve( total, cs )       the raw sizes, if you want them yourself
 ```
 
-Nest freely -- splitting a result again is how dashboard.bas builds its two-column screen with three stacked panels on the left.
+Nest freely -- splitting a result again is how dashboard.tiko builds its two-column screen with three stacked panels on the left.
 
 ```freebasic
 TuiPad( r, margin )         shrink by a margin
@@ -665,11 +662,11 @@ box.Render( f, area )                '' invisible
 print st.text                        '' read the value straight out
 ```
 
-EVERY FORM WIDGET POINTS AT YOUR STORAGE, and the shape varies by what it holds. TuiTextInput, TuiTextArea, TuiSelect take a .state pointer; TuiCheckbox takes a `boolean ptr checked` and TuiRadioGroup a `long ptr selected`, because their whole state is one value:
+EVERY FORM WIDGET POINTS AT YOUR STORAGE, and the shape varies by what it holds. TuiTextInput, TuiTextArea, TuiSelect take a .state pointer; TuiCheckbox takes a `boolean ptr checked` and TuiRadioGroup a `int32 ptr selected`, because their whole state is one value:
 
 ```freebasic
 dim as boolean agreed
-dim as long choice
+dim as int32 choice
 
 chk.label = "I agree" : chk.checked = @agreed
 rg.options.Push( "one" ) : rg.options.Push( "two" )
@@ -710,7 +707,7 @@ sb.Add( " q quit ", th.danger, TUIALIGN_LEFT )
 sb.Add( "3/24 ", th.accent, TUIALIGN_RIGHT )      '' hard against the edge
 
 tree.Add( "src", 0, TRUE, 1 )        '' label, depth, hasChildren, userId
-tree.Add( "main.bas", 1, FALSE, 2 )
+tree.Add( "main.tiko", 1, FALSE, 2 )
 tree.state = @treeState
 ```
 
@@ -733,14 +730,14 @@ The braille block uses the HISTORICAL dot order, which is not raster order -- U+
 
 ```freebasic
 TuiGraph        one or more series, braille / block / bar, auto-scaled
-TuiSparkline    a single row of block characters
+TuiSparkline    a float32 row of block characters
 TuiBarChart     labelled bars, horizontal or vertical
 TuiMeter        a gradient bar with optional partial-cell precision
 
 g.graphKind = TUIGRAPH_BRAILLE
 g.autoScale = FALSE : g.minY = 0 : g.maxY = 100
 dim as TuiSeries s
-for i as long = 0 to 199 : s.data.Push( SomeValue( i ) ) : next
+for i as int32 = 0 to 199 : s.data.Push( SomeValue( i ) ) : next
 s.color = TuiRgb( 120, 220, 160 )
 g.series.Push( s )
 g.Render( f, area )
@@ -755,7 +752,7 @@ THE RIGHTMOST SAMPLE IS THE NEWEST. A history plot pushes and drops from the fro
 
 ## Performance
 
-Measured with src/contrib/tui/bench.bas at 200x50 -- 10,000 cells, a braille graph and fifty gradient meters, sixty frames:
+Measured with fbc's build of the module's bench program at 200x50 -- 10,000 cells, a braille graph and fifty gradient meters, sixty frames:
 
 ```freebasic
 win64            1.21 ms per frame
@@ -766,6 +763,8 @@ unchanged frame  0 bytes, always
 Of that, View( ) building the frame is about 1.17 ms and Render( ) diffing and encoding about 0.44 ms -- the 10,000-cell compare is roughly a quarter of a frame. Cheap in absolute terms; not free.
 
 The byte counts are IDENTICAL on both platforms for the same input, which is a stronger determinism check than any single-platform test.
+
+tiko builds and runs the same bench program (measured 2026-09-24 at origin/master 50c71751, win64-msvc, default options on both sides). Its build writes the same bytes as fbc's -- 833,656 over the sixty changing frames, none over sixty unchanged ones -- and on the machine that measured both it took about 4.2 ms per changing frame where fbc's build took about 2.7 ms.
 
 ## Testing Your Own Application
 
@@ -888,30 +887,15 @@ An RFC is not allowed to be quietly diverged from. When behaviour changes, the R
 
 ## Tests
 
-```freebasic
-src/tests/tui/tuicore_.bas       geometry, colour, style, the ladder
-src/tests/tui/tuiterm_.bas       enter/leave sequences, the Windows mode word
-src/tests/tui/tuibuffer_.bas     cells, the diff, wide-glyph handling
-src/tests/tui/tuiinput_.bas      the VT grammar, table-driven
-src/tests/tui/tuiwidth_.bas      the width table against generated data
-src/tests/tui/tuilayout_.bas     the solver, exhaustively
-src/tests/tui/tuiwidget_.bas     the protocol, focus, the RFC-0007 gates
-src/tests/tui/tuidraw_.bas       all 256 braille patterns, meter glyphs
-src/tests/tui/tuiform_.bas       editing, selection, focus styling
-src/tests/tui/tuiapp_.bas        commands, purity, the performance floor
-
-make -f unit-tests.mk DIRLIST=tui
-```
-
-5,280 asserts over 131 tests on win64; 5,225 over 129 on linux-x86_64, where two of the tests are win32-only. Both figures are from the ordinary unit-tests gate, not a separate harness.
+The suites are fbc's fbcunit suites for this module, written against fbc; they are not part of tiko-lang. Built by both compilers and the results compared (suiterun, measured 2026-09-24 at origin/master 50c71751), all 10 match fbc's. tiko's own suite pins the fix that made the module build at all: tests/diagnostics/override-unused-generic.test.
 
 ## Examples
 
-Three complete, working programs, in `docs/tui/examples/` in the tiko-lang repository. Each builds clean at `-w all` on win64 and linux-x86_64.
+Three complete, working programs, in `docs/tui/examples/` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern). fbc builds each clean at `-w all`. tiko builds all three with no diagnostics for win64-msvc and win64, and compiles them for linux-x86_64 with `-c` (measured 2026-09-24 at origin/master 50c71751; built, not run: they need a real terminal).
 
-- [hello.bas](Modern-Tui-Example-Hello) ✨ — the smallest complete program: one box, a keypress counter, a clean exit.
-- [form.bas](Modern-Tui-Example-Form) ✨ — focus traversal across text inputs, a checkbox, a radio group and a select, with a confirm dialog on submit.
-- [dashboard.bas](Modern-Tui-Example-Dashboard) ✨ — the btop-style screen this module was measured against: braille history plots, gradient meters, a scrolling process table, mouse support and a 250 ms tick.
+- [hello.tiko](Modern-Tui-Example-Hello) — the smallest complete program: one box, a keypress counter, a clean exit.
+- [form.tiko](Modern-Tui-Example-Form) — focus traversal across text inputs, a checkbox, a radio group and a select, with a confirm dialog on submit.
+- [dashboard.tiko](Modern-Tui-Example-Dashboard) — the btop-style screen this module was measured against: braille history plots, gradient meters, a scrolling process table, mouse support and a 250 ms tick.
 
 ## Dialects
 
@@ -925,7 +909,7 @@ One page per entry, 253 in all:
 
 ---
 
-**Source:** `docs/tui/tui.txt` in the tiko-lang repository.
+**Source:** `docs/tui/tui.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

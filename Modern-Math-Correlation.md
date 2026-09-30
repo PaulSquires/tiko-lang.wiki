@@ -2,16 +2,12 @@
 
 # Correlation
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The Pearson correlation coefficient: covariance normalised to [-1, 1].
 
 ## Syntax
 
 ```freebasic
-Correlation( x( ) as T, y( ) as T ) as double
+Correlation( x( ) as T, y( ) as T ) as float64
 ```
 
 ## Notes
@@ -24,22 +20,22 @@ Correlation( x( ) as T, y( ) as T ) as double
 ## Examples
 
 ```freebasic
-#include once "fb/stats.bi"
+#import "std/numeric"
 using FB
 
-dim as double x( 0 to 4 ) = { 1.0, 2.0, 3.0, 4.0, 5.0 }
-dim as double y( 0 to 4 ) = { 2.0, 4.0, 6.0, 8.0, 10.0 }
+dim as float64 x( 0 to 4 ) = { 1.0, 2.0, 3.0, 4.0, 5.0 }
+dim as float64 y( 0 to 4 ) = { 2.0, 4.0, 6.0, 8.0, 10.0 }
 
 print Correlation( x( ), y( ) )               '' 0.9999999999999998 --
                              '' a perfect line, to within one rounding
 
-dim as double down( 0 to 4 ) = { 10.0, 8.0, 6.0, 4.0, 2.0 }
+dim as float64 down( 0 to 4 ) = { 10.0, 8.0, 6.0, 4.0, 2.0 }
 print Correlation( x( ), down( ) )            '' -0.9999999999999998
 ```
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

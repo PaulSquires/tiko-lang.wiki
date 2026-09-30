@@ -2,16 +2,12 @@
 
 # Percentile
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The value below which the given fraction of the data falls.
 
 ## Syntax
 
 ```freebasic
-Percentile( a( ) as T, byval p as double ) as double
+Percentile( a( ) as T, byval p as float64 ) as float64
 ```
 
 ## Notes
@@ -24,10 +20,10 @@ Percentile( a( ) as T, byval p as double ) as double
 ## Examples
 
 ```freebasic
-#include once "fb/stats.bi"
+#import "std/numeric"
 using FB
 
-dim as double a( 0 to 4 ) = { 2.0, 4.0, 4.0, 4.0, 6.0 }
+dim as float64 a( 0 to 4 ) = { 2.0, 4.0, 4.0, 4.0, 6.0 }
 
 print Percentile( a( ), 50.0 )   '' 4 -- the median
 print Percentile( a( ), 0.0 )    '' 2 -- the minimum
@@ -41,7 +37,7 @@ print Percentile( a( ), 0.5 )    '' 2.04
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

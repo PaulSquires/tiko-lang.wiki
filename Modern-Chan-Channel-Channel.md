@@ -2,10 +2,6 @@
 
 # Channel
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Goroutines and Channels](Category-Goroutines-and-Channels), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 A typed, thread-safe queue: Go's `hchan`, transliterated.
 
 ## Syntax
@@ -25,30 +21,30 @@ Channel( of T )( [ capacity ] )
 ## Examples
 
 ```freebasic
-#include once "fb/channel.bi"
+#import "std/tasks"
 using FB
 
-dim ch as Channel( of long ) = Channel( of long )( 4 )
+dim ch as Channel( of int32 ) = Channel( of int32 )( 4 )
 
 print ch.Capacity( )         '' 4
 print ch.IsNil( )            '' false -- constructed, not default
 
-dim as long v = 42
+dim as int32 v = 42
 ch.TrySend( v )
 print ch.Count( )            '' 1
 
-dim as long got
+dim as int32 got
 ch.TryReceive( got )
 print got                    '' 42
 
 '' A DEFAULT-CONSTRUCTED channel is nil, and blocks forever if used
-dim nilch as Channel( of long )
+dim nilch as Channel( of int32 )
 print nilch.IsNil( )         '' true
 ```
 
 ---
 
-**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels) ✨  
+**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Category:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Documented under:** Members  
-**Source:** `docs/goroutines/goroutines.txt` in the tiko-lang repository.
+**Source:** `docs/goroutines/goroutines.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

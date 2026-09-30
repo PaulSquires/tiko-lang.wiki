@@ -2,10 +2,6 @@
 
 # DepreciationMethod
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Finance](Category-Finance), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -15,7 +11,7 @@ DEPRECIATION_STRAIGHT_LINE  DEPRECIATION_DECLINING_BALANCE  DEPRECIATION_DOUBLE_
 ## Examples
 
 ```freebasic
-#include once "fb/finance.bi"
+#import "std/money"
 using FB
 
 '' Six methods.  The first-period expense is the quickest way to see how
@@ -34,7 +30,7 @@ print DepreciationScheduleOf( t, DEPRECIATION_UNITS_OF_PRODUCTION ).IsOk( )   ''
 
 ---
 
-**Library:** [Finance](Category-Finance) ✨  
+**Library:** [Finance](Category-Finance)  
 **Category:** [Finance](Category-Finance)  
 **Documented under:** Nothing Becomes A Keyword  
-**Source:** `src/inc/fb/findeprec.bi` in the tiko-lang repository.
+**Source:** `src/inc/fb/findeprec.bi` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

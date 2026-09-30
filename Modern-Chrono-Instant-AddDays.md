@@ -2,10 +2,6 @@
 
 # Instant.AddDays
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Chrono Date and Time](Category-Date-and-Time-Chrono), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -15,7 +11,7 @@ Instant.AddDays
 ## Examples
 
 ```freebasic
-#include once "fb/chrono.bi"
+#import "std/chrono"
 using FB
 
 '' EXACT arithmetic -- 86400 seconds per day, and the argument is a
@@ -31,7 +27,7 @@ print d.AddDays( -13 ).ToIsoString( )            '' 2026-07-31T14:30:05.1230000
 
 ---
 
-**Library:** [Chrono Date and Time](Category-Date-and-Time-Chrono) ✨  
+**Library:** [Chrono Date and Time](Category-Date-and-Time-Chrono)  
 **Category:** [Date and Time (Chrono)](Category-Date-and-Time-Chrono)  
 **Documented under:** The Members  
-**Source:** `docs/datetime/datetime.txt` in the tiko-lang repository.
+**Source:** `docs/datetime/datetime.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

@@ -2,14 +2,10 @@
 
 # TuiRgbTo16
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Terminal TUI Library](Category-Terminal-TUI-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
-TuiRgbTo16( byval r as long, byval g as long, byval b as long ) as ubyte
+TuiRgbTo16( byval r as int32, byval g as int32, byval b as int32 ) as uint8
 ```
 
 ## Description
@@ -19,7 +15,7 @@ The nearest of the sixteen classic colours, bright forms included.
 ## Example
 
 ```freebasic
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 print TuiRgbTo16( 255, 0, 0 )          '' 9  -- bright red
@@ -34,11 +30,11 @@ print TuiRgbTo16( 90, 0, 0 )           '' 0  -- BLACK. A dark red is closer
 
 ---
 
-**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library) ✨  
+**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Category:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Documented under:** Colour and Style  
-**Working examples:** [hello.bas](Modern-Tui-Example-Hello) · [form.bas](Modern-Tui-Example-Form) · [dashboard.bas](Modern-Tui-Example-Dashboard)  
-**Source:** `docs/tui/tui.txt` in the tiko-lang repository.
+**Working examples:** [hello.tiko](Modern-Tui-Example-Hello) · [form.tiko](Modern-Tui-Example-Form) · [dashboard.tiko](Modern-Tui-Example-Dashboard)  
+**Source:** `docs/tui/tui.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

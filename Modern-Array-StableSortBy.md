@@ -2,10 +2,6 @@
 
 # StableSortBy
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Array Container](Category-Array), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -15,13 +11,12 @@ StableSortBy( a, less )
 ## Examples
 
 ```freebasic
-#include once "fb/array.bi"
-#include once "fb/sort.bi"
+#import "std/containers"
 using FB
 
 type Rec
-    as string surname
-    as long   seq
+    as ustring surname
+    as int32   seq
 end type
 
 dim v as Array( of Rec )
@@ -35,7 +30,7 @@ StableSortBy( v, function( byref x as Rec, byref y as Rec ) as boolean
     return x.surname < y.surname
 end function )
 
-for i as long = 0 to v.Count - 1
+for i as int32 = 0 to v.Count - 1
     print v[ i ].surname & " " & v[ i ].seq
 next                     '' hopper 2 / lovelace 1 / lovelace 3
 
@@ -45,7 +40,7 @@ next                     '' hopper 2 / lovelace 1 / lovelace 3
 
 ---
 
-**Library:** [Array Container](Category-Array) ✨  
+**Library:** [Array Container](Category-Array)  
 **Category:** [Array](Category-Array)  
 **Documented under:** Sorting  
-**Source:** `docs/array/array.txt` in the tiko-lang repository.
+**Source:** `docs/array/array.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

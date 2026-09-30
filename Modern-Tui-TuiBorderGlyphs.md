@@ -2,10 +2,6 @@
 
 # TuiBorderGlyphs
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Terminal TUI Library](Category-Terminal-TUI-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -19,14 +15,14 @@ The glyph set for a border kind. Use TUIBORDER_ASCII when TuiCaps reports the te
 ## Example
 
 ```freebasic
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 print TuiBorderGlyphs( TUIBORDER_ASCII ).h        '' -
 print TuiBorderGlyphs( TUIBORDER_DOUBLE ).h <> "-" '' -1 (true)
 
 dim as TuiTerminal term
-dim as ubyte k = iif( term.DetectCaps( ).unicode, _
+dim as uint8 k = iif( term.DetectCaps( ).unicode, _
                       TUIBORDER_ROUNDED, TUIBORDER_ASCII )
 ```
 
@@ -36,11 +32,11 @@ dim as ubyte k = iif( term.DetectCaps( ).unicode, _
 
 ---
 
-**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library) ✨  
+**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Category:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Documented under:** Core Widgets  
-**Working examples:** [hello.bas](Modern-Tui-Example-Hello) · [form.bas](Modern-Tui-Example-Form) · [dashboard.bas](Modern-Tui-Example-Dashboard)  
-**Source:** `docs/tui/tui.txt` in the tiko-lang repository.
+**Working examples:** [hello.tiko](Modern-Tui-Example-Hello) · [form.tiko](Modern-Tui-Example-Form) · [dashboard.tiko](Modern-Tui-Example-Dashboard)  
+**Source:** `docs/tui/tui.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

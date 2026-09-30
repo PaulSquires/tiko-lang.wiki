@@ -2,16 +2,12 @@
 
 # Length
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The length of a vector.
 
 ## Syntax
 
 ```freebasic
-Length( byref a as Vec3 ) as single
+Length( byref a as Vec3 ) as float32
 ```
 
 ## Notes
@@ -23,7 +19,7 @@ Length( byref a as Vec3 ) as single
 ## Examples
 
 ```freebasic
-#include once "fb/vector.bi"
+#import "std/numeric"
 using FB
 
 dim as Vec3 v = type<Vec3>( 3, 4, 0 )
@@ -36,7 +32,7 @@ print LengthSquared( v ) > LengthSquared( w ) '' -1 (true)
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

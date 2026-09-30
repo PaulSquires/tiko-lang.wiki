@@ -2,16 +2,12 @@
 
 # Count
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Goroutines and Channels](Category-Goroutines-and-Channels), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 How many values are currently buffered.
 
 ## Syntax
 
 ```freebasic
-Count( ) as long
+Count( ) as int32
 ```
 
 ## Notes
@@ -23,25 +19,25 @@ Count( ) as long
 ## Examples
 
 ```freebasic
-#include once "fb/channel.bi"
+#import "std/tasks"
 using FB
 
-dim ch as Channel( of long ) = Channel( of long )( 4 )
+dim ch as Channel( of int32 ) = Channel( of int32 )( 4 )
 print ch.Count( )            '' 0
 
-dim as long v = 1
+dim as int32 v = 1
 ch.Send( v )
 print ch.Count( )            '' 1
 
 '' A rendezvous channel never buffers, so its Count stays 0
-dim r as Channel( of long ) = Channel( of long )( 0 )
+dim r as Channel( of int32 ) = Channel( of int32 )( 0 )
 print r.Capacity( )          '' 0
 print r.Count( )             '' 0
 ```
 
 ---
 
-**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels) ✨  
+**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Category:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Documented under:** Members  
-**Source:** `docs/goroutines/goroutines.txt` in the tiko-lang repository.
+**Source:** `docs/goroutines/goroutines.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

@@ -2,16 +2,12 @@
 
 # CNthRoot
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The k-th of the n n-th roots.
 
 ## Syntax
 
 ```freebasic
-CNthRoot( byref z as Complex, byval n as long, byval k as long = 0 ) as Complex
+CNthRoot( byref z as Complex, byval n as int32, byval k as int32 = 0 ) as Complex
 ```
 
 ## Notes
@@ -24,7 +20,7 @@ CNthRoot( byref z as Complex, byval n as long, byval k as long = 0 ) as Complex
 ## Examples
 
 ```freebasic
-#include once "fb/complex.bi"
+#import "std/numeric"
 using FB
 
 dim as Complex z = CSet( 3, 4 )
@@ -37,7 +33,7 @@ print CIsNaN( CNthRoot( z, 0, 0 ) )     '' true
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

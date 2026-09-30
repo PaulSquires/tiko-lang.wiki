@@ -2,10 +2,6 @@
 
 # IPow
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 EXACT -- IPow( 3LL, 38LL ) = 1350851717672992089
 
 ## Syntax
@@ -21,11 +17,11 @@ IPow( base, exp )
 ## Examples
 
 ```freebasic
-#include once "fb/mathint.bi"
+#import "std/numeric"
 using FB
 
 '' INTEGER power by squaring -- exact, with no trip through double
-dim as longint b = 2, e = 10
+dim as int64 b = 2, e = 10
 print IPow( b, e )           '' 1024
 
 '' `2 ^ 10` goes through floating point and comes back as a double, so
@@ -35,7 +31,7 @@ print IPow( b, e )           '' 1024
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Nothing Becomes A Keyword  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

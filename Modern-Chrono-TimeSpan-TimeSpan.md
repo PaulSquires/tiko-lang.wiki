@@ -2,10 +2,6 @@
 
 # TimeSpan.TimeSpan
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Chrono Date and Time](Category-Date-and-Time-Chrono), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 zero
 
 ## Syntax
@@ -24,7 +20,7 @@ TimeSpan( d, h, mi, s, ms )
 ## Examples
 
 ```freebasic
-#include once "fb/chrono.bi"
+#import "std/chrono"
 using FB
 
 '' A FIXED duration -- an exact count of 100 ns ticks. Signed, so
@@ -43,7 +39,7 @@ print c.TotalHours           '' 1
 
 ---
 
-**Library:** [Chrono Date and Time](Category-Date-and-Time-Chrono) ✨  
+**Library:** [Chrono Date and Time](Category-Date-and-Time-Chrono)  
 **Category:** [Date and Time (Chrono)](Category-Date-and-Time-Chrono)  
 **Documented under:** The Members  
-**Source:** `docs/datetime/datetime.txt` in the tiko-lang repository.
+**Source:** `docs/datetime/datetime.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

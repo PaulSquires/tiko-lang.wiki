@@ -2,23 +2,19 @@
 
 # Capacity
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Map](Category-Map), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
-Capacity( ) as long
+Capacity( ) as int32
 ```
 
 ## Examples
 
 ```freebasic
-#include once "fb/map.bi"
+#import "std/containers"
 using FB
 
-dim ages as Map( of string, integer )
+dim ages as Map( of ustring, integer )
 print ages.Capacity              '' 0 -- nothing allocated yet
 
 ages.Put( "ada", 36 )
@@ -34,7 +30,7 @@ print ages.Count & " of " & ages.Capacity    '' 8 of 16
 
 ---
 
-**Library:** [Map](Category-Map) ✨  
+**Library:** [Map](Category-Map)  
 **Category:** [Map](Category-Map)  
 **Documented under:** Members  
-**Source:** `docs/map/map.txt` in the tiko-lang repository.
+**Source:** `docs/map/map.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

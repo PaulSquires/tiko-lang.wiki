@@ -2,10 +2,6 @@
 
 # Total
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Finance](Category-Finance), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The accumulated total, as a Currency.
 
 ## Syntax
@@ -23,12 +19,12 @@ CurrencyAccum.Total( ) as Currency
 ## Examples
 
 ```freebasic
-#include once "fb/currency.bi"
+#import "std/money"
 using FB
 
 dim acc as CurrencyAccum
 
-for i as long = 1 to 3
+for i as int32 = 1 to 3
     acc.Add( CurrencyFromDouble( 0.1 ) )
 next
 
@@ -41,7 +37,7 @@ print acc.Total( ).ToString( )                '' 0.3000
 
 ---
 
-**Library:** [Finance](Category-Finance) ✨  
+**Library:** [Finance](Category-Finance)  
 **Category:** [Finance](Category-Finance)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

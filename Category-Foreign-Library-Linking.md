@@ -2,11 +2,7 @@
 
 # Foreign Library Linking
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang category.** Everything below is new in tiko-lang and is not part of stock FreeBASIC 1.20.0.
-
-> 📘 **Also in this category:** [#foreignlib Tutorial](modern-Foreignlib-tutorial) ✨
+> 📘 **Also in this category:** [#foreignlib Tutorial](modern-Foreignlib-tutorial)
 
 ## Syntax
 
@@ -62,22 +58,21 @@ matches, the error lists every path that was tried.
   whatever it finds first — verified to link a **static** archive, silently,
   while saying `dynamic`. The keyword constrains only a **file** spec, where a
   file of the other kind is an error. See
-  [#cinclude](modern-Cinclude#system-does-not-give-you-a-dynamic-link) ✨ for the
+  [#cinclude](modern-Cinclude#system-does-not-give-you-a-dynamic-link) for the
   detail and for why a real guarantee is not simply a matter of adding a flag.
 - Declaring the same name twice with an identical set is allowed; with a
   different set it is an error.
 - The resolved library and its absolute directory are recorded in the object
   file, so separately compiled modules carry their own link recipe.
-- New to tiko-lang. Not present in FreeBASIC.
 
 ## Working with `#cinclude`
 
-Binding to a C library is **two** jobs. `#foreignlib` does the linkage half — *where is the code?* — and [`#cinclude`](modern-Cinclude) ✨ does the header half: *what are these things?* It hands the library's own `.h` to Clang and turns it into FreeBASIC declarations for the target being built, so the `Declare` above is not written by hand at all.
+Binding to a C library is **two** jobs. `#foreignlib` does the linkage half — *where is the code?* — and [`#cinclude`](modern-Cinclude) does the header half: *what are these things?* It hands the library's own `.h` to Clang and turns it into FreeBASIC declarations for the target being built, so the `Declare` above is not written by hand at all.
 
 Together they let a binding ship **entirely inside your own source tree**:
 
 ```freebasic
-'' mylib/mylib.bi
+'' mylib/mylib.ti
 #pragma once
 
 #cinclude once "mylib.h"                    '' declarations, from the real header
@@ -86,11 +81,11 @@ Together they let a binding ship **entirely inside your own source tree**:
 
 with no `Declare` and no `#ifdef` anywhere in the using code.
 
-> ⚠️ **The two do not resolve paths the same way.** `#foreignlib` resolves its library relative to the **file containing the directive**, which is the whole reason it exists. `#cinclude` does not: the header is resolved by **Clang**, against the compiler's working directory plus any `-cinclude` directories. A vendored header therefore still needs `fbc app.bas -cinclude mylib/vendor` on the command line. See [#cinclude](modern-Cinclude) ✨ for the detail.
+> ⚠️ **The two do not resolve paths the same way.** `#foreignlib` resolves its library relative to the **file containing the directive**, which is the whole reason it exists. `#cinclude` does not: the header is resolved by **Clang**, against the compiler's working directory plus any `-cinclude` directories. A vendored header therefore still needs `tiko app.tiko -cinclude mylib/vendor` on the command line. See [#cinclude](modern-Cinclude) for the detail.
 
 ### See also
 
-- [`#cinclude`](modern-Cinclude) ✨ — the header half of the same job
+- [`#cinclude`](modern-Cinclude) — the header half of the same job
 - [`#inclib`](Inclib)
 - [`#libpath`](Libpath)
 - [Compiler Option: -l](Compiler-Option-L)
@@ -103,14 +98,14 @@ with no `Declare` and no `#ifdef` anywhere in the using code.
 ```freebasic
 '' A binding that ships its own libraries:
 ''
-''     mylib/mylib.bi
+''     mylib/mylib.ti
 ''     mylib/lib/mylib_windows_x86_64.dll.a
 ''     mylib/lib/mylib_linux_x86_64.so
 
 #foreignlib MYLIB dynamic "lib/mylib"
 
 declare function mylib_add cdecl lib MYLIB alias "mylib_add" _
-    ( byval a as long, byval b as long ) as long
+    ( byval a as int32, byval b as int32 ) as int32
 ```
 
 ```freebasic
@@ -122,11 +117,11 @@ declare function mylib_add cdecl lib MYLIB alias "mylib_add" _
 
 ## Pages in this category
 
-[#foreignlib](modern-Foreignlib) ✨ · [#foreignlib Tutorial](modern-Foreignlib-tutorial) ✨
+[#foreignlib](modern-Foreignlib) · [#foreignlib Tutorial](modern-Foreignlib-tutorial)
 
 ---
 
-**Source:** `docs/foreignlib/foreignlib.txt` in the tiko-lang repository.
+**Source:** `docs/foreignlib/foreignlib.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

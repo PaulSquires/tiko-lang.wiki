@@ -2,18 +2,14 @@
 
 # TuiTextInputState
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Terminal TUI Library](Category-Terminal-TUI-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
 type TuiTextInputState
     as ustring text
-    as long cursor      '' CODE UNITS
-    as long selAnchor   '' -1 = no selection
-    as long scrollX     '' COLUMNS
+    as int32 cursor      '' CODE UNITS
+    as int32 selAnchor   '' -1 = no selection
+    as int32 scrollX     '' COLUMNS
 end type
 ```
 
@@ -24,7 +20,7 @@ The editor's state, owned by you. Note the units: `cursor` and `selAnchor` are U
 ## Example
 
 ```freebasic
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 dim as TuiTextInputState st
@@ -42,11 +38,11 @@ print st.text, st.cursor          '' hello 5
 
 ---
 
-**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library) ✨  
+**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Category:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Documented under:** Input Widgets  
-**Working examples:** [hello.bas](Modern-Tui-Example-Hello) · [form.bas](Modern-Tui-Example-Form) · [dashboard.bas](Modern-Tui-Example-Dashboard)  
-**Source:** `docs/tui/tui.txt` in the tiko-lang repository.
+**Working examples:** [hello.tiko](Modern-Tui-Example-Hello) · [form.tiko](Modern-Tui-Example-Form) · [dashboard.tiko](Modern-Tui-Example-Dashboard)  
+**Source:** `docs/tui/tui.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

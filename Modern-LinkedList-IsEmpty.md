@@ -2,10 +2,6 @@
 
 # IsEmpty
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [LinkedList](Category-LinkedList), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -15,13 +11,13 @@ IsEmpty( ) as boolean
 ## Examples
 
 ```freebasic
-#include once "fb/linkedlist.bi"
+#import "std/containers"
 using FB
 
-dim q as LinkedList( of long )
+dim q as LinkedList( of int32 )
 print q.IsEmpty          '' true
 
-dim as long x = 1
+dim as int32 x = 1
 q.PushBack( x )
 print q.IsEmpty          '' false
 
@@ -33,7 +29,7 @@ print q.IsEmpty          '' true
 
 ---
 
-**Library:** [LinkedList](Category-LinkedList) ✨  
+**Library:** [LinkedList](Category-LinkedList)  
 **Category:** [LinkedList](Category-LinkedList)  
 **Documented under:** Members  
-**Source:** `docs/linkedlist/linkedlist.txt` in the tiko-lang repository.
+**Source:** `docs/linkedlist/linkedlist.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

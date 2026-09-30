@@ -2,10 +2,6 @@
 
 # IsClosed
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Goroutines and Channels](Category-Goroutines-and-Channels), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 Whether the channel has been closed.
 
 ## Syntax
@@ -23,13 +19,13 @@ IsClosed( ) as boolean
 ## Examples
 
 ```freebasic
-#include once "fb/channel.bi"
+#import "std/tasks"
 using FB
 
-dim ch as Channel( of long ) = Channel( of long )( 4 )
+dim ch as Channel( of int32 ) = Channel( of int32 )( 4 )
 print ch.IsClosed( )         '' false
 
-dim as long v = 1
+dim as int32 v = 1
 ch.Send( v )
 ch.Close( )
 
@@ -41,7 +37,7 @@ print ch.Count( )            '' 1
 
 ---
 
-**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels) ✨  
+**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Category:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Documented under:** Members  
-**Source:** `docs/goroutines/goroutines.txt` in the tiko-lang repository.
+**Source:** `docs/goroutines/goroutines.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

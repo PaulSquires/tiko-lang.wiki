@@ -2,10 +2,6 @@
 
 # Close
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Goroutines and Channels](Category-Goroutines-and-Channels), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 Declares that no more values will be sent.
 
 ## Syntax
@@ -24,19 +20,19 @@ Close( )
 ## Examples
 
 ```freebasic
-#include once "fb/channel.bi"
+#import "std/tasks"
 using FB
 
-dim ch as Channel( of long ) = Channel( of long )( 4 )
+dim ch as Channel( of int32 ) = Channel( of int32 )( 4 )
 
-dim as long v = 1
+dim as int32 v = 1
 ch.Send( v )
 ch.Close( )
 
 print ch.IsClosed( )         '' true
 
 '' The buffered value is still delivered -- closing does not discard
-dim as long got
+dim as int32 got
 print ch.Receive( got )      '' true
 print got                    '' 1
 print ch.Receive( got )      '' false -- now it is drained
@@ -44,7 +40,7 @@ print ch.Receive( got )      '' false -- now it is drained
 
 ---
 
-**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels) ✨  
+**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Category:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Documented under:** Members  
-**Source:** `docs/goroutines/goroutines.txt` in the tiko-lang repository.
+**Source:** `docs/goroutines/goroutines.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

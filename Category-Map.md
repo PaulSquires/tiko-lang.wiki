@@ -2,22 +2,18 @@
 
 # Map
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang category.** Everything below is new in tiko-lang and is not part of stock FreeBASIC 1.20.0.
-
 ```freebasic
-#include once "fb/map.bi"            ' or "containers.bi" for all four
+#import "std/containers"
 using FB
 
-dim ages as Map( of string, long )
+dim ages as Map( of ustring, int32 )
 
 ages.Put( "ada", 36 )
 ages.Add( "grace", 85 )
 
 if ages.Contains( "ada" ) then print ages[ "ada" ]
 
-dim n as long
+dim n as int32
 if ages.TryGet( "edsger", n ) then print n
 
 for each kv in ages
@@ -64,9 +60,9 @@ Use TryGet or Contains to read. Every dictionary API in every language has this 
 ## Members
 
 ```freebasic
-Count( ) as long                          O(1)
+Count( ) as int32                         O(1)
 IsEmpty( ) as boolean                     O(1)
-Capacity( ) as long                       O(1)
+Capacity( ) as int32                      O(1)
 
 m[ k ] byref as V                         avg O(1)  lvalue, INSERTS ON MISS
 Add( k, v ) as boolean                    avg O(1)  false if present;
@@ -78,7 +74,7 @@ Contains( k ) as boolean                  avg O(1)  no insertion
 Remove( k ) as boolean                    avg O(1)  true if something went
 
 Clear( )                                  O(n)
-Reserve( byval n as long )                O(n)
+Reserve( byval n as int32 )                O(n)
 Keys( ) as Array( of K )                  O(n)      snapshot
 Values( ) as Array( of V )                O(n)      snapshot
 GetIterator( ) as MapIterator( of K, V )  O(1)
@@ -112,7 +108,7 @@ A user type is made usable as a key by RE-OPENING the namespace:
 
 ```freebasic
 type PairKey
-    as long a, b
+    as int32 a, b
 end type
 
 operator = ( byref x as PairKey, byref y as PairKey ) as boolean
@@ -120,7 +116,7 @@ operator = ( byref x as PairKey, byref y as PairKey ) as boolean
 end operator
 
 namespace FB
-    function HashOf overload ( byref k as PairKey ) as ulongint
+    function HashOf overload ( byref k as PairKey ) as uint64
         return HashOf( k.a ) xor (HashOf( k.b ) shl 1)
     end function
 end namespace
@@ -161,7 +157,7 @@ for each (k, v) in ages.Pairs( )
 next
 ```
 
-k and v each have their own type -- string and long here, not a pair and not each other.
+k and v each have their own type -- ustring and long here, not a pair and not each other.
 
 Pairs( ) is a second view over the same slots whose iterator yields a TUPLE, (TK, TV), which is what the destructuring form requires; iterating the map directly still yields a KeyValuePair. Two spellings rather than one because FreeBASIC CANNOT OVERLOAD ON THE RETURN TYPE ALONE -- the parser picks an overload bottom-up, before any expected type is known -- so MapIterator.Value( ) has to return one thing or the other, and changing it would break every kv.key / kv.value site.
 
@@ -205,11 +201,11 @@ Remove                                      all iterators invalidated
 Both the indexer and Put can rehash, so do not insert while iterating. Collect first, then mutate:
 
 ```freebasic
-dim doomed as Array( of string )
+dim doomed as Array( of ustring )
 for each kv in m
     if kv.value = 0 then doomed.Push( kv.key )
 next
-for i as long = 0 to doomed.Count( )-1
+for i as int32 = 0 to doomed.Count( )-1
     m.Remove( doomed[ i ] )
 next
 ```
@@ -230,7 +226,7 @@ One page per entry, 14 in all:
 
 ---
 
-**Source:** `docs/map/map.txt` in the tiko-lang repository.
+**Source:** `docs/map/map.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

@@ -2,10 +2,6 @@
 
 # MulChecked
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 A * b, or **nothing** if the result would overflow.
 
 ## Syntax
@@ -23,15 +19,15 @@ MulChecked( byval a as T, byval b as T ) as Optional( of T )
 ## Examples
 
 ```freebasic
-#include once "fb/mathint.bi"
+#import "std/numeric"
 using FB
 
-dim as byte a = 100, b = 100
+dim as int8 a = 100, b = 100
 
 var r = MulChecked( a, b )
 print r.HasValue( )          '' false -- 200 does not fit in a BYTE
 
-dim as byte small = 1
+dim as int8 small = 1
 var ok = MulChecked( small, small )
 print ok.HasValue( )         '' true
 print ok.Value( )
@@ -39,7 +35,7 @@ print ok.Value( )
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

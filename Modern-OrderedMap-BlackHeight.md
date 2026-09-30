@@ -2,23 +2,19 @@
 
 # OrderedMap.BlackHeight
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [OrderedMap and OrderedSet](Category-OrderedMap), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
-BlackHeight( ) as long
+BlackHeight( ) as int32
 ```
 
 ## Examples
 
 ```freebasic
-#include once "fb/orderedmap.bi"
+#import "std/containers"
 using FB
 
-dim m as OrderedMap( of integer, string )
+dim m as OrderedMap( of integer, ustring )
 for i as integer = 1 to 10
     m.Put( i, "v" & i )
 next
@@ -35,7 +31,7 @@ if m.BlackHeight( ) >= 0 then print "invariant holds"
 
 ---
 
-**Library:** [OrderedMap and OrderedSet](Category-OrderedMap) ✨  
+**Library:** [OrderedMap and OrderedSet](Category-OrderedMap)  
 **Category:** [OrderedMap](Category-OrderedMap)  
 **Documented under:** Members  
-**Source:** `docs/ordered/ordered.txt` in the tiko-lang repository.
+**Source:** `docs/ordered/ordered.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

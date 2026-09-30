@@ -2,16 +2,12 @@
 
 # TuiCanvas
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Terminal TUI Library](Category-Terminal-TUI-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
 type TuiCanvas
-    declare constructor( byval cols as long, byval rows as long )
-    declare sub Dot( byval x as long, byval y as long, byval c as TuiColor )
+    declare constructor( byval cols as int32, byval rows as int32 )
+    declare sub Dot( byval x as int32, byval y as int32, byval c as TuiColor )
     ...
 end type
 ```
@@ -23,7 +19,7 @@ A braille sub-cell drawing surface. Each terminal cell holds a 2x4 dot grid, so 
 ## Example
 
 ```freebasic
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 dim as TuiCanvas cv = TuiCanvas( 40, 10 )      '' CELLS
@@ -41,11 +37,11 @@ print cv.Pattern( 0, 0 ) <> 0      '' -1 (true)  -- something is set
 
 ---
 
-**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library) ✨  
+**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Category:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Documented under:** Charts  
-**Working examples:** [hello.bas](Modern-Tui-Example-Hello) · [form.bas](Modern-Tui-Example-Form) · [dashboard.bas](Modern-Tui-Example-Dashboard)  
-**Source:** `docs/tui/tui.txt` in the tiko-lang repository.
+**Working examples:** [hello.tiko](Modern-Tui-Example-Hello) · [form.tiko](Modern-Tui-Example-Form) · [dashboard.tiko](Modern-Tui-Example-Dashboard)  
+**Source:** `docs/tui/tui.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

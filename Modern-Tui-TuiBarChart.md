@@ -2,16 +2,12 @@
 
 # TuiBarChart
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Terminal TUI Library](Category-Terminal-TUI-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
 type TuiBarChart extends TuiWidget
     as TuiBarArray bars
-    as long barWidth, barGap
+    as int32 barWidth, barGap
     as boolean horizontal, showLabels
     as TuiStyle labelStyle
 end type
@@ -24,7 +20,7 @@ Labelled bars, vertical or horizontal. Scaled to the largest value present.
 ## Example
 
 ```freebasic
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 dim as TuiScreen scr
@@ -32,7 +28,7 @@ scr.Resize( 30, 8 )
 dim as TuiFrame ptr f = scr.BeginFrame( )
 
 dim as TuiBarChart bc
-for i as long = 0 to 3
+for i as int32 = 0 to 3
     dim as TuiBar b
     b.label = chr( asc( "a" ) + i )
     b.value = ( i + 1 ) * 10.0
@@ -51,11 +47,11 @@ print bc.bars.Count( )            '' 4
 
 ---
 
-**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library) ✨  
+**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Category:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Documented under:** Charts  
-**Working examples:** [hello.bas](Modern-Tui-Example-Hello) · [form.bas](Modern-Tui-Example-Form) · [dashboard.bas](Modern-Tui-Example-Dashboard)  
-**Source:** `docs/tui/tui.txt` in the tiko-lang repository.
+**Working examples:** [hello.tiko](Modern-Tui-Example-Hello) · [form.tiko](Modern-Tui-Example-Form) · [dashboard.tiko](Modern-Tui-Example-Dashboard)  
+**Source:** `docs/tui/tui.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

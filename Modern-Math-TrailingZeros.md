@@ -2,16 +2,12 @@
 
 # TrailingZeros
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 How many zero bits sit below the lowest set one.
 
 ## Syntax
 
 ```freebasic
-TrailingZeros( byval x as T ) as long
+TrailingZeros( byval x as T ) as int32
 ```
 
 ## Notes
@@ -23,23 +19,23 @@ TrailingZeros( byval x as T ) as long
 ## Examples
 
 ```freebasic
-#include once "fb/mathint.bi"
+#import "std/numeric"
 using FB
 
-dim as ulong x = 8
+dim as uint32 x = 8
 print TrailingZeros( x )     '' 3 -- 8 is 1 shifted left three times
 
-dim as ulong odd_ = 7
+dim as uint32 odd_ = 7
 print TrailingZeros( odd_ )  '' 0 -- the lowest bit is set
 
 '' ZERO gives the full width instead of being undefined
-dim as ulong zero_ = 0
+dim as uint32 zero_ = 0
 print TrailingZeros( zero_ ) '' 32
 ```
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

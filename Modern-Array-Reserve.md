@@ -2,16 +2,12 @@
 
 # Reserve
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Array Container](Category-Array), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 O(n)   grow to at least n
 
 ## Syntax
 
 ```freebasic
-Reserve( byval n as long )
+Reserve( byval n as int32 )
 ```
 
 ## Notes
@@ -21,10 +17,10 @@ Reserve( byval n as long )
 ## Examples
 
 ```freebasic
-#include once "fb/array.bi"
+#import "std/containers"
 using FB
 
-dim v as Array( of long )
+dim v as Array( of int32 )
 
 '' Allocate once up front when the size is known
 v.Reserve( 1000 )
@@ -39,7 +35,7 @@ print v.Capacity         '' 1024
 
 ---
 
-**Library:** [Array Container](Category-Array) ✨  
+**Library:** [Array Container](Category-Array)  
 **Category:** [Array](Category-Array)  
 **Documented under:** Members  
-**Source:** `docs/array/array.txt` in the tiko-lang repository.
+**Source:** `docs/array/array.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

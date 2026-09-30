@@ -2,10 +2,6 @@
 
 # SortListBy
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [LinkedList](Category-LinkedList), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ascending, by a comparer
 
 ## Syntax
@@ -21,15 +17,14 @@ SortListBy( l, less )
 ## Examples
 
 ```freebasic
-#include once "fb/linkedlist.bi"
-#include once "fb/sort.bi"
+#import "std/containers"
 using FB
 
-dim q as LinkedList( of string )
+dim q as LinkedList( of ustring )
 q.PushBack( "pear" ) : q.PushBack( "fig" ) : q.PushBack( "banana" )
 
 '' Sort by length, with a caller-supplied strict '<'
-SortListBy( q, function( byref x as string, byref y as string ) as boolean
+SortListBy( q, function( byref x as ustring, byref y as ustring ) as boolean
     return len( x ) < len( y )
 end function )
 
@@ -42,7 +37,7 @@ next                     '' fig / pear / banana
 
 ---
 
-**Library:** [LinkedList](Category-LinkedList) ✨  
+**Library:** [LinkedList](Category-LinkedList)  
 **Category:** [LinkedList](Category-LinkedList)  
 **Documented under:** Sorting  
-**Source:** `docs/linkedlist/linkedlist.txt` in the tiko-lang repository.
+**Source:** `docs/linkedlist/linkedlist.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

@@ -2,10 +2,6 @@
 
 # InsertAt
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [String Library](Category-String-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 O(n)
 
 ## Syntax
@@ -21,7 +17,7 @@ InsertAt( s, insert, position )
 ## Examples
 
 ```freebasic
-#include once "fb/string.bi"
+#import "std/strings"
 using FB
 
 print InsertAt( "1234567890", "--", 6 )    '' 12345--67890
@@ -34,7 +30,7 @@ print InsertAt( "value", "$", 1 )          '' $value
 
 ---
 
-**Library:** [String Library](Category-String-Library) ✨  
+**Library:** [String Library](Category-String-Library)  
 **Category:** [String Library](Category-String-Library)  
 **Documented under:** The Functions  
-**Source:** `docs/string/string.txt` in the tiko-lang repository.
+**Source:** `docs/string/string.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

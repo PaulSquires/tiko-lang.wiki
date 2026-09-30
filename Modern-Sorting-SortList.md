@@ -2,10 +2,6 @@
 
 # SortList
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Sorting](Category-Sorting), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 O(n log n) worst   O(1) extra, STABLE
 
 ## Syntax
@@ -21,11 +17,10 @@ SortList( l )
 ## Examples
 
 ```freebasic
-#include once "fb/linkedlist.bi"
-#include once "fb/sort.bi"
+#import "std/containers"
 using FB
 
-dim q as LinkedList( of long )
+dim q as LinkedList( of int32 )
 q.PushBack( 5 ) : q.PushBack( 1 ) : q.PushBack( 4 )
 
 SortList( q )                '' ascending, by T's own '<'
@@ -42,7 +37,7 @@ print                        '' 1 4 5
 
 ---
 
-**Library:** [Sorting](Category-Sorting) ✨  
+**Library:** [Sorting](Category-Sorting)  
 **Category:** [Sorting](Category-Sorting)  
 **Documented under:** Procedures  
-**Source:** `docs/sort/sort.txt` in the tiko-lang repository.
+**Source:** `docs/sort/sort.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

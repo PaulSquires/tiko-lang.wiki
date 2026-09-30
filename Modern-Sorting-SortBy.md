@@ -2,10 +2,6 @@
 
 # SortBy
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Sorting](Category-Sorting), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 O(n log n) worst   in place, unstable
 
 ## Syntax
@@ -21,19 +17,18 @@ SortBy( a, less )
 ## Examples
 
 ```freebasic
-#include once "fb/array.bi"
-#include once "fb/sort.bi"
+#import "std/containers"
 using FB
 
-dim v as Array( of string )
+dim v as Array( of ustring )
 v.Push( "pear" ) : v.Push( "fig" ) : v.Push( "banana" )
 
 '' A caller-supplied strict '<' -- by length here, not alphabetically
-SortBy( v, function( byref x as string, byref y as string ) as boolean
+SortBy( v, function( byref x as ustring, byref y as ustring ) as boolean
     return len( x ) < len( y )
 end function )
 
-for i as long = 0 to v.Count - 1
+for i as int32 = 0 to v.Count - 1
     print v[ i ]
 next                         '' fig / pear / banana
 
@@ -43,7 +38,7 @@ next                         '' fig / pear / banana
 
 ---
 
-**Library:** [Sorting](Category-Sorting) ✨  
+**Library:** [Sorting](Category-Sorting)  
 **Category:** [Sorting](Category-Sorting)  
 **Documented under:** Procedures  
-**Source:** `docs/sort/sort.txt` in the tiko-lang repository.
+**Source:** `docs/sort/sort.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

@@ -2,10 +2,6 @@
 
 # Clear
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [LinkedList](Category-LinkedList), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 O(n)
 
 ## Syntax
@@ -21,10 +17,10 @@ Clear( )
 ## Examples
 
 ```freebasic
-#include once "fb/linkedlist.bi"
+#import "std/containers"
 using FB
 
-dim q as LinkedList( of string )
+dim q as LinkedList( of ustring )
 q.PushBack( "a" ) : q.PushBack( "b" )
 
 q.Clear( )               '' frees every node
@@ -34,7 +30,7 @@ print q.IsEmpty          '' true
 
 ---
 
-**Library:** [LinkedList](Category-LinkedList) ✨  
+**Library:** [LinkedList](Category-LinkedList)  
 **Category:** [LinkedList](Category-LinkedList)  
 **Documented under:** Members  
-**Source:** `docs/linkedlist/linkedlist.txt` in the tiko-lang repository.
+**Source:** `docs/linkedlist/linkedlist.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

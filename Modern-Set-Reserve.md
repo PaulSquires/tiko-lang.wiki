@@ -2,16 +2,12 @@
 
 # Reserve
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Set](Category-Set), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 O(n)
 
 ## Syntax
 
 ```freebasic
-Reserve( byval n as long )
+Reserve( byval n as int32 )
 ```
 
 ## Notes
@@ -21,7 +17,7 @@ Reserve( byval n as long )
 ## Examples
 
 ```freebasic
-#include once "fb/set.bi"
+#import "std/containers"
 using FB
 
 dim seen as Set( of integer )
@@ -34,7 +30,7 @@ print seen.Count             '' 0
 
 ---
 
-**Library:** [Set](Category-Set) ✨  
+**Library:** [Set](Category-Set)  
 **Category:** [Set](Category-Set)  
 **Documented under:** Members  
-**Source:** `docs/set/set.txt` in the tiko-lang repository.
+**Source:** `docs/set/set.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

@@ -2,10 +2,6 @@
 
 # IsSorted
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Sorting](Category-Sorting), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -15,11 +11,10 @@ IsSorted( a ) as boolean
 ## Examples
 
 ```freebasic
-#include once "fb/array.bi"
-#include once "fb/sort.bi"
+#import "std/containers"
 using FB
 
-dim v as Array( of long )
+dim v as Array( of int32 )
 v.Push( 1 ) : v.Push( 2 ) : v.Push( 2 ) : v.Push( 3 )
 
 print IsSorted( v )          '' true -- equal neighbours are still sorted
@@ -35,7 +30,7 @@ print IsSorted( v )          '' true
 
 ---
 
-**Library:** [Sorting](Category-Sorting) ✨  
+**Library:** [Sorting](Category-Sorting)  
 **Category:** [Sorting](Category-Sorting)  
 **Documented under:** Procedures  
-**Source:** `docs/sort/sort.txt` in the tiko-lang repository.
+**Source:** `docs/sort/sort.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

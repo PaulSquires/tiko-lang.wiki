@@ -2,10 +2,6 @@
 
 # IsPow2
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 Whether the value is a power of two.
 
 ## Syntax
@@ -23,24 +19,24 @@ IsPow2( byval x as T ) as boolean
 ## Examples
 
 ```freebasic
-#include once "fb/mathint.bi"
+#import "std/numeric"
 using FB
 
-dim as ulong a = 8
+dim as uint32 a = 8
 print IsPow2( a )            '' true
 
-dim as ulong b = 6
+dim as uint32 b = 6
 print IsPow2( b )            '' false
 
 '' ZERO IS NOT a power of two -- which the usual one-liner gets wrong
-dim as ulong zero_ = 0
+dim as uint32 zero_ = 0
 print IsPow2( zero_ )        '' false
 print ( ( zero_ and ( zero_ - 1 ) ) = 0 )     '' -1 -- the wrong answer
 ```
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

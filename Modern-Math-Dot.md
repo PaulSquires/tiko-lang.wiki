@@ -2,16 +2,12 @@
 
 # Dot
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The dot product of two vectors.
 
 ## Syntax
 
 ```freebasic
-Dot( byref a as Vec3, byref b as Vec3 ) as single
+Dot( byref a as Vec3, byref b as Vec3 ) as float32
 ```
 
 ## Notes
@@ -23,7 +19,7 @@ Dot( byref a as Vec3, byref b as Vec3 ) as single
 ## Examples
 
 ```freebasic
-#include once "fb/vector.bi"
+#import "std/numeric"
 using FB
 
 dim as Vec3 a = type<Vec3>( 1, 2, 3 ), b = type<Vec3>( 4, 5, 6 )
@@ -40,7 +36,7 @@ print Dot( a, a ) = LengthSquared( a )        '' -1 (true)
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

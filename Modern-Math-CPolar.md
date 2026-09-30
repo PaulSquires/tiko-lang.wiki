@@ -2,16 +2,12 @@
 
 # CPolar
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 Builds a complex number from a modulus and a phase.
 
 ## Syntax
 
 ```freebasic
-CPolar( byval r as double, byval theta as double ) as Complex
+CPolar( byval r as float64, byval theta as float64 ) as Complex
 ```
 
 ## Notes
@@ -24,7 +20,7 @@ CPolar( byval r as double, byval theta as double ) as Complex
 ## Examples
 
 ```freebasic
-#include once "fb/complex.bi"
+#import "std/numeric"
 using FB
 
 print CToString( CPolar( 2.0, 0.0 ) )                   '' 2+0i   -- theta = 0 is the positive real axis
@@ -34,7 +30,7 @@ print CAbs( CPolar( 1.5, 2.0 ) )                        '' 1.5   -- the modulus 
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

@@ -2,10 +2,6 @@
 
 # MakeShared
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [SharedPtr and WeakPtr](Category-Smart-Pointers), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -19,7 +15,7 @@ MakeShared( of T )
 using FB
 
 type Node
-    as long id
+    as int32 id
 end type
 
 '' Allocates a default-constructed T and returns the only handle to it
@@ -35,7 +31,7 @@ print p.UseCount( )          '' 1
 
 ---
 
-**Library:** [SharedPtr and WeakPtr](Category-Smart-Pointers) ✨  
+**Library:** [SharedPtr and WeakPtr](Category-Smart-Pointers)  
 **Category:** [Smart Pointers](Category-Smart-Pointers)  
 **Documented under:** Members  
-**Source:** `docs/sharedptr/sharedptr.txt` in the tiko-lang repository.
+**Source:** `docs/sharedptr/sharedptr.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

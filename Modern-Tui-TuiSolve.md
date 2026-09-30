@@ -2,14 +2,10 @@
 
 # TuiSolve
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Terminal TUI Library](Category-Terminal-TUI-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
-TuiSolve( byval total as long, byref cs as TuiConstraintArray ) as Array( of long )
+TuiSolve( byval total as int32, byref cs as TuiConstraintArray ) as Array( of int32 )
 ```
 
 ## Description
@@ -19,7 +15,7 @@ The raw sizes, if you want to lay something out yourself. The rule is stated exa
 ## Example
 
 ```freebasic
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 dim as TuiConstraintArray cs
@@ -27,11 +23,11 @@ cs.Push( TuiLength( 3 ) )
 cs.Push( TuiFill( ) )
 cs.Push( TuiLength( 1 ) )
 
-dim as Array( of long ) s = TuiSolve( 24, cs )
+dim as Array( of int32 ) s = TuiSolve( 24, cs )
 print s[0], s[1], s[2]            '' 3 20 1
 
-dim as long total_ = 0
-for i as long = 0 to s.Count( ) - 1 : total_ += s[i] : next
+dim as int32 total_ = 0
+for i as int32 = 0 to s.Count( ) - 1 : total_ += s[i] : next
 print total_                      '' 24 -- always exactly the total
 ```
 
@@ -41,11 +37,11 @@ print total_                      '' 24 -- always exactly the total
 
 ---
 
-**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library) ✨  
+**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Category:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Documented under:** Layout  
-**Working examples:** [hello.bas](Modern-Tui-Example-Hello) · [form.bas](Modern-Tui-Example-Form) · [dashboard.bas](Modern-Tui-Example-Dashboard)  
-**Source:** `docs/tui/tui.txt` in the tiko-lang repository.
+**Working examples:** [hello.tiko](Modern-Tui-Example-Hello) · [form.tiko](Modern-Tui-Example-Form) · [dashboard.tiko](Modern-Tui-Example-Dashboard)  
+**Source:** `docs/tui/tui.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

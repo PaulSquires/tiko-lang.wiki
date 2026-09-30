@@ -2,10 +2,6 @@
 
 # UString
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang category.** Everything below is new in tiko-lang and is not part of stock FreeBASIC 1.20.0.
-
 ## Why It Exists
 
 FreeBASIC has three string types and none of them is a portable Unicode string:
@@ -87,7 +83,7 @@ A ustring works anywhere a STRING or WSTRING does, converting as above. Two case
 Passing a ustring to a WSTRING PTR parameter -- a Win32 ...W API, typically -- is a FREE pointer reinterpret where wchar_t is 16 bits, because a ustring already is UTF-16:
 
 ```freebasic
-declare function MessageBoxW( ..., byval txt as wstring ptr, ... ) as long
+declare function MessageBoxW( ..., byval txt as wstring ptr, ... ) as int32
 dim as ustring msg = "hello"
 MessageBoxW( ..., msg, ... )        '' no conversion, no copy
 ```
@@ -151,7 +147,7 @@ CONST u AS USTRING = "abc" is NOT supported. fbc's CONST accepts exactly one str
 
 ---
 
-**Source:** `docs/ustring/ustring.txt` in the tiko-lang repository.
+**Source:** `docs/ustring/ustring.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

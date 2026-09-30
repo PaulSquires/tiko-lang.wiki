@@ -2,14 +2,10 @@
 
 # TuiLength
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Terminal TUI Library](Category-Terminal-TUI-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
-TuiLength( byval n as long ) as TuiConstraint
+TuiLength( byval n as int32 ) as TuiConstraint
 ```
 
 ## Description
@@ -19,13 +15,13 @@ Exactly n cells. Fixed constraints are satisfied before anything is shared out.
 ## Example
 
 ```freebasic
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 dim as TuiConstraintArray cs
 cs.Push( TuiLength( 10 ) )
 cs.Push( TuiFill( ) )
-dim as Array( of long ) s = TuiSolve( 40, cs )
+dim as Array( of int32 ) s = TuiSolve( 40, cs )
 print s[0], s[1]                  '' 10 30
 ```
 
@@ -35,11 +31,11 @@ print s[0], s[1]                  '' 10 30
 
 ---
 
-**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library) ✨  
+**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Category:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Documented under:** Layout  
-**Working examples:** [hello.bas](Modern-Tui-Example-Hello) · [form.bas](Modern-Tui-Example-Form) · [dashboard.bas](Modern-Tui-Example-Dashboard)  
-**Source:** `docs/tui/tui.txt` in the tiko-lang repository.
+**Working examples:** [hello.tiko](Modern-Tui-Example-Hello) · [form.tiko](Modern-Tui-Example-Form) · [dashboard.tiko](Modern-Tui-Example-Dashboard)  
+**Source:** `docs/tui/tui.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

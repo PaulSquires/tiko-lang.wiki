@@ -2,16 +2,11 @@
 
 # OrderedMap
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang category.** Everything below is new in tiko-lang and is not part of stock FreeBASIC 1.20.0.
-
 ```freebasic
-#include once "fb/orderedmap.bi"     ' or "containers.bi" for everything
-#include once "fb/orderedset.bi"
+#import "std/containers"
 using FB
 
-dim ages as OrderedMap( of string, long )
+dim ages as OrderedMap( of ustring, int32 )
 ages.Put( "bob", 41 )
 ages.Put( "ada", 36 )
 
@@ -19,7 +14,7 @@ for each kv in ages
     print kv.key, kv.value           ' "ada" then "bob", always
 next
 
-dim seen as OrderedSet( of long )
+dim seen as OrderedSet( of int32 )
 if seen.Add( 42 ) then print "first time"
 ```
 
@@ -51,7 +46,7 @@ A type with an ordering and no hash cannot be an FB.Map key at all.
 OrderedMap( of TK, TV ):
 
 ```freebasic
-Count( ) as long                            O(1)
+Count( ) as int32                           O(1)
 IsEmpty( ) as boolean                       O(1)
 
 Put( k, v ) as boolean                      O(log n)  TRUE if k was new
@@ -71,7 +66,7 @@ Keys( ) as Array( of TK )                   O(n)      sorted snapshot
 Values( ) as Array( of TV )                 O(n)      in key order
 GetIterator( )                              O(log n)
 Pairs( )                                    O(1)      the tuple view
-BlackHeight( ) as long                      O(n)      -1 if corrupt
+BlackHeight( ) as int32                     O(n)      -1 if corrupt
 ```
 
 OrderedSet( of T ):
@@ -92,7 +87,7 @@ TryFloor( v, byref outv ) / TryCeiling( v, byref outv )
 
 Items( ) as Array( of T )                   O(n)      SORTED snapshot
 GetIterator( )                              O(log n)
-BlackHeight( ) as long                      O(n)
+BlackHeight( ) as int32                     O(n)
 ```
 
 NO Reserve AND NO Capacity on either, unlike FB.Map and FB.Set: a tree allocates exactly one node per entry when that entry arrives, so there is no table to size in advance and nothing to tune.
@@ -122,7 +117,7 @@ That is what std::map means by an equivalence, and it is why Put( ) can detect a
 The requirement lands on the TYPE, not on a call:
 
 ```freebasic
-dim m as OrderedMap( of NoLess, long )      ' error 20 here, at the DIM
+dim m as OrderedMap( of NoLess, int32 )      ' error 20 here, at the DIM
 ```
 
 That is deliberate and is the difference from Array's Sort, which is a free procedure so that an Array of an unorderable T still works. An ordered map has no meaning without an ordering, so there is nothing to defer. src/tests/generics/fail-container-noorder.bas pins the diagnostic.
@@ -164,7 +159,7 @@ Do not write through OrderedSet's iterator. Value( ) returns BYREF, matching FB.
 
 ## Measured
 
-win64, gas64 backend, random LONG keys. Each row doubles n.
+These are FBC-Modern's figures, measured with its `fbc64` on win64 with the gas64 backend -- not with tiko. They show the shape of the trade, not tiko's speed. Random LONG keys. Each row doubles n.
 
 ```freebasic
 n            Map insert   OrderedMap insert   Map find   OrderedMap find
@@ -189,7 +184,7 @@ A black height of 13 at a million entries is the balance guarantee doing its job
 
 ## Tests
 
-src/tests/generics/container-orderedmap.bas and container-orderedset.bas.
+fbc's generics/container-orderedmap.bas and container-orderedset.bas, vendored in tiko-lang at `tests/vendor/fbc-tests/generics/`.
 
 Every declared member, every state, the indexer's insert-on-miss, deep copy and assignment independence in both directions, self-assignment, destructor balance with a counting type, four key types including one with '<' and no hash, both FOR EACH binding forms and the tuple destructuring view, and -- for the set -- all three algebra operations including every self-argument case.
 
@@ -214,6 +209,8 @@ at most 20. A degenerate tree would report about 1,000.
 
 The removal rebalance's four cases and their mirrors need specific tree shapes that no hand-written case reliably produces, so both suites end in a DIFFERENTIAL STRESS: 120 rounds x 1,500 random operations mirrored into FB.Map or FB.Set, with every answer compared, the invariants checked each round, and Floor/Ceiling cross-checked against a linear scan.
 
+Under tiko, measured 2026-09-24 at origin/master 50c71751: both files build and run with exit 0 and print what fbc's builds print -- `container-orderedmap: ok` and `container-orderedset: ok` -- invariant checks and differential stress included. Both are among the 68 in-scope run programs that `build/runscan.sh` (2026-09-20) found byte-identical to fbc's builds.
+
 See also: docs/map/map.txt                  FB.Map( of TK, TV ) docs/set/set.txt                  FB.Set( of T ) docs/sort/sort.txt                sorting an Array or a LinkedList instead docs/generics/generics.txt        RFC-0001
 
 ## API reference
@@ -224,7 +221,7 @@ One page per entry, 17 in all:
 
 ---
 
-**Source:** `docs/ordered/ordered.txt` in the tiko-lang repository.
+**Source:** `docs/ordered/ordered.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

@@ -2,10 +2,6 @@
 
 # ForEach
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Array Container](Category-Array), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 Applies a procedure to every element, in order, passing each byref.
 
 ## Syntax
@@ -24,29 +20,29 @@ ForEach( byref a as Array( of T ), byref f as F )
 ## Examples
 
 ```freebasic
-#include once "fb/array.bi"
+#import "std/containers"
 using FB
 
-dim v as Array( of long )
-for i as long = 1 to 3
+dim v as Array( of int32 )
+for i as int32 = 1 to 3
     v.Push( i )
 next
 
 '' A CAPTURING lambda, which a procedure-pointer parameter could not take
-dim as longint total = 0
-ForEach( v, sub[ byref total ]( byref x as long )
+dim as int64 total = 0
+ForEach( v, sub[ byref total ]( byref x as int32 )
     total += x
 end sub )
 print total                  '' 6
 
 '' Byref, so it can modify in place
-ForEach( v, sub( byref x as long ) : x *= 10 : end sub )
+ForEach( v, sub( byref x as int32 ) : x *= 10 : end sub )
 print v[ 0 ]                 '' 10
 ```
 
 ---
 
-**Library:** [Array Container](Category-Array) ✨  
+**Library:** [Array Container](Category-Array)  
 **Category:** [Array](Category-Array)  
 **Documented under:** Members  
-**Source:** `docs/array/array.txt` in the tiko-lang repository.
+**Source:** `docs/array/array.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

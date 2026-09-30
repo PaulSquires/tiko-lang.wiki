@@ -2,16 +2,12 @@
 
 # CAbs
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The modulus — the distance from the origin.
 
 ## Syntax
 
 ```freebasic
-CAbs( byref z as Complex ) as double
+CAbs( byref z as Complex ) as float64
 ```
 
 ## Notes
@@ -24,7 +20,7 @@ CAbs( byref z as Complex ) as double
 ## Examples
 
 ```freebasic
-#include once "fb/complex.bi"
+#import "std/numeric"
 using FB
 
 dim as Complex big_ = CSet( 1e200, 1e200 )
@@ -37,7 +33,7 @@ print CAbs( CSet( Infinity( ), 1.0 ) )       '' 1.#INF   -- one infinite part is
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

@@ -2,18 +2,14 @@
 
 # CPow
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 Raises a complex number to a complex or real power.
 
 ## Syntax
 
 ```freebasic
 CPow( byref z as Complex, byref w as Complex ) as Complex
-CPow( byref z as Complex, byval p as double  ) as Complex
-CPow( byval x as double,  byref w as Complex ) as Complex
+CPow( byref z as Complex, byval p as float64 ) as Complex
+CPow( byval x as float64,  byref w as Complex ) as Complex
 ```
 
 ## Notes
@@ -26,7 +22,7 @@ CPow( byval x as double,  byref w as Complex ) as Complex
 ## Examples
 
 ```freebasic
-#include once "fb/complex.bi"
+#import "std/numeric"
 using FB
 
 print CToString( CPow( CSet( 3, 4 ), 2.0 ) )        '' -6.999999999999998+24.000000000000004i
@@ -37,7 +33,7 @@ print CToString( CPow( CZero( ), CSet( -1, 0 ) ) )  '' 0+0i   -- pinned: .NET's 
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

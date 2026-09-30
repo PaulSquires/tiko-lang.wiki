@@ -2,17 +2,13 @@
 
 # TuiGraph
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Terminal TUI Library](Category-Terminal-TUI-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
 type TuiGraph extends TuiWidget
     as TuiSeriesArray series
-    as ubyte graphKind
-    as double minY, maxY
+    as uint8 graphKind
+    as float64 minY, maxY
     as boolean autoScale, showAxes
 end type
 ```
@@ -24,7 +20,7 @@ A line graph over one or more series. TUIGRAPH_BRAILLE gives the highest resolut
 ## Example
 
 ```freebasic
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 dim as TuiScreen scr
@@ -37,7 +33,7 @@ g.autoScale = FALSE               '' a percentage axis should not move
 g.minY = 0 : g.maxY = 100
 
 dim as TuiSeries s
-for i as long = 0 to 199
+for i as int32 = 0 to 199
     s.data.Push( 50.0 + sin( i / 9.0 ) * 45.0 )
 next
 s.color = TuiRgb( 120, 220, 160 )
@@ -52,11 +48,11 @@ print g.series.Count( )           '' 1
 
 ---
 
-**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library) ✨  
+**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Category:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Documented under:** Charts  
-**Working examples:** [hello.bas](Modern-Tui-Example-Hello) · [form.bas](Modern-Tui-Example-Form) · [dashboard.bas](Modern-Tui-Example-Dashboard)  
-**Source:** `docs/tui/tui.txt` in the tiko-lang repository.
+**Working examples:** [hello.tiko](Modern-Tui-Example-Hello) · [form.tiko](Modern-Tui-Example-Form) · [dashboard.tiko](Modern-Tui-Example-Dashboard)  
+**Source:** `docs/tui/tui.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

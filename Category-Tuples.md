@@ -2,17 +2,13 @@
 
 # Tuples
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang category.** Everything below is new in tiko-lang and is not part of stock FreeBASIC 1.20.0.
-
 ```freebasic
-declare function MinMax( a( ) as long ) as (min as long, max as long)
+declare function MinMax( a( ) as int32 ) as (min as int32, max as int32)
 
 var (lo, hi) = MinMax( arr( ) )
 
-dim p as (long, string) = (3, "hi")
-dim q as (long, string) = (3, "hi")
+dim p as (int32, ustring) = (3, "hi")
+dim q as (int32, ustring) = (3, "hi")
 print p = q                          ' true
 ```
 
@@ -23,15 +19,15 @@ A tuple is an anonymous aggregate spelled '(T, U)' in any type position and '(a,
 FreeBASIC could not return two values. Every function that needed to picked one of three workarounds, and all three are worse than the problem:
 
 ```freebasic
-declare sub MinMax1( a( ) as long, byref lo as long, byref hi as long )
+declare sub MinMax1( a( ) as int32, byref lo as int32, byref hi as int32 )
 
 type MinMaxResult                    ' a TYPE used in exactly one place
-    as long lo, hi
+    as int32 lo, hi
 end type
-declare function MinMax2( a( ) as long ) as MinMaxResult
+declare function MinMax2( a( ) as int32 ) as MinMaxResult
 
-dim shared as long g_lo, g_hi        ' the honest version of the same thing
-declare sub MinMax3( a( ) as long )
+dim shared as int32 g_lo, g_hi        ' the honest version of the same thing
+declare sub MinMax3( a( ) as int32 )
 ```
 
 An out-parameter cannot be used in an expression and cannot be const. A one-off TYPE has to be named, declared somewhere, and then read by whoever calls the function. A shared global is not re-entrant.
@@ -39,14 +35,14 @@ An out-parameter cannot be used in an expression and cannot be const. A one-off 
 ## The Type
 
 ```freebasic
-dim p as (long, string)
-dim q as (single, single, single)
-dim n as ((long, long), string)      ' elements nest
-type Pair as (long, string)          ' a typedef, if you want a name
+dim p as (int32, ustring)
+dim q as (float32, float32, float32)
+dim n as ((int32, int32), ustring)     ' elements nest
+type Pair as (int32, ustring)         ' a typedef, if you want a name
 
-declare function f( ) as (long, long)
-declare sub g( byval p as (long, long) )
-declare sub h( byref p as (long, long) )
+declare function f( ) as (int32, int32)
+declare sub g( byval p as (int32, int32) )
+declare sub h( byref p as (int32, int32) )
 ```
 
 Minimum arity is TWO. '(long)' is a syntax error, not a 1-tuple -- see NO 1-TUPLES below.
@@ -61,32 +57,62 @@ print p._1, p._2
 
 Layout is the layout of the equivalent hand-written TYPE -- same size, same offsets, same alignment -- because a tuple IS an ordinary UDT underneath. A STRING element is constructed, copied and destroyed exactly as a STRING field is.
 
-## Element Names Are Documentation
+## Element Names
 
-An element may carry a name, and the name is checked for duplicates within the declaration and then DISCARDED:
+An element may carry a name. The name is checked for duplicates within the declaration.
+
+Under tiko the name also reaches its element:
 
 ```freebasic
-dim r as (min as long, max as long) = (1, 9)
-print r._1, r._2                     ' correct
-print r.min                          ' error: unknown field
+function GetRect( ) as (tl as (x as int32, y as int32), br as (x as int32, y as int32))
+    return ((100, 200), (300, 400))
+end function
+
+var r = GetRect( )
+print r.tl.x, r.tl.y                 ' 100  200
+print r._1._1, r._1._2               ' the same elements
 ```
 
-They document a signature. They are not accessors, and they are not part of the type -- see below. The way to get named access is to destructure, which is the common case anyway:
+Under fbc a name is DOCUMENTATION and nothing else, so `r.tl` is error 18 there. Code that must compile under both uses `_1`..`_N`, or destructures:
 
 ```freebasic
 var (lo, hi) = MinMax( arr( ) )
 ```
+
+THE NAMES ARE NOT PART OF THE TYPE. `(min as int32, max as int32)` and `(int32, int32)` are still one type -- see below -- with one layout and one mangled name. The names travel with the DECLARATION that an expression reaches, which is C#'s rule:
+
+```freebasic
+type Pt as (x as int32, y as int32)
+
+dim a as Pt = (1, 2)
+dim b as (lo as int32, hi as int32) = a    ' one type, so assignable
+print b.lo, a.x                          ' each read with its own declaration's names
+```
+
+- a variable, parameter or field takes the names in its own type, through a typedef or a pointer (`p->x`);
+- `var r = f( )` takes the names of f's result;
+- a call's result is named by the function's declaration: `GetRect( ).br.y`;
+- an array element takes the array's element names: `arr( 1 ).x`;
+- a WITH block's `.name` uses the names of the WITH subject.
+
+A POSITIONAL NAME ALWAYS WINS. Over `(_2 as int32, _1 as int32)`, `t._1` is the FIRST element.
+
+What carries no names, so only `_1`..`_N` reach its elements:
+- a tuple LITERAL -- `(lo, hi)` does not name its elements after the variables;
+- a `for each` loop variable, an IIF or cast result, and a tuple written inside a generic template.
+
+An unknown name is still TKO0739, fbc's error 18.
 
 ## Identity Is Structural
 
 Two tuple types are THE SAME TYPE when they have the same element types in the same order. How they are spelled, and what the elements are called, never enters:
 
 ```freebasic
-dim a as (long, long)
-dim b as (min as long, max as long)
-dim c as (lo  as long, hi  as long)
-type Pair as (long, long) : dim d as Pair
-type MyLong as long       : dim e as (MyLong, MyLong)
+dim a as (int32, int32)
+dim b as (min as int32, max as int32)
+dim c as (lo  as int32, hi  as int32)
+type Pair as (int32, int32) : dim d as Pair
+type MyLong as int32      : dim e as (MyLong, MyLong)
 ```
 
 All five are one type, mutually assignable, and one interned symbol program-wide. This is C#'s rule, not Nim's -- Nim makes field names part of tuple equivalence.
@@ -98,7 +124,7 @@ THE CONSEQUENCE, STATED PLAINLY: a tuple cannot give you nominal type safety. If
 A parenthesised comma list of two or more expressions:
 
 ```freebasic
-dim t as (long, string) = (3, "hi")
+dim t as (int32, ustring) = (3, "hi")
 t = (4, "bye")
 return (lo, hi)
 Consume( (1, 2) )                    ' ONE argument, of type (long, long)
@@ -109,10 +135,10 @@ Elements are evaluated left to right, exactly once each.
 ## A Literal Adapts To Its Target; Two Tuples Do NOT Convert
 
 ```freebasic
-dim t as (double, string) = (1, "hi")        ' 1 -> 1.0, "hi" -> STRING
-dim u as (long, long) = (cshort(1), cbyte(2))
+dim t as (float64, ustring) = (1, "hi")       ' 1 -> 1.0, "hi" -> USTRING
+dim u as (int32, int32) = (cshort(1), cbyte(2))
 
-function f( ) as (double, string)
+function f( ) as (float64, ustring)
     return (0, "")                           ' converts per element
 end function
 ```
@@ -120,8 +146,8 @@ end function
 ...but two tuple VALUES of different types do not convert:
 
 ```freebasic
-dim a as (long, long)
-dim b as (double, double) = a                ' error: type mismatch
+dim a as (int32, int32)
+dim b as (float64, float64) = a                ' error: type mismatch
 ```
 
 The literal is not converted -- it is BUILT AT the target type, each element converted as it is stored into its field. That works in the four places the target type is known: assignment, DIM initialisation, RETURN, and a call argument.
@@ -129,26 +155,26 @@ The literal is not converted -- it is BUILT AT the target type, each element con
 Arity is never inferred and never padded, in any direction:
 
 ```freebasic
-dim v as (long, long) = (1, 2, 3)    ' error 370
+dim v as (int32, int32) = (1, 2, 3)    ' error 370
 ```
 
 THE ONE LIMITATION: a NESTED literal is not context-typed. The outer literal's elements are parsed before the outer target type has been applied, so an inner literal sees only whatever context was already open. Where the inner elements' natural types already fit this is invisible:
 
 ```freebasic
-dim ok as ((double, double), long) = ((1, 2), 3)      ' fine
+dim ok as ((float64, float64), int32) = ((1, 2), 3)      ' fine
 ```
 
 Where they do not, it fails -- a string LITERAL is not a STRING:
 
 ```freebasic
-dim n as ((long, string), long) = ((1, "x"), 3)       ' error
+dim n as ((int32, string), int32) = ((1, "x"), 3)       ' error
 ```
 
 Build the inner tuple first:
 
 ```freebasic
-dim inner as (long, string) = (1, "x")
-dim n as ((long, string), long) = (inner, 3)
+dim inner as (int32, string) = (1, "x")
+dim n as ((int32, string), int32) = (inner, 3)
 ```
 
 This is pinned by a golden test so it cannot change by accident. Lifting it would mean putting speculative state on the hottest parse path in the language, for a case with a one-line workaround.
@@ -160,7 +186,7 @@ Two forms. 'var' declares; the bare paren list assigns.
 ```freebasic
 var (lo, hi) = MinMax( arr( ) )      ' declares lo and hi, infers both
 
-dim x as long, y as string
+dim x as int32, y as ustring
 (x, y) = GetPair( )                  ' assigns to existing lvalues
 ```
 
@@ -190,7 +216,7 @@ The right-hand side must be a tuple. A plain UDT is error 371:
 (n1, n2) = someUdt                   ' error 371: Expected a tuple
 ```
 
-LET IS UNCHANGED. 'LET(a, b) = anyUdt' still walks any UDT's fields in declaration order, still checks only the too-many direction, and now also accepts a tuple, since a tuple is a UDT. Positional unpacking of a NAMED type stays LET-only on purpose: reordering that type's fields silently changes what every unpack site means, and that is not a failure mode worth spreading. Note also that LET's multi-target form is '-lang fb' only, while '(a, b) =' works in all four dialects.
+LET IS UNCHANGED. 'LET(a, b) = anyUdt' still walks any UDT's fields in declaration order, still checks only the too-many direction, and now also accepts a tuple, since a tuple is a UDT. Positional unpacking of a NAMED type stays LET-only on purpose: reordering that type's fields silently changes what every unpack site means, and that is not a failure mode worth spreading. tiko implements only `#lang "fb"`, where both forms work.
 
 ## FOR EACH (k, v)
 
@@ -224,8 +250,8 @@ THE COMPARISON SHORT-CIRCUITS, THE OPERANDS DO NOT. '(F(1), F(2)) = (F(3), F(4))
 Both sides must be the SAME tuple type, which after structural interning is a pointer comparison. Different arity, or the same arity with different element types, is a type mismatch: a comparison supplies no target type, so nothing context-types anything.
 
 ```freebasic
-dim x1 as (long, long)
-dim x2 as (double, double)
+dim x1 as (int32, int32)
+dim x2 as (float64, float64)
 print (x1 = x2)                      ' error 20: Type mismatch
 ```
 
@@ -243,23 +269,23 @@ if a < b orelse (a = b andalso c < d) then
 
 '(x)' is a grouped expression, permanently. There is no '(x,)'.
 
-This is not an oversight. '(a) = 5' is legal today in all four dialects, and 'Consume( (a) )' is the established idiom for forcing a byval copy at a byref parameter. A 1-tuple spelling would put a second meaning on '(x)' and add a trailing-comma escape to a language that has never needed one.
+This is not an oversight. '(a) = 5' is legal today, and 'Consume( (a) )' is the established idiom for forcing a byval copy at a byref parameter. A 1-tuple spelling would put a second meaning on '(x)' and add a trailing-comma escape to a language that has never needed one.
 
 Arity 0 is not spellable either -- '()' has no use without a unit type.
 
 ## What Is NOT Spellable
 
 ```freebasic
-print sizeof( (long, string) )       ' error
-dim x as typeof( (long, string) )    ' error
-const c as (long, long) = 0          ' error 14: Expected identifier
-type Derived extends (long, long)    ' error 14: Expected identifier
+print sizeof( (int32, string) )       ' error
+dim x as typeof( (int32, string) )    ' error
+const c as (int32, int32) = 0          ' error 14: Expected identifier
+type Derived extends (int32, int32)    ' error 14: Expected identifier
 ```
 
 SIZEOF, LEN and TYPEOF decide "type or expression?" BEFORE parsing the argument, and then rely on being able to retry the same tokens as an expression if the type parse fails without consuming anything. The tuple arm cannot make that promise, and lookahead cannot rescue it: the lexer offers three tokens, and '( Foo ptr, long )' needs three just to reach the comma. Use a typedef:
 
 ```freebasic
-type P as (long, string)
+type P as (int32, string)
 print sizeof( P )
 ```
 
@@ -324,9 +350,9 @@ print (a, b)             was error 7    now a deliberate error 24
 
 ## Dialects
 
-The whole feature is available in '-lang fb', 'fblite', 'qb' and 'deprecated'. Nothing about it is dialect-gated -- which means the three dialects that never had 'LET(a, b) =' now have a destructuring syntax.
+tiko implements `#lang "fb"` only -- `#lang "qb"` is `TKO0317: unsupported language mode 'qb'` -- so under tiko the dialect question does not arise.
 
-BUT TUPLES DO NOT CROSS DIALECTS. '-lang qb' forces align = 1, so '(long, string)' has a different size, and possibly a different return classification, in QB than in fb -- while mangling to the SAME name. Linking a '-lang qb' object against a '-lang fb' one through a tuple-typed signature is silently wrong. This is documented rather than enforced; folding the alignment into the mangled name would turn it into a link error and is a one-line change if it is ever wanted.
+Under fbc the whole feature is available in all four dialects, and nothing about it is dialect-gated. There, TUPLES DO NOT CROSS DIALECTS: '-lang qb' forces align = 1, so '(long, string)' has a different size, and possibly a different return classification, in QB than in fb -- while mangling to the SAME name. Linking a '-lang qb' object against a '-lang fb' one through a tuple-typed signature is silently wrong, and fbc documents this rather than enforcing it.
 
 ## Separate Compilation
 
@@ -335,14 +361,16 @@ Two modules that both mention '(long, string)' must produce the same external sy
 That is why the name is a pure function of the element types and of nothing else -- not a counter, not declaration order, not the compilation order, and not element names:
 
 ```freebasic
-(long, long)            -> 8FBTUPLE2IiiE
-(long, string)          -> 8FBTUPLE2Ii8FBSTRINGE
-((long,long), string)   -> 8FBTUPLE2I8FBTUPLE2IiiE8FBSTRINGE
+(int32, int32)            -> 8FBTUPLE2IiiE
+(int32, string)          -> 8FBTUPLE2Ii8FBSTRINGE
+((int32,int32), string)   -> 8FBTUPLE2I8FBTUPLE2IiiE8FBSTRINGE
 ```
 
 So the two sides may spell the element names differently, or not at all, and still link.
 
 ## Diagnostics
+
+fbc (FBC-Modern's `fbc64` 1.20.0) reports:
 
 ```freebasic
 error 367: A tuple needs at least two elements
@@ -354,57 +382,35 @@ error 371: Expected a tuple
 
 and three pre-existing ones that a tuple can now reach: error 266 (too many elements, destructuring), error 24 (PRINT of a tuple), error 20 (comparing two different tuple types).
 
+tiko reports most of these. Measured 2026-09-25 against the twenty cases of fbc's own `errors/tuple-errors.bas` (vendored in tiko-lang under `tests/vendor/fbc-tests/`), one case per file, tiko rejects seventeen:
+- an unterminated element list, and `var (arr(1), b) = ...` (`TKO0401: expected ')'`);
+- a tuple constant (`TKO0748: a constant cannot have the type of 'c'`);
+- a 1-tuple (`TKO0821`), a duplicated element name (`TKO0822`), and an ANY or fixed-length-string element (`TKO0823`) -- the declaration errors 367, 368 and 369, only the first problem in a list reported, as fbc does;
+- `extends (int32, int32)` (`TKO0824`; a typedef of a tuple after `extends` compiles under both);
+- destructuring with too few or too many targets, and `var (a, b)` of the wrong arity (`TKO0825`), over a UDT or a scalar (`TKO0826`), and `var (a) = 1` (`TKO0821`). `let ( a, b ) = udt` is FreeBASIC's multiple assignment, which takes a UDT's fields in order, and is accepted by both;
+- `<`, `>`, `<=` and `>=` on tuples, and `=` or `<>` between two DIFFERENT tuple types -- `(int32, int32)` against `(float64, float64)`, against the literal `(1, 2)`, which is `(integer, integer)`, or against a scalar (`TKO0720`). One tuple type on both sides compares.
+
+It compiles the other three with no diagnostic: SIZEOF and TYPEOF of a tuple type, and a nested tuple literal that is not context-typed. These are FBC-Modern's DOCUMENTED limitations, pinned in that file on purpose; tiko handles all three.
+
+`print (a, b)` compiles too. SIZEOF and `print (a, b)` are silently left out of the program (`--dump-ir` reports them as not lowered). Do not rely on tiko accepting any of fbc's rejections.
+
+A tuple element whose value is of ANOTHER type is converted by the element type's own `operator let`, over an element that has already been constructed -- `return ( wszKLID, bRes )` out of a function `as (DVARIANT, BOOLEAN)` takes DVARIANT's `let` from a wstring. Without a `let` that takes the value, fbc refuses the element -- error 24 in a declaration, 181 in an assignment or a `return` -- and so does tiko since 2026-09-25, with `TKO0831`. A `let` from a `int32` takes a `float64` and not a string; a constructor from the value's type is not enough. A plain type -- no constructor, no string field, no `extends object` -- takes a number without one. A string element does not take a number, nor a number element a string. Before 2026-09-25 tiko got this wrong for such elements, and dropped the whole initialiser of any tuple holding a type that `EXTENDS WSTRING` (fbx's DVARIANT and DWSTRING among them), so every element came back empty.
+
+A tuple VALUE of another tuple type is refused wherever fbc refuses it, which is everywhere, since two tuple types never convert. A `(int32, int32)` target given a `(integer, integer)` variable gets `TKO0738` in an initialiser, an assignment, a `return` or `function =` (fbc's 24 and 181). As an argument, byval or byref, it gets `TKO0698` (fbc's 58). As an element of a literal, as in `return (t, 3)`, it gets `TKO0831`. Before 2026-09-29 tiko accepted all of these and copied the bytes, so `(5, 6)` read back as `(5, 0)`. The fix is to declare the value at the target's type, `dim as (int32, int32) t = (5, 6)`, or to write the literal where it is used.
+
+A comparison of two tuples of one type is an `integer`, -1 or 0, as under fbc: `print a = b`, `str( a = b )` and `-( a = b )` all work. Before 2026-09-25 tiko gave the comparison no type, and each of those was silently left out of the program; only `if a = b` and `r = ( a = b )` worked. A tuple compares only if every element does. A UDT element needs the operator written for that comparison, over two of itself: with only `operator =` declared for it, `=` works and `<>` is `TKO0720`, fbc's error 20, and an `operator cast` does not help. A nested tuple element is judged by its own elements.
+
 ## Implementation
 
-No new token, no new FB_DATATYPE, no new AST node class, no new conversion path, no IR change, no backend change. One symbol-table factory plus a handful of parser hooks.
+tiko's implementation is its own, in its type table and its MIR lowering; none of FBC-Modern's symbol-table or parser code is involved.
 
-A tuple type is created by 'symbAddTupleType', which sits directly beneath 'symbAddArrayDescriptorType' and is structurally identical to it: build a canonical key, look it up, synthesize on a miss. The key is '$FBTUPLE\<N>\<mangled element types>', and it is 'symbMangleType' that makes an alias of 'long' and 'long' itself produce identical text. The existing internally-mangled-subtype lookup IS the cache -- there is no new hash table and no new global state.
+tiko mangles a tuple type as fbc does, as SEPARATE COMPILATION above says: an instantiation of 'FBTUPLE<N>', its element types the arguments. Measured 2026-09-24, every procedure and member name tiko emits for (long, long), (long, string), ((long, string), long), (Counted, long) and (integer, integer) is byte-identical to fbc's object file. Two separately compiled tiko modules sharing a namespaced procedure over '(Pt, long)', with Pt declared in a different order in each, link and run. So does a tiko module against an fbc-built one for -target win64. Before, tiko named a tuple by its own type-table indices ('8$TUP:6:6'), which are per-module numbers, and both of those links failed.
 
-Three things are worth recording because each was a real defect:
-
-- SYNTHESIS MUST HAPPEN AT MODULE LEVEL, in the global namespace, whatever the
-
-```freebasic
-parser was doing. Building a tuple's implicit ctor/dtor/let runs the AST
-procedure machinery and allocates symbols in the current table, and a tuple
-is synthesized wherever its type is SPELLED -- including places no TYPE could
-appear. Getting this half-right corrupted the parser's scope counter (the
-next SCOPE tripped "recursion level too deep"); getting the symbol-table
-half wrong segfaulted fbc on a tuple-returning method declared inside a TYPE
-body. Both need an element with implicit members -- a STRING is enough -- and
-both are invisible for all-scalar tuples.
-```
-
-- THE LITERAL'S TEMP IS DELIBERATELY NOT REGISTERED FOR DESTRUCTION. It is a
-
-```freebasic
-construction site, not an owned value: its contents are always taken over by
-whatever consumes the literal, under fbc's rule that an initializer of the
-same type is MOVED. Registering it too destroys the same contents twice --
-for a STRING element, a double free. Measured: one excess destruction per
-literal, in each of DIM initialisation, assignment and argument passing.
-```
-
-- EQUALITY DOES NOT SYNTHESIZE AN 'operator =' SYMBOL. Comparison operators in
-
-```freebasic
-FreeBASIC are global, not members, so a synthesized one would need a body
-emitted in every module that mentions the tuple, and fbc has no weak or
-COMDAT linkage -- a guaranteed duplicate-symbol link error, plus pollution of
-global overload resolution for every '=' in the program. The AST can express
-the chain inline, so it does, in a guard placed AFTER overload resolution so
-a user-written operator still wins.
-```
-
-An earlier draft routed conversion through a single 'astNewCONV' arm on the reasoning that one site would cover assignment, initialisation, RETURN, arguments and destructuring. That was implemented and measured, and both halves were wrong: 'astNewASSIGN' runs its own conversion search and never consults 'astNewCONV' for struct-to-struct, so the site covered call arguments only -- and its result temp could not get its lifetime right (2 constructions against 4 destructions on DIM initialisation). Context-typing the literal has neither problem, because it never builds a second tuple.
-
-Source: symbAddTupleType( ) in symb-var.bas, hMangleTupleArgs( ) in symb-mangling.bas, the tuple arm in cParentExpression( ) (parser-expr-atom.bas), hDestructureFromUdt( ) in parser-assignment.bas, cAutoVarTupleDecl( ) in parser-decl-var.bas, hBuildTupleCompare( ) in ast-node-bop.bas.
-
-Design documents: C:\\dev\\docs\\tuple -- README.md and RFC-0001 through RFC-0004.
+The design documents are FBC-Modern's: C:\\dev\\docs\\tuple -- README.md and RFC-0001 through RFC-0004.
 
 ## Tests
 
-src/tests/tuple/:
+fbc's `tuple/` tests, vendored in tiko-lang at `tests/vendor/fbc-tests/tuple/`:
 
 basic.bas          every accepted element kind; '\_1'..\_N read and write; a
 
@@ -451,7 +457,7 @@ equality.bas       '=' and '<>' over scalar, STRING, pointer and nested
 elements; equality across two differently-named
 declarations; a NaN element -- 't = u' false AND 't <> u'
 true, which is what breaks if '<>' is built as 'not (=)';
-short-circuit proven with a counting element type.
+int16-circuit proven with a counting element type.
 ```
 
 equality-overload  a user-declared global 'operator =' wins. for-each.bas       'for each (k, v)' over a collection whose Value( ) returns
@@ -475,17 +481,17 @@ DIFFERENT element names and calls them. Only a
 link-compatible name passes.
 ```
 
-src/tests/errors/tuple-errors.bas is the golden file for every diagnostic, and also PINS THE TWO DOCUMENTED LIMITATIONS -- 'sizeof( (long, string) )' and the nested literal -- so they cannot change by accident.
+`tests/vendor/fbc-tests/errors/tuple-errors.bas` is fbc's golden file for every diagnostic, and also PINS THE TWO DOCUMENTED LIMITATIONS -- 'sizeof( (long, string) )' and the nested literal -- so they cannot change by accident.
 
-src/tests/errors/tuple-foreach-errors.bas covers the 'for each (k, v)' diagnostics. AS and BYREF on the list form get a file each: they are rejected while the binding is still being read, before the FOR compound is pushed, so the error skip leaves the following 'next' orphaned and suppresses every later diagnostic in the same file.
+`errors/tuple-foreach-errors.bas`, beside it, covers the 'for each (k, v)' diagnostics. AS and BYREF on the list form get a file each: they are rejected while the binding is still being read, before the FOR compound is pushed, so the error skip leaves the following 'next' orphaned and suppresses every later diagnostic in the same file.
 
-src/tests/fblite/tuple.bas, qb/tuple.bas and deprecated/tuple.bas run the destructuring forms in the three dialects that never had 'LET(a, b) ='.
+fbc's fblite/tuple.bas, qb/tuple.bas and deprecated/tuple.bas run the destructuring forms in the three dialects that never had 'LET(a, b) ='. They are outside tiko's scope, which is `#lang "fb"` only.
 
-Standing gate: the tests/errors and tests/warnings golden diffs must be empty across every target with a golden tree -- five when this was written, three since the 32-bit x86 targets were dropped. An assertion that nothing changed is not the proof; the golden diff is.
+Under tiko, measured 2026-09-24 at origin/master 50c71751: basic, identity, literal, dtor, destructure, equality, equality-overload and for-each build and run with exit 0 and the same output as fbc's builds; no-regress.bas compiles; and the two-module tuple-mm-main.bas + tuple-mm-a.bas builds and runs clean when both files are given to one `tiko` invocation (see IMPLEMENTATION for separate compilation). `build/runscan.sh` (2026-09-20) has every in-scope run program of the corpus byte-identical to fbc's builds. tiko's own suite: `tests/types/tuple-type.test` and eight `tests/mir/tuple-*.test` files. What tiko does NOT yet match is the diagnostics -- see DIAGNOSTICS.
 
 ---
 
-**Source:** `docs/tuples/tuples.txt` in the tiko-lang repository.
+**Source:** `docs/tuples/tuples.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

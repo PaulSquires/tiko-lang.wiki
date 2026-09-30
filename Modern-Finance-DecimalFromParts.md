@@ -2,10 +2,6 @@
 
 # DecimalFromParts
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Finance](Category-Finance), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -15,7 +11,7 @@ DecimalFromParts( lo, mid, hi, neg, scale )
 ## Examples
 
 ```freebasic
-#include once "fb/decimal.bi"
+#import "std/money"
 using FB
 
 '' The .NET constructor, limb for limb: three 32-bit words of mantissa, a
@@ -34,7 +30,7 @@ print d.Lo( ); " "; d.Mid( ); " "; d.Hi( ); " "; d.Scale( ); " "; d.IsNegative( 
 
 ---
 
-**Library:** [Finance](Category-Finance) ✨  
+**Library:** [Finance](Category-Finance)  
 **Category:** [Finance](Category-Finance)  
 **Documented under:** Nothing Becomes A Keyword  
-**Source:** `docs/decimal/decimal.txt` in the tiko-lang repository.
+**Source:** `docs/decimal/decimal.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

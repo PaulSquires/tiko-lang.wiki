@@ -2,16 +2,12 @@
 
 # FromUnixMicroseconds
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Chrono Date and Time](Category-Date-and-Time-Chrono), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 An Instant from a count of microseconds since the Unix epoch.
 
 ## Syntax
 
 ```freebasic
-Instant.FromUnixMicroseconds( byval v as longint ) as Instant
+Instant.FromUnixMicroseconds( byval v as int64 ) as Instant
 ```
 
 ## Notes
@@ -23,7 +19,7 @@ Instant.FromUnixMicroseconds( byval v as longint ) as Instant
 ## Examples
 
 ```freebasic
-#include once "fb/chrono.bi"
+#import "std/chrono"
 using FB
 
 dim as Instant i = Instant.FromUnixMicroseconds( 1500000 )
@@ -35,7 +31,7 @@ print i.ToIsoString( )       '' 1970-01-01T00:00:01.5000000Z
 
 ---
 
-**Library:** [Chrono Date and Time](Category-Date-and-Time-Chrono) ✨  
+**Library:** [Chrono Date and Time](Category-Date-and-Time-Chrono)  
 **Category:** [Date and Time (Chrono)](Category-Date-and-Time-Chrono)  
 **Documented under:** Members  
-**Source:** `docs/datetime/datetime.txt` in the tiko-lang repository.
+**Source:** `docs/datetime/datetime.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

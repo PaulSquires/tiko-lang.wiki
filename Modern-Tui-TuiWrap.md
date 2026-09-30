@@ -2,14 +2,10 @@
 
 # TuiWrap
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Terminal TUI Library](Category-Terminal-TUI-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
-TuiWrap( byref s as ustring, byval cols as long ) as TuiStringArray
+TuiWrap( byref s as ustring, byval cols as int32 ) as TuiStringArray
 ```
 
 ## Description
@@ -19,11 +15,11 @@ Word-wraps to a column width, returning the lines. Embedded chr(10) starts a new
 ## Example
 
 ```freebasic
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 dim as TuiStringArray lines_ = TuiWrap( "the quick brown fox jumps", 10 )
-for i as long = 0 to lines_.Count( ) - 1
+for i as int32 = 0 to lines_.Count( ) - 1
     print "["; lines_[i]; "]"
 next
 '' [the quick ]
@@ -44,11 +40,11 @@ print TuiWrap( "a" & chr( 10 ) & "b", 40 ).Count( )     '' 2
 
 ---
 
-**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library) ✨  
+**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Category:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Documented under:** Unicode Width  
-**Working examples:** [hello.bas](Modern-Tui-Example-Hello) · [form.bas](Modern-Tui-Example-Form) · [dashboard.bas](Modern-Tui-Example-Dashboard)  
-**Source:** `docs/tui/tui.txt` in the tiko-lang repository.
+**Working examples:** [hello.tiko](Modern-Tui-Example-Hello) · [form.tiko](Modern-Tui-Example-Form) · [dashboard.tiko](Modern-Tui-Example-Dashboard)  
+**Source:** `docs/tui/tui.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

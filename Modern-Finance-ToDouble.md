@@ -2,16 +2,12 @@
 
 # ToDouble
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Finance](Category-Finance), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The amount as a double.
 
 ## Syntax
 
 ```freebasic
-ToDouble( ) as double
+ToDouble( ) as float64
 ```
 
 ## Notes
@@ -23,7 +19,7 @@ ToDouble( ) as double
 ## Examples
 
 ```freebasic
-#include once "fb/currency.bi"
+#import "std/money"
 using FB
 
 dim as Currency c = CurrencyFromParts( 12, 3400 )
@@ -32,13 +28,13 @@ print c.ToDouble( )          '' 12.34
 
 '' NAMED, never implicit -- the conversion has to be asked for, so it
 '' cannot happen by accident in the middle of an exact calculation
-dim as double d = c.ToDouble( )
+dim as float64 d = c.ToDouble( )
 print d * 3                  '' 37.02 -- and now it is floating point again
 ```
 
 ---
 
-**Library:** [Finance](Category-Finance) ✨  
+**Library:** [Finance](Category-Finance)  
 **Category:** [Finance](Category-Finance)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

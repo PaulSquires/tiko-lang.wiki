@@ -2,20 +2,16 @@
 
 # Capacity
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Set](Category-Set), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
-Capacity( ) as long
+Capacity( ) as int32
 ```
 
 ## Examples
 
 ```freebasic
-#include once "fb/set.bi"
+#import "std/containers"
 using FB
 
 dim seen as Set( of integer )
@@ -30,7 +26,7 @@ print seen.Capacity          '' 8 -- the minimum
 
 ---
 
-**Library:** [Set](Category-Set) ✨  
+**Library:** [Set](Category-Set)  
 **Category:** [Set](Category-Set)  
 **Documented under:** Members  
-**Source:** `docs/set/set.txt` in the tiko-lang repository.
+**Source:** `docs/set/set.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

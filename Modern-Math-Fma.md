@@ -2,28 +2,24 @@
 
 # Fma
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 Fused multiply-add: `x * y + z`, rounded **once**.
 
 ## Syntax
 
 ```freebasic
-Fma( byval x as double, byval y as double, byval z as double ) as double
+Fma( byval x as float64, byval y as float64, byval z as float64 ) as float64
 ```
 
 ## Notes
 
 - The product is computed to full precision and only the final sum is rounded, so the intermediate rounding of a plain `x * y + z` is not there.
 - That single rounding is what makes it the building block for exact dot products, polynomial evaluation and correctly-rounded division.
-- Overloaded on `double` and `single`; the single form does not widen.
+- Overloaded on `float64` and `float32`; the single form does not widen.
 
 ## Examples
 
 ```freebasic
-#include once "fb/math.bi"
+#import "std/numeric"
 using FB
 
 print Fma( 2.0, 3.0, 4.0 )   '' 10
@@ -40,7 +36,7 @@ print 0.1 * 10.0 - 1.0       '' 0 -- the error is gone
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

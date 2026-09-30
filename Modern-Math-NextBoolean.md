@@ -2,10 +2,6 @@
 
 # NextBoolean
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 TRUE or FALSE with equal probability.
 
 ## Syntax
@@ -22,13 +18,13 @@ NextBoolean( ) as boolean
 ## Examples
 
 ```freebasic
-#include once "fb/random.bi"
+#import "std/numeric"
 using FB
 
 dim r as Rng = RngFromEntropy( )
 
-dim as long hits = 0
-for i as long = 1 to 1000
+dim as int32 hits = 0
+for i as int32 = 1 to 1000
     if r.NextBoolean( ) then hits += 1
 next
 
@@ -37,7 +33,7 @@ print hits > 400 andalso hits < 600           '' -1 (true)
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

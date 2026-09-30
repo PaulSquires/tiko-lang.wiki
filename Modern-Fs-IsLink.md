@@ -2,10 +2,6 @@
 
 # IsLink
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Filesystem Library](Category-Filesystem), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 boolean
 
 ## Syntax
@@ -21,7 +17,7 @@ IsLink( p )
 ## Examples
 
 ```freebasic
-#include once "fb/filesystem.bi"
+#import "std/fs"
 using FB
 
 dim td as FsResultUStr = CreateTempDir( "fbdoc" )
@@ -42,7 +38,7 @@ RemoveDirAll( dir_ )
 
 ---
 
-**Library:** [Filesystem Library](Category-Filesystem) ✨  
+**Library:** [Filesystem Library](Category-Filesystem)  
 **Category:** [Filesystem](Category-Filesystem)  
 **Documented under:** Links And Permissions  
-**Source:** `docs/filesystem/filesystem.txt` in the tiko-lang repository.
+**Source:** `docs/filesystem/filesystem.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

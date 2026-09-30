@@ -2,10 +2,6 @@
 
 # NegWrapping
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The negation, wrapping on the one input that overflows -- deliberately.
 
 ## Syntax
@@ -23,10 +19,10 @@ NegWrapping( byval a as T ) as T
 ## Examples
 
 ```freebasic
-#include once "fb/mathint.bi"
+#import "std/numeric"
 using FB
 
-dim as byte worst = -128
+dim as int8 worst = -128
 print NegWrapping( worst )   '' -128 -- wrapped back to itself
 
 '' NOT identical to the bare operator, which PROMOTES to an integer and
@@ -35,13 +31,13 @@ print NegWrapping( worst )   '' -128 -- wrapped back to itself
 '' wants.
 print -worst                 '' 128
 
-dim as byte ordinary = 100
+dim as int8 ordinary = 100
 print NegWrapping( ordinary )                 '' -100
 ```
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

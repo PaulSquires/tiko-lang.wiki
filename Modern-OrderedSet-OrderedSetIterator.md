@@ -2,10 +2,6 @@
 
 # OrderedSetIterator
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [OrderedSet](Category-OrderedSet), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The iterator `for each` uses over an `OrderedSet( of T )`.
 
 ## Syntax
@@ -23,7 +19,7 @@ OrderedSetIterator( of T )
 ## Examples
 
 ```freebasic
-#include once "fb/orderedset.bi"
+#import "std/containers"
 using FB
 
 dim s as OrderedSet( of integer )
@@ -39,7 +35,7 @@ print
 
 ---
 
-**Library:** [OrderedSet](Category-OrderedSet) ✨  
+**Library:** [OrderedSet](Category-OrderedSet)  
 **Category:** [OrderedSet](Category-OrderedSet)  
 **Documented under:** Members  
-**Source:** `docs/ordered/ordered.txt` in the tiko-lang repository.
+**Source:** `docs/ordered/ordered.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

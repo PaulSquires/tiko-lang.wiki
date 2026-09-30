@@ -2,10 +2,6 @@
 
 # RemoveBetween
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [String Library](Category-String-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 Deletes from each opening delimiter through its matching closing one.
 
 ## Syntax
@@ -24,7 +20,7 @@ RemoveBetween( s, opening, closing [, removeAll] [, start] [, ignoreCase] )
 ## Examples
 
 ```freebasic
-#include once "fb/string.bi"
+#import "std/strings"
 using FB
 
 print RemoveBetween( "blah (text) blah", "(", ")" )       '' blah  blah
@@ -39,7 +35,7 @@ print RemoveBetween( "keep (this", "(", ")" )             '' keep (this
 
 ---
 
-**Library:** [String Library](Category-String-Library) ✨  
+**Library:** [String Library](Category-String-Library)  
 **Category:** [String Library](Category-String-Library)  
 **Documented under:** Members  
-**Source:** `docs/string/string.txt` in the tiko-lang repository.
+**Source:** `docs/string/string.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

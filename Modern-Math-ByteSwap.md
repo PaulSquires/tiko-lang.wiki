@@ -2,10 +2,6 @@
 
 # ByteSwap
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 Reverses the order of the bytes.
 
 ## Syntax
@@ -23,10 +19,10 @@ ByteSwap( byval x as T ) as T
 ## Examples
 
 ```freebasic
-#include once "fb/mathint.bi"
+#import "std/numeric"
 using FB
 
-dim as ulong x = &h12345678
+dim as uint32 x = &h12345678
 print hex( ByteSwap( x ) )   '' 78563412
 
 '' Its own inverse
@@ -35,7 +31,7 @@ print ByteSwap( ByteSwap( x ) ) = x           '' -1 (true)
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

@@ -2,16 +2,12 @@
 
 # NextSingle
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 A single in [0, 1).
 
 ## Syntax
 
 ```freebasic
-NextSingle( ) as single
+NextSingle( ) as float32
 ```
 
 ## Notes
@@ -23,18 +19,18 @@ NextSingle( ) as single
 ## Examples
 
 ```freebasic
-#include once "fb/random.bi"
+#import "std/numeric"
 using FB
 
 dim r as Rng = RngFromEntropy( )
 
-dim as single v = r.NextSingle( )
+dim as float32 v = r.NextSingle( )
 print v >= 0.0 andalso v < 1.0                '' -1 (true)
 ```
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

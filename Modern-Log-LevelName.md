@@ -2,10 +2,6 @@
 
 # LevelName
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Logging](Category-Logging), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -15,7 +11,7 @@ LevelName( lv ) as ustring
 ## Examples
 
 ```freebasic
-#include once "fb/logging.bi"
+#import "std/logs"
 using FB
 
 print LevelName( LOG_TRACE )     '' TRACE
@@ -28,7 +24,7 @@ print LevelName( LOG_FATAL )     '' FATAL
 
 ---
 
-**Library:** [Logging](Category-Logging) ✨  
+**Library:** [Logging](Category-Logging)  
 **Category:** [Logging](Category-Logging)  
 **Documented under:** Levels  
-**Source:** `docs/logging/logging.txt` in the tiko-lang repository.
+**Source:** `docs/logging/logging.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

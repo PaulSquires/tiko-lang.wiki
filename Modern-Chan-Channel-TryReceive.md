@@ -2,10 +2,6 @@
 
 # TryReceive
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Goroutines and Channels](Category-Goroutines-and-Channels), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 Receives a value if one is available immediately; never blocks.
 
 ## Syntax
@@ -23,15 +19,15 @@ TryReceive( byref out as T ) as boolean
 ## Examples
 
 ```freebasic
-#include once "fb/channel.bi"
+#import "std/tasks"
 using FB
 
-dim ch as Channel( of long ) = Channel( of long )( 4 )
+dim ch as Channel( of int32 ) = Channel( of int32 )( 4 )
 
-dim as long got
+dim as int32 got
 print ch.TryReceive( got )   '' false -- empty, and it did not wait
 
-dim as long v = 7
+dim as int32 v = 7
 ch.Send( v )
 print ch.TryReceive( got )   '' true
 print got                    '' 7
@@ -44,7 +40,7 @@ print ch.IsClosed( )         '' true -- which tells the two apart
 
 ---
 
-**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels) ✨  
+**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Category:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Documented under:** Members  
-**Source:** `docs/goroutines/goroutines.txt` in the tiko-lang repository.
+**Source:** `docs/goroutines/goroutines.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

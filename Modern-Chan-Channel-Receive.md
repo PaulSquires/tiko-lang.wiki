@@ -2,10 +2,6 @@
 
 # Receive
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Goroutines and Channels](Category-Goroutines-and-Channels), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 Receives a value, blocking until one arrives.
 
 ## Syntax
@@ -24,19 +20,19 @@ Receive( byref out as T ) as boolean
 ## Examples
 
 ```freebasic
-#include once "fb/channel.bi"
+#import "std/tasks"
 using FB
 
-dim ch as Channel( of long ) = Channel( of long )( 4 )
+dim ch as Channel( of int32 ) = Channel( of int32 )( 4 )
 
-for i as long = 1 to 3
-    dim as long v = i
+for i as int32 = 1 to 3
+    dim as int32 v = i
     ch.Send( v )
 next
 ch.Close( )                  '' no more values will be sent
 
 '' The consumer loop ends by itself: closed AND drained answers false
-dim as long v
+dim as int32 v
 while ch.Receive( v )
     print v                  '' 1 / 2 / 3
 wend
@@ -45,7 +41,7 @@ print "drained"
 
 ---
 
-**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels) ✨  
+**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Category:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Documented under:** Members  
-**Source:** `docs/goroutines/goroutines.txt` in the tiko-lang repository.
+**Source:** `docs/goroutines/goroutines.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

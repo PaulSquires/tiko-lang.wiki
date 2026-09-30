@@ -2,18 +2,14 @@
 
 # TuiTreeNode
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Terminal TUI Library](Category-Terminal-TUI-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
 type TuiTreeNode
     as ustring label
-    as long depth
+    as int32 depth
     as boolean hasChildren
-    as long userId
+    as int32 userId
 end type
 ```
 
@@ -24,12 +20,12 @@ One node of a tree, held in a FLAT array with a depth rather than as a linked st
 ## Example
 
 ```freebasic
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 dim as TuiTree t
 t.Add( "src", 0, TRUE, 100 )
-t.Add( "main.bas", 1, FALSE, 101 )
+t.Add( "main.tiko", 1, FALSE, 101 )
 print t.nodes.Count( )            '' 2
 print t.nodes[1].depth, t.nodes[1].userId      '' 1 101
 ```
@@ -40,11 +36,11 @@ print t.nodes[1].depth, t.nodes[1].userId      '' 1 101
 
 ---
 
-**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library) ✨  
+**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Category:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Documented under:** Overlays and Chrome  
-**Working examples:** [hello.bas](Modern-Tui-Example-Hello) · [form.bas](Modern-Tui-Example-Form) · [dashboard.bas](Modern-Tui-Example-Dashboard)  
-**Source:** `docs/tui/tui.txt` in the tiko-lang repository.
+**Working examples:** [hello.tiko](Modern-Tui-Example-Hello) · [form.tiko](Modern-Tui-Example-Form) · [dashboard.tiko](Modern-Tui-Example-Dashboard)  
+**Source:** `docs/tui/tui.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

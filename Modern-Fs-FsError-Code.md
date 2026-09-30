@@ -2,10 +2,6 @@
 
 # FsError.Code
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Filesystem Library](Category-Filesystem), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 FsErrorCode -- the portable code. Branch on this.
 
 ## Syntax
@@ -21,7 +17,7 @@ FsError.Code( )
 ## Examples
 
 ```freebasic
-#include once "fb/filesystem.bi"
+#import "std/fs"
 using FB
 
 '' Every failing FS call returns a result carrying one of these
@@ -35,7 +31,7 @@ print e.Code( ) = FS_NOT_FOUND           '' -1 (true)
 
 ---
 
-**Library:** [Filesystem Library](Category-Filesystem) ✨  
+**Library:** [Filesystem Library](Category-Filesystem)  
 **Category:** [Filesystem](Category-Filesystem)  
 **Documented under:** Errors  
-**Source:** `docs/filesystem/filesystem.txt` in the tiko-lang repository.
+**Source:** `docs/filesystem/filesystem.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

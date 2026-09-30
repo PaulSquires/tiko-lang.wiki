@@ -2,24 +2,20 @@
 
 # Sorting
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang category.** Everything below is new in tiko-lang and is not part of stock FreeBASIC 1.20.0.
-
 ```freebasic
-#include once "fb/sort.bi"           ' or "containers.bi" for everything
+#import "std/containers"
 using FB
 
-dim v as Array( of long )
+dim v as Array( of int32 )
 ...
 Sort( v )                            ' ascending, by '<'
 StableSort( v )                      ' ascending, equal elements keep order
 
-SortBy( v, function( byref x as long, byref y as long ) as boolean
+SortBy( v, function( byref x as int32, byref y as int32 ) as boolean
     return x > y                     ' descending
 end function )
 
-dim q as LinkedList( of string )
+dim q as LinkedList( of ustring )
 SortList( q )
 ```
 
@@ -50,7 +46,7 @@ All eight are FREE GENERIC PROCEDURES, not members, and none is included by fb/a
 Map and Set are not in the list and never will be. Both are open-addressed hash tables whose element order is a function of the hash; permuting their storage would destroy the lookup. Sort a snapshot instead:
 
 ```freebasic
-dim ks as Array( of string ) = m.Keys( )
+dim ks as Array( of ustring ) = m.Keys( )
 Sort( ks )
 for each k in ks
     print k, m[ k ]
@@ -121,8 +117,8 @@ A comparer that returns TRUE for equal elements is the classic way to make a sor
 The comparer arrives through a GENERIC PARAMETER, 'of TCmp', rather than a procedure pointer, for the same reason FB.ForEach does. A CAPTURING lambda is a closure object and cannot convert to a procptr, so a procptr parameter would reject the most useful kind of comparer:
 
 ```freebasic
-dim as long comparisons = 0
-SortBy( v, function[ byref comparisons ]( byref x as long, byref y as long ) as boolean
+dim as int32 comparisons = 0
+SortBy( v, function[ byref comparisons ]( byref x as int32, byref y as int32 ) as boolean
     comparisons += 1
     return x < y
 end function )
@@ -218,7 +214,7 @@ One page per entry, 8 in all:
 
 ---
 
-**Source:** `docs/sort/sort.txt` in the tiko-lang repository.
+**Source:** `docs/sort/sort.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

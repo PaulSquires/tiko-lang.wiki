@@ -2,10 +2,6 @@
 
 # CToStringPolar
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The text form in polar coordinates.
 
 ## Syntax
@@ -23,7 +19,7 @@ CToStringPolar( byref z as Complex ) as string
 ## Examples
 
 ```freebasic
-#include once "fb/complex.bi"
+#import "std/numeric"
 using FB
 
 print CToStringPolar( CSet( 3, 4 ) )     '' 5 * exp(0.9272952180016122i)
@@ -33,7 +29,7 @@ print CToStringPolar( COne( ) )          '' 1 * exp(0i)
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

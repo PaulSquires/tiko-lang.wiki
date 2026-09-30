@@ -2,10 +2,6 @@
 
 # MemoryMappedFile.Size
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Filesystem Library](Category-Filesystem), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ulongint
 
 ## Syntax
@@ -21,7 +17,7 @@ MemoryMappedFile.Size( )
 ## Examples
 
 ```freebasic
-#include once "fb/filesystem.bi"
+#import "std/fs"
 using FB
 
 dim td as FsResultUStr = CreateTempDir( "fbdoc" )
@@ -36,8 +32,8 @@ print mm.Size( )             '' 5 -- the mapped length, in bytes
 
 '' The bound for Data( ): there is no terminator, so this is the only
 '' thing that says where the mapping ends
-dim as ubyte ptr b = mm.Data( )
-for i as ulongint = 0 to mm.Size( ) - 1
+dim as uint8 ptr b = mm.Data( )
+for i as uint64 = 0 to mm.Size( ) - 1
     print chr( b[ i ] );
 next
 print                        '' hello
@@ -49,7 +45,7 @@ RemoveDirAll( dir_ )
 
 ---
 
-**Library:** [Filesystem Library](Category-Filesystem) ✨  
+**Library:** [Filesystem Library](Category-Filesystem)  
 **Category:** [Filesystem](Category-Filesystem)  
 **Documented under:** Locking, Mapping And Watching  
-**Source:** `docs/filesystem/filesystem.txt` in the tiko-lang repository.
+**Source:** `docs/filesystem/filesystem.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

@@ -2,12 +2,8 @@
 
 # Defer
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang category.** Everything below is new in tiko-lang and is not part of stock FreeBASIC 1.20.0.
-
 ```freebasic
-sub Load( byref path as string )
+sub Load( byref path as ustring )
     dim as HANDLE h = CreateFile( path, ... )
     if( h = INVALID_HANDLE_VALUE ) then exit sub
 
@@ -63,7 +59,7 @@ so a defer can rely on a local declared before it still being alive, and a destr
 Everything the deferred statement reads is read when it RUNS, not when it was written:
 
 ```freebasic
-dim as long v = 7
+dim as int32 v = 7
 defer print v
 v = 9
 ' prints 9
@@ -72,7 +68,7 @@ v = 9
 This is the single most common surprise. It matters most in a loop, where it does not look like a defer question at all:
 
 ```freebasic
-dim as long i = 0
+dim as int32 i = 0
 while( i < 3 )
     defer print i        ' prints 1, then 2 -- not 0, then 1
     i += 1
@@ -127,25 +123,31 @@ It is NOT a reserved word. Making it one would break every existing program that
 It is read as the keyword only when the NEXT token begins a statement. So all of this still compiles and behaves exactly as before:
 
 ```freebasic
-dim defer as long = 3
+dim defer as int32 = 3
 defer = 4
 defer += 5                  ' note: '+=' lexes as '+' then '='
-dim deferArr( 0 to 2 ) as long
-type T : as long defer : end type
+dim deferArr( 0 to 2 ) as int32
+type T : as int32 defer : end type
 h.defer = 5
 x = defer( 6 )              ' a function named 'defer'
 ```
 
-THE ONE INCOMPATIBILITY: a PAREN-LESS call in statement position to a sub named 'defer':
+THE ONE INCOMPATIBILITY: a PAREN-LESS call in statement position to a sub named 'defer', WHEN ITS ARGUMENT BEGINS WITH A NAME:
 
 ```freebasic
-defer 6                     ' now a DEFER of the statement '6'
+defer x                     ' now a DEFER of the statement 'x'
+defer 6                     ' still a call: a literal begins no statement
+defer -1                    ' still a call
 defer( 6 )                  ' still a call
 ```
 
 Every call that produces a value is unaffected, because it needs the parentheses anyway. This is the same trade FOR EACH already makes with 'each'.
 
+> **Measured 2026-09-24, with `sub defer( byval n as int32 )` declared:** FBC-Modern's `fbc64` and tiko both call the sub for `defer 6`, `defer -1` and `defer( 6 )`, and both read `defer x` as a DEFER. fbc then reports error 10 on the statement `x`; tiko compiles it and drops that statement. The variable, array and member forms above work under both.
+
 ## Diagnostics
+
+fbc (FBC-Modern's `fbc64` 1.20.0) reports these three:
 
 ```freebasic
 error 347: DEFER requires a statement
@@ -153,45 +155,36 @@ error 348: DEFER is not allowed at module level
 error 349: Branch crossing a DEFER statement
 ```
 
+tiko reports the second as `TKO0814`: a `defer` directly at module level, or directly in a namespace. One inside a block at module level (`scope`, `if`, `for`, `do`, `while`, `select`) is accepted by both compilers, as one in a procedure is. tests/diagnostics/defer-module-level.test holds that.
+
+tiko reports the other two as well, since 2026-09-25:
+
+- **`TKO0828`, fbc's 347:** a `defer` with nothing after it on the line. `defer :` first on a line is the LABEL `defer:` under both compilers, unless a procedure is named `defer`; then, and anywhere else on a line, it is 347. Before this, tiko deferred the statement on the NEXT line, or swallowed the `end sub` after it.
+- **`TKO0827`, fbc's 349:** a FORWARD `goto` past a `defer` whose scope holds the label, reported on the `goto`'s line once per defer crossed. A backward jump, a jump out of the defer's scope, a defer whose scope has closed before the label (a nested `scope`, the other branch of an `if`, a single-line `if`'s own scope) and `on ... goto` are accepted by both. Before this, tiko compiled the jump and ran the deferred statement at the scope's exit.
+
+tests/diagnostics/defer-goto-errors.test, defer-bare.test and defer-label.test hold these.
+
 ## Implementation
 
-A DEFER is registered as a hidden VAR symbol in the current scope, carrying the already-parsed statement.
-
-That is the whole design. Cleanup in fbc is not a list of statements -- it is DERIVED from the scope's symbol table, walked tail-to-head, acting on every entry that needs cleanup. Registering a symbol therefore gets reverse order, interleaving with destructors, the statement-number window and multi-scope 'goto' exits from machinery that already existed for destructors. The three consumption sites needed no knowledge of DEFER beyond one branch each.
-
-Two consequences worth recording:
-
-- The statement is parsed ONCE and cloned per exit. It is held as a CHAIN of
-
-```freebasic
-nodes, not a single tree: one source statement can lower to several linked
-nodes (a call plus the destruction of its temporaries), and the cloning
-helper follows only child links, so cloning just the head would silently
-drop the rest.
-```
-
-- A defer symbol is a VAR but names NO STORAGE, so it must be skipped
-
-```freebasic
-wherever variables are allocated or emitted. Only the ASM/gas64 backend
-allocates every local, so missing this would have been a gas64-only defect.
-```
-
-Source: src/src/compiler/parser-defer.bas, symbAddDefer( ) in symb-var.bas.
+tiko's implementation is its own. The parser recognises the contextual keyword (`src/parser/parser.bas`), and the MIR lowering (`src/mir/lower.bas`) registers the deferred statement in the same per-scope cleanup list that local destructors are registered in, so reverse order and the interleaving with destructors come from that one list. Its run-time behaviour matches fbc's on fbc's own DEFER programs -- see Tests.
 
 ## Tests
 
-src/tests/generics/defer.bas is exhaustive: reverse order, fallthrough off 'end scope' / 'end sub' / 'end function', every break path including 'exit for, for' and 'goto' out of three nested scopes, a loop body, defers in IF / SELECT / WITH arms, interleaving with destructors asserted in BOTH orders and on BOTH the fallthrough and break paths, a defer that is never reached, and backward compatibility for 'defer' as a variable, array, field and shared.
+fbc's own DEFER tests are vendored in tiko-lang under `tests/vendor/fbc-tests/`.
+
+generics/defer.bas is exhaustive: reverse order, fallthrough off 'end scope' / 'end sub' / 'end function', every break path including 'exit for, for' and 'goto' out of three nested scopes, a loop body, defers in IF / SELECT / WITH arms, interleaving with destructors asserted in BOTH orders and on BOTH the fallthrough and break paths, a defer that is never reached, and backward compatibility for 'defer' as a variable, array, field and shared.
 
 Order is asserted by accumulating into a string and comparing the exact sequence. A defer that runs at the wrong time still runs, so only the sequence distinguishes right from wrong.
 
-src/tests/generics/defer-identifier.bas covers 'defer' as a PROCEDURE name -- separate, because FreeBASIC refuses a local that shadows a module-level procedure of the same name.
+generics/defer-identifier.bas covers 'defer' as a PROCEDURE name -- separate, because FreeBASIC refuses a local that shadows a module-level procedure of the same name.
 
-src/tests/errors/defer-errors.bas holds the golden output for all three diagnostics, on every target with a golden tree -- five when this was written, three since the 32-bit x86 targets were dropped.
+errors/defer-errors.bas holds fbc's golden output for all three diagnostics. tiko reports all three, on the same lines -- see Diagnostics.
+
+Under tiko, measured 2026-09-24 at origin/master 50c71751: defer.bas and defer-identifier.bas build and run with exit 0 and the same output as fbc's builds -- none, because every assertion passes. Both are among the 68 in-scope run programs that `build/runscan.sh` (2026-09-20) found byte-identical to fbc's builds. tiko's own suite adds `tests/mir/defer-contextual.test` (the contextual keyword) and `tests/mir/cleanup.test` (defer order against destructors, checked against traces of fbc's output in `tests/semantic/cleanup/`).
 
 ---
 
-**Source:** `docs/defer/defer.txt` in the tiko-lang repository.
+**Source:** `docs/defer/defer.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

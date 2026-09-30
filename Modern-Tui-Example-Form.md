@@ -1,21 +1,18 @@
-[Home](Home) › [Terminal TUI Library](Category-Terminal-TUI-Library) › [Examples](Category-Terminal-TUI-Library) › **form.bas**
+[Home](Home) › [Terminal TUI Library](Category-Terminal-TUI-Library) › [Examples](Category-Terminal-TUI-Library) › **form.tiko**
 
-# form.bas
+# form.tiko
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **Focus traversal and a confirm dialog.** A complete, working program from [Terminal TUI Library](Category-Terminal-TUI-Library). It lives at `docs/tui/examples/form.bas` in the tiko-lang repository.
+> **Focus traversal and a confirm dialog.** A complete, working program from [Terminal TUI Library](Category-Terminal-TUI-Library). It lives at `docs/tui/examples/form.bas` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 Text inputs, a checkbox, a radio group and a select, wired into a TuiFocusRing with Tab and Shift+Tab, and a TuiMessageBox on submit. This is the example that found two real defects, both recorded in the docset README.
 
 ## Build and run
 
 ```freebasic
-fbc64 docs/tui/examples/form.bas        ' win64
-fbc   docs/tui/examples/form.bas        ' linux-x86_64
+tiko form.tiko        ' win64-msvc on Windows, linux-x86_64 on Linux
 ```
 
-Run it from a REAL TERMINAL. Redirected output is rejected with an honest error rather than a dashboard drawn into a pipe. Builds clean at `-w all` on both targets.
+Run it from a REAL TERMINAL. Redirected output is rejected with an honest error rather than a dashboard drawn into a pipe. tiko builds it with no diagnostics for win64-msvc and win64, and compiles it for linux-x86_64 with `-c` (measured 2026-09-24 at origin/master 50c71751; built, not run: it is interactive). fbc builds it clean at `-w all`.
 
 ## What to notice
 
@@ -27,18 +24,16 @@ Run it from a REAL TERMINAL. Redirected output is rejected with an honest error 
 ## Source
 
 ```freebasic
-'' examples/form.bas -- focus, input widgets, a modal, and CAPTURING LAMBDAS.
+'' examples/form.tiko -- focus, input widgets, a modal, and CAPTURING LAMBDAS.
 ''
 '' This is the example that exercises the one design decision with no precedent
 '' in any shipped FreeBASIC module: a widget that carries a closure. RFC-0007
 '' section 4, and probes #4-#8 in README.md.
 ''
-'' Build (win64):
-''     fbc64 -i <tiko-lang>/src/inc form.bas
-'' Build (linux-x86_64):
-''     fbc form.bas
+'' Build (win64-msvc, win64 or linux-x86_64):
+''     tiko form.tiko
 
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 '' ---------------------------------------------------------------------------
@@ -62,10 +57,10 @@ dim shared as TuiWidgetPtrArray gFields
 
 sub BuildButtons( byref theme as TuiTheme )
 	'' the closures, and the widgets that carry them, in one scope
-	var onReset = sub[ byref gStatus ]( byval id as long )
+	var onReset = sub[ byref gStatus ]( byval id as int32 )
 		gStatus = "cleared"
 	end sub
-	var onSubmit = sub[ byref gStatus, byref gConfirm ]( byval id as long )
+	var onSubmit = sub[ byref gStatus, byref gConfirm ]( byval id as int32 )
 		gConfirm = TRUE
 		gStatus = "review and confirm"
 	end sub
@@ -109,7 +104,7 @@ type FormApp extends TuiApp
 	as TuiTheme theme
 	as TuiTextInputState nameState, emailState
 	as boolean subscribed
-	as long planChoice
+	as int32 planChoice
 	as TuiFocusRing ring
 	as TuiMessageBox confirmBox
 
@@ -126,7 +121,7 @@ end type
 
 destructor FormApp( )
 	'' RFC-0007 section 2: whoever holds the pointers owns them.
-	for i as long = 0 to gFields.Count( ) - 1
+	for i as int32 = 0 to gFields.Count( ) - 1
 		if( gFields[i] <> 0 ) then delete gFields[i]
 	next
 	gFields.Clear( )
@@ -321,10 +316,10 @@ end if
 
 ---
 
-**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library) ✨  
-**Other examples:** [hello.bas](Modern-Tui-Example-Hello) · [dashboard.bas](Modern-Tui-Example-Dashboard)
+**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
+**Other examples:** [hello.tiko](Modern-Tui-Example-Hello) · [dashboard.tiko](Modern-Tui-Example-Dashboard)
   
-**Source:** `docs/tui/examples/form.bas` in the tiko-lang repository.
+**Source:** `docs/tui/examples/form.bas` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

@@ -2,12 +2,8 @@
 
 # String Library
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang category.** Everything below is new in tiko-lang and is not part of stock FreeBASIC 1.20.0.
-
 ```freebasic
-#include once "fb/string.bi"
+#import "std/strings"
 using FB
 
 print Replace( "Hello World", "World", "Earth" )   ' Hello Earth
@@ -80,13 +76,13 @@ n is the input length, m the pattern length.
 SEARCH AND INSPECT                                          returns
 
 ```freebasic
-Tally( s, match [, ic] )                     O(n*m)   long
+Tally( s, match [, ic] )                     O(n*m)   int32
     Non-overlapping occurrences. "aaaa" contains "aa" TWICE.
-TallyChars( s, chars [, ic] )                O(n*k)   long
-InstrChars( start, s, chars [, ic] )         O(n*k)   long
-VerifySet( start, s, chars [, ic] )          O(n*k)   long
+TallyChars( s, chars [, ic] )                O(n*k)   int32
+InstrChars( start, s, chars [, ic] )         O(n*k)   int32
+VerifySet( start, s, chars [, ic] )          O(n*k)   int32
     First position NOT in the set, or 0 if every one is.
-SpanOf( start, s, chars [, ic] )             O(n*k)   long
+SpanOf( start, s, chars [, ic] )             O(n*k)   int32
 StartsWith( s, prefix [, ic] )               O(m)     boolean
 EndsWith( s, suffix [, ic] )                 O(m)     boolean
 Contains( s, match [, ic] )                  O(n*m)   boolean
@@ -390,21 +386,22 @@ Excluded entirely, as Windows-only or COM-bound: locale and country names, month
 
 ## Implementation
 
-The algorithms live in src/rtlib/str_ops_core.h and are written ONCE, then instantiated twice -- str_ops.c at byte width, ustr_ops.c at 16-bit -- the same pattern con_print_raw_uni.h and ustr_wchar_conv.h already use. Two hand-maintained copies of a search loop drift, and the drift shows up as one width quietly disagreeing with the other on an edge case nobody tests twice.
+In tiko-rt the algorithms live in lib/rt/src/inc/ops-core.bi and are written ONCE, then instantiated twice -- lib/rt/src/str/ops.bas at byte width, lib/rt/src/ustr/ops.bas at 16-bit -- with ## token pasting, the technique fbc's C runtime uses with str_ops_core.h. Two hand-maintained copies of a search loop drift, and the drift shows up as one width quietly disagreeing with the other on an edge case nobody tests twice.
 
 Reached from FreeBASIC through 'extern "C" declare ... alias' inside namespace FB -- the pattern inc/string.bi already uses for FORMAT. Note that 'alias' alone is not enough inside a namespace: without the nested extern "C", fbc mangles right past it, and a nested namespace does not inherit an enclosing one either.
 
-Split, SplitChars, Join, SplitCsv and SplitCsvRow are the only ones with FreeBASIC bodies, because their result is an Array( of T ) that the runtime cannot build. They are 'private', so each including module gets its own copy and two modules including the header still link -- the same trade the generic containers make. The C side returns field boundaries rather than strings, so a split is two linear passes instead of the ParseCount-then-Parse-in-a-loop shape, which rescans from the start for every field and is quadratic.
+Split, SplitChars, Join, SplitCsv and SplitCsvRow are the only ones with FreeBASIC bodies, because their result is an Array( of T ) that the runtime cannot build. They are 'private', so each including module gets its own copy and two modules including the header still link -- the same trade the generic containers make. The runtime side returns field boundaries rather than strings, so a split is two linear passes instead of the ParseCount-then-Parse-in-a-loop shape, which rescans from the start for every field and is quadratic.
 
-## ONE UPSTREAM FreeBASIC BUG WORTH KNOWING
+## ONE FreeBASIC QUIRK WORTH KNOWING
 
-LEN cannot parse a NAMESPACE-QUALIFIED function call:
+LEN and SIZEOF do not honour a namespace qualifier on a function call that comes first in
+their operand:
 
 ```freebasic
-print len( FB.Replace( s, "a", "b" ) )    ' error 42: Variable not declared
+print len( FB.Replace( s, "a", "b" ) )    ' fbc: error 42: Variable not declared
 ```
 
-This is not specific to this library, or to USTRING, or to tiko-lang -- stock fbc 1.10.1 fails identically on
+This is not specific to this library or to USTRING -- stock fbc 1.10.1 fails identically on
 
 ```freebasic
 namespace NS
@@ -413,14 +410,16 @@ end namespace
 print len( NS.Twice( t ) )
 ```
 
-Both workarounds are ordinary: write 'using FB' and drop the qualifier, or assign the result first and take LEN of the variable. It is mentioned here only because the qualified spelling is the natural one to reach for before discovering 'using', and the error message points nowhere near the cause.
+The operand may be a TYPE, and 'FB.' may begin one, so the compiler reads the qualifier as a type's, finds no type, and parses what follows it UNQUALIFIED. With no 'Replace' in view that is error 42. With one in view it is worse: that one is called, and measured. Given a global 'function Twice' beside NS's, 'len( NS.Twice( t ) )' calls the global one. The qualifier holds when the call is not the first thing in the operand: '( NS.Twice( t ) )', '"x" & NS.Twice( t )' and 'cast( ... )' all reach NS's. It also holds for a qualified VARIABLE, so 'len( NS.v )' is NS's.
+
+tiko does the same (measured 2026-09-24 against fbc 1.20.0, FBC-Modern), and tests/mir/len-ns-prefix.test and tests/diagnostics/len-ns-prefix.test hold it there. The workarounds are ordinary: write 'using FB' and drop the qualifier, or assign the result first and take LEN of the variable, or put the call in parentheses. It is mentioned here only because the qualified spelling is the natural one to reach for before discovering 'using', and the error message points nowhere near the cause.
 
 ## Money Formatting
 
 `fb/moneyformat.bi` renders an amount the way the user's locale writes money. Assign a numeric value, set the properties you care about, read back the string.
 
 ```freebasic
-#include once "fb/moneyformat.bi"
+#import "std/money"
 using FB
 
 dim as MoneyFormat m = DecimalParse( "-1234.5" ).Value( )
@@ -455,7 +454,7 @@ One page per entry, 46 in all:
 
 ---
 
-**Source:** `docs/string/string.txt` in the tiko-lang repository.
+**Source:** `docs/string/string.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

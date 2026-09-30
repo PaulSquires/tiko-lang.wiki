@@ -2,16 +2,12 @@
 
 # CLogAbs
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The logarithm of the modulus, without forming the modulus.
 
 ## Syntax
 
 ```freebasic
-CLogAbs( byref z as Complex ) as double
+CLogAbs( byref z as Complex ) as float64
 ```
 
 ## Notes
@@ -24,7 +20,7 @@ CLogAbs( byref z as Complex ) as double
 ## Examples
 
 ```freebasic
-#include once "fb/complex.bi"
+#import "std/numeric"
 using FB
 
 print CLogAbs( CSet( 1e300, 1e300 ) )  '' 691.1221014884936
@@ -34,7 +30,7 @@ print CLogAbs( CZero( ) )              '' -1.#INF
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

@@ -2,10 +2,6 @@
 
 # Optional
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Result](Category-Result), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 "nothing is here"
 
 ## Syntax
@@ -21,7 +17,7 @@ Optional( of T )
 ## Examples
 
 ```freebasic
-#include once "fb/result.bi"
+#import "std/outcome"
 using FB
 
 '' Optional is Result's smaller sibling: absence with no explanation.
@@ -33,14 +29,14 @@ dim o as Optional( of integer ) = Some( 42 )
 print o.HasValue( )          '' true
 print o.Value( )             '' 42
 
-dim r as Result( of long, string ) = Fail( of long, string )( "not a number" )
+dim r as Result( of int32, ustring ) = Fail( of int32, ustring )( "not a number" )
 print r.IsOk( )              '' false
 print r.Failure( )           '' not a number -- the part Optional cannot carry
 ```
 
 ---
 
-**Library:** [Result](Category-Result) ✨  
+**Library:** [Result](Category-Result)  
 **Category:** [Result](Category-Result)  
 **Documented under:** Result Or Optional?  
-**Source:** `docs/result/result.txt` in the tiko-lang repository.
+**Source:** `docs/result/result.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

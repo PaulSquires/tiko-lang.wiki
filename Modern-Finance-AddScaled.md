@@ -2,16 +2,12 @@
 
 # AddScaled
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Finance](Category-Finance), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 Adds `c * num / den` to an accumulator, exactly.
 
 ## Syntax
 
 ```freebasic
-CurrencyAccum.AddScaled( byref c as Currency, byval num as longint, byval den as longint )
+CurrencyAccum.AddScaled( byref c as Currency, byval num as int64, byval den as int64 )
 ```
 
 ## Notes
@@ -23,14 +19,14 @@ CurrencyAccum.AddScaled( byref c as Currency, byval num as longint, byval den as
 ## Examples
 
 ```freebasic
-#include once "fb/currency.bi"
+#import "std/money"
 using FB
 
 dim acc as CurrencyAccum
 dim as Currency total_ = CurrencyFromInt( 100 )
 
 '' Exactly one third, three times -- not 0.3333... three times
-for i as long = 1 to 3
+for i as int32 = 1 to 3
     acc.AddScaled( total_, 1, 3 )
 next
 
@@ -39,7 +35,7 @@ print acc.Total( ).ToString( )                '' 100.0000
 
 ---
 
-**Library:** [Finance](Category-Finance) ✨  
+**Library:** [Finance](Category-Finance)  
 **Category:** [Finance](Category-Finance)  
 **Documented under:** Members  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

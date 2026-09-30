@@ -2,29 +2,25 @@
 
 # Capacity
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Array Container](Category-Array), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
-Capacity( ) as long
+Capacity( ) as int32
 ```
 
 ## Examples
 
 ```freebasic
-#include once "fb/array.bi"
+#import "std/containers"
 using FB
 
-dim v as Array( of long )
+dim v as Array( of int32 )
 print v.Capacity         '' 0 -- nothing allocated yet
 
 v.Push( 1 )
 print v.Capacity         '' 8 -- the minimum allocation
 
-for i as long = 2 to 9
+for i as int32 = 2 to 9
     v.Push( i )
 next
 print v.Count & " of " & v.Capacity     '' 9 of 16 -- doubled, not grown by one
@@ -32,7 +28,7 @@ print v.Count & " of " & v.Capacity     '' 9 of 16 -- doubled, not grown by one
 
 ---
 
-**Library:** [Array Container](Category-Array) ✨  
+**Library:** [Array Container](Category-Array)  
 **Category:** [Array](Category-Array)  
 **Documented under:** Members  
-**Source:** `docs/array/array.txt` in the tiko-lang repository.
+**Source:** `docs/array/array.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

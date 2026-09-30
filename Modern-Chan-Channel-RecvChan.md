@@ -2,10 +2,6 @@
 
 # RecvChan
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Goroutines and Channels](Category-Goroutines-and-Channels), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 A receive-only view of a channel.
 
 ## Syntax
@@ -24,17 +20,17 @@ RecvChan( of T )
 ## Examples
 
 ```freebasic
-#include once "fb/channel.bi"
+#import "std/tasks"
 using FB
 
-dim ch as Channel( of long ) = Channel( of long )( 4 )
-dim as long v = 42
+dim ch as Channel( of int32 ) = Channel( of int32 )( 4 )
+dim as int32 v = 42
 ch.Send( v )
 ch.Close( )
 
 '' The consumer's half: it can receive and cannot send or close
-dim r as RecvChan( of long ) = ch
-dim as long got
+dim r as RecvChan( of int32 ) = ch
+dim as int32 got
 print r.Receive( got )       '' true
 print got                    '' 42
 print r.Receive( got )       '' false -- closed and drained
@@ -42,7 +38,7 @@ print r.Receive( got )       '' false -- closed and drained
 
 ---
 
-**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels) ✨  
+**Library:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Category:** [Goroutines and Channels](Category-Goroutines-and-Channels)  
 **Documented under:** Members  
-**Source:** `docs/goroutines/goroutines.txt` in the tiko-lang repository.
+**Source:** `docs/goroutines/goroutines.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

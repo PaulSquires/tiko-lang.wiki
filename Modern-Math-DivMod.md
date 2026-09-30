@@ -2,10 +2,6 @@
 
 # DivMod
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Math Library](Category-Math-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 returns a TUPLE
 
 ## Syntax
@@ -21,12 +17,12 @@ DivMod( a, b )
 ## Examples
 
 ```freebasic
-#include once "fb/mathint.bi"
+#import "std/numeric"
 using FB
 
 '' Quotient and remainder from ONE divide, returned as a TUPLE -- which
 '' is where the tuple feature earns its keep
-dim as long a = 17, b = 5
+dim as int32 a = 17, b = 5
 
 '' DESTRUCTURE it. The fields are named in the signature but the value
 '' is taken apart positionally, so `.quotient` is error 18.
@@ -41,7 +37,7 @@ print r                      '' 2
 
 ---
 
-**Library:** [Math Library](Category-Math-Library) ✨  
+**Library:** [Math Library](Category-Math-Library)  
 **Category:** [Math Library](Category-Math-Library)  
 **Documented under:** Nothing Becomes A Keyword  
-**Source:** `docs/math/math.txt` in the tiko-lang repository.
+**Source:** `docs/math/math.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

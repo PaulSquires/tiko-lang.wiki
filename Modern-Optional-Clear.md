@@ -2,10 +2,6 @@
 
 # Clear
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Optional](Category-Optional), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 O(1)   becomes empty
 
 ## Syntax
@@ -21,7 +17,7 @@ Clear( )
 ## Examples
 
 ```freebasic
-#include once "fb/optional.bi"
+#import "std/outcome"
 using FB
 
 dim o as Optional( of integer ) = Some( 42 )
@@ -39,7 +35,7 @@ print o.ValueOr( dflt )      '' 7
 
 ---
 
-**Library:** [Optional](Category-Optional) ✨  
+**Library:** [Optional](Category-Optional)  
 **Category:** [Optional](Category-Optional)  
 **Documented under:** Members  
-**Source:** `docs/optional/optional.txt` in the tiko-lang repository.
+**Source:** `docs/optional/optional.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

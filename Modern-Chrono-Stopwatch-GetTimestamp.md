@@ -2,16 +2,12 @@
 
 # GetTimestamp
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Chrono Date and Time](Category-Date-and-Time-Chrono), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 The raw monotonic counter value.
 
 ## Syntax
 
 ```freebasic
-Stopwatch.GetTimestamp( ) as longint
+Stopwatch.GetTimestamp( ) as int64
 ```
 
 ## Notes
@@ -23,12 +19,12 @@ Stopwatch.GetTimestamp( ) as longint
 ## Examples
 
 ```freebasic
-#include once "fb/chrono.bi"
+#import "std/chrono"
 using FB
 
-dim as longint a = Stopwatch.GetTimestamp( )
+dim as int64 a = Stopwatch.GetTimestamp( )
 sleep 20, 1
-dim as longint b = Stopwatch.GetTimestamp( )
+dim as int64 b = Stopwatch.GetTimestamp( )
 
 print b > a                  '' -1 (true) -- monotonic
 
@@ -38,7 +34,7 @@ print ( b - a ) / Stopwatch.Frequency( ) < 1.0                '' -1 (true)
 
 ---
 
-**Library:** [Chrono Date and Time](Category-Date-and-Time-Chrono) ✨  
+**Library:** [Chrono Date and Time](Category-Date-and-Time-Chrono)  
 **Category:** [Date and Time (Chrono)](Category-Date-and-Time-Chrono)  
 **Documented under:** Members  
-**Source:** `docs/datetime/datetime.txt` in the tiko-lang repository.
+**Source:** `docs/datetime/datetime.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

@@ -2,14 +2,10 @@
 
 # TuiRatio
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Terminal TUI Library](Category-Terminal-TUI-Library), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
-TuiRatio( byval num as long, byval den as long ) as TuiConstraint
+TuiRatio( byval num as int32, byval den as int32 ) as TuiConstraint
 ```
 
 ## Description
@@ -19,13 +15,13 @@ num/den of the total. TuiRatio( 1, 3 ) is a third -- clearer than TuiPercent( 33
 ## Example
 
 ```freebasic
-#include once "fb/tui.bi"
+#import "std/tui"
 using FB
 
 dim as TuiConstraintArray cs
 cs.Push( TuiRatio( 1, 3 ) )
 cs.Push( TuiRatio( 2, 3 ) )
-dim as Array( of long ) s = TuiSolve( 90, cs )
+dim as Array( of int32 ) s = TuiSolve( 90, cs )
 print s[0], s[1]                  '' 30 60
 ```
 
@@ -35,11 +31,11 @@ print s[0], s[1]                  '' 30 60
 
 ---
 
-**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library) ✨  
+**Library:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Category:** [Terminal TUI Library](Category-Terminal-TUI-Library)  
 **Documented under:** Layout  
-**Working examples:** [hello.bas](Modern-Tui-Example-Hello) · [form.bas](Modern-Tui-Example-Form) · [dashboard.bas](Modern-Tui-Example-Dashboard)  
-**Source:** `docs/tui/tui.txt` in the tiko-lang repository.
+**Working examples:** [hello.tiko](Modern-Tui-Example-Hello) · [form.tiko](Modern-Tui-Example-Form) · [dashboard.tiko](Modern-Tui-Example-Dashboard)  
+**Source:** `docs/tui/tui.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
 
 
 ---

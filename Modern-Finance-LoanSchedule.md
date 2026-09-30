@@ -2,10 +2,6 @@
 
 # LoanSchedule
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Finance](Category-Finance), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -16,7 +12,7 @@ LoanSchedule( loanTerms, extras( ) )
 ## Examples
 
 ```freebasic
-#include once "fb/finance.bi"
+#import "std/money"
 using FB
 
 '' The amortization schedule -- LAZY, holding the terms rather than the
@@ -30,7 +26,7 @@ print sched.Value( ).Payment( ).ToStringFixed( 2 )       '' 2385.36
 
 '' Walk it with FOR EACH; the iterator owns no resource, so abandoning
 '' the loop early leaks nothing.
-dim as long n = 0
+dim as int32 n = 0
 dim as Decimal lastBalance = DecimalZero( )
 for each row in sched.Value( )
     n += 1
@@ -42,7 +38,7 @@ print lastBalance.IsZero( )              '' true -- EXACTLY zero
 
 ---
 
-**Library:** [Finance](Category-Finance) ✨  
+**Library:** [Finance](Category-Finance)  
 **Category:** [Finance](Category-Finance)  
 **Documented under:** Nothing Becomes A Keyword  
-**Source:** `src/inc/fb/finloan.bi` in the tiko-lang repository.
+**Source:** `src/inc/fb/finloan.bi` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

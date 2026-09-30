@@ -2,10 +2,6 @@
 
 # OrderedMap.TryCeiling
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [OrderedMap and OrderedSet](Category-OrderedMap), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -15,10 +11,10 @@ TryCeiling( k, byref outk ) as boolean
 ## Examples
 
 ```freebasic
-#include once "fb/orderedmap.bi"
+#import "std/containers"
 using FB
 
-dim m as OrderedMap( of integer, string )
+dim m as OrderedMap( of integer, ustring )
 m.Put( 10, "ten" ) : m.Put( 20, "twenty" ) : m.Put( 30, "thirty" )
 
 dim as integer k
@@ -33,7 +29,7 @@ print m.TryCeiling( 99, k )            '' false -- every key is smaller
 
 ---
 
-**Library:** [OrderedMap and OrderedSet](Category-OrderedMap) ✨  
+**Library:** [OrderedMap and OrderedSet](Category-OrderedMap)  
 **Category:** [OrderedMap](Category-OrderedMap)  
 **Documented under:** Members  
-**Source:** `docs/ordered/ordered.txt` in the tiko-lang repository.
+**Source:** `docs/ordered/ordered.txt` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).

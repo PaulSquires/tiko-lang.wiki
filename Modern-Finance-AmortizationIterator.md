@@ -2,10 +2,6 @@
 
 # AmortizationIterator
 
-[![tiko-lang](https://img.shields.io/badge/tiko--lang-extension-8A2BE2?style=flat-square)](What-Is-tiko-lang)
-
-> ✨ **tiko-lang API.** Part of [Finance](Category-Finance), added by tiko-lang. Not available in stock FreeBASIC 1.20.0.
-
 ## Syntax
 
 ```freebasic
@@ -15,7 +11,7 @@ it.IsValid( )  it.Value( )  it.MoveNext( )
 ## Examples
 
 ```freebasic
-#include once "fb/finance.bi"
+#import "std/money"
 using FB
 
 '' The structural iterator protocol, which is what FOR EACH uses.  Walk
@@ -27,7 +23,7 @@ var sched = LoanSchedule( t )
 var it = sched.Value( ).GetIterator( )
 
 '' The first three rows.
-dim as long k = 0
+dim as int32 k = 0
 while( it.IsValid( ) andalso ( k < 3 ) )
     print it.Value( ).Period_; " "; it.Value( ).Interest_.ToStringFixed( 2 )
     it.MoveNext( )
@@ -41,7 +37,7 @@ print k                                  '' 3
 
 ---
 
-**Library:** [Finance](Category-Finance) ✨  
+**Library:** [Finance](Category-Finance)  
 **Category:** [Finance](Category-Finance)  
 **Documented under:** Nothing Becomes A Keyword  
-**Source:** `src/inc/fb/finloan.bi` in the tiko-lang repository.
+**Source:** `src/inc/fb/finloan.bi` in the [FBC-Modern repository](https://github.com/PaulSquires/fbc-modern).
