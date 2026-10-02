@@ -10,8 +10,11 @@ The language and its standard library first, then the compatibility reference: t
 - [For Each](Category-For-Each) — 5 pages
 - [Iterators](Category-Iterators) — 1 pages
 - [Tuples](Category-Tuples) — 1 pages
+- [Array Results](Category-Array-Results) — 1 pages
+- [Collection Initializers](Category-Collection-Initializers) — 1 pages
 - [Defer](Category-Defer) — 1 pages
 - [Lambdas](Category-Lambdas) — 1 pages
+- [Block Strings](Category-Block-Strings) — 1 pages
 - [Foreign Library Linking](Category-Foreign-Library-Linking) — 2 pages
 - [C Header Import](Category-C-Header-Import) — 2 pages
 - [UString](Category-UString) — 1 pages

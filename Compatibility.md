@@ -6,7 +6,7 @@ The reference is the official **fbc 1.20.0**, built from FreeBASIC's master bran
 
 The **diagnostic text** is tiko's own. Every message has a stable `TKOnnnn` id. fbc's error numbers survive only where a program can see them, through `ERR`.
 
-**What fbc 1.20 does not have is not a compatibility difference.** Generics, tuples, `defer`, lambdas, `ustring`, the fixed-width type names, `spawn` and channels, `#cinclude` and `#import` are tiko's own. Code that uses them does not compile under fbc 1.20. `dim a as int8` is fbc error 14, and `defer x` is error 42. The [Feature Index](Feature-Index) lists them. This page is about the code that both compilers accept, or one of them should.
+**What fbc 1.20 does not have is not a compatibility difference.** Generics, tuples, collection initializers, `defer`, lambdas, `ustring`, the fixed-width type names, `spawn` and channels, `#cinclude` and `#import` are tiko's own. Code that uses them does not compile under fbc 1.20. `dim a as int8` is fbc error 14, and `defer x` is error 42. The [Feature Index](Feature-Index) lists them. This page is about the code that both compilers accept, or one of them should.
 
 ## What does not compile under tiko
 
@@ -34,6 +34,8 @@ Each of these is a diagnostic, not a silent difference:
 - `defer x` is `TKO0874` under tiko, and a bare `defer` is `TKO0828`. fbc says error 42 for both.
 - `defer q + 1` compiles under tiko with no diagnostic.
 - `defer:` is a label in both compilers.
+
+**A `"""` that ends its line opens a [block string](Category-Block-Strings) in tiko.** In fbc it is a string missing its closing quote: warning 12, and the value is one `"`. tiko reads every line up to one that starts with `"""` as the string's text instead, or reports `TKO0207` when none follows. This is the only spelling whose meaning changed: `"""abc"""` is still the five-character `"abc"` and `""""` is still one quote, in both compilers. No line of the vendored fbc suite (2,750 files), `pkg/` or `tests/` has a `"""` ending it.
 
 **tiko accepts some programs that fbc rejects.** What was confirmed:
 
