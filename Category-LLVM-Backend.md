@@ -24,14 +24,13 @@ Each target has its own triple:
 | Target | clang triple |
 | --- | --- |
 | `win64-msvc` (default on Windows) | `x86_64-pc-windows-msvc` |
-| `win64` (MinGW ABI) | `x86_64-w64-windows-gnu` |
 | `linux-x86_64` (default on Linux) | `x86_64-pc-linux-gnu` |
 
 ## What you need: clang
 
 **clang 18 or newer, installed by you.** Nothing is bundled.
 
-tiko does **not** search `PATH`. It runs `C:\Program Files\LLVM\bin\clang.exe` on Windows and `/usr/bin/clang` on Linux, or whatever `TKO_CLANG` names. It takes `llvm-ar` and `llvm-rc` from the same directory. The link uses lld; on Linux it falls back to the system `ld` when there is no `ld.lld` beside clang or in `/usr/bin`.
+tiko runs whatever `TKO_CLANG` names. Without it, tiko runs `C:\Program Files\LLVM\bin\clang.exe` on Windows and `/usr/bin/clang` on Linux, and searches `PATH` only when that file is absent. It takes `llvm-ar` and `llvm-rc` from the same directory. The link uses lld; on Linux it falls back to the system `ld` when there is no `ld.lld` beside clang or in `/usr/bin`.
 
 If clang is not there, tiko says so and stops:
 
