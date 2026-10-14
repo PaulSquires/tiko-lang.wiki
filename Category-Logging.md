@@ -335,10 +335,6 @@ The logger's own level methods keep their plain names -- `lg.Error( "boom" )`, `
 
 One more, for anyone deriving from these types: `type Logger as Logger_` makes Logger an incomplete type inside the module, so a member returning a logger by value is declared `as Logger_`. Callers write `dim as Logger`.
 
-## Not Provided
-
-Each was considered and declined: OS-native sinks (OutputDebugString, the Windows Event Log, syslog), printf-style format strings, sampling and rate limiting, file-based configuration, and a logger hierarchy resolved by dotted name. The next section shows how little an OS-native sink takes.
-
 ## Writing Your Own Sink
 
 The interface is public, and this is the whole of the sink a Windows GUI program wants -- there is no console for ConsoleSink to write to:
@@ -373,16 +369,6 @@ function DebugSink.DroppedCount( ) as uint64 : return 0 : end function
 `Write` must not fail and must not log, and it takes its own lock for the whole write when more than one thread can reach it.
 
 std/logs declares none of the handful of Win32 functions it needs itself: it resolves them at run time with DYLIBLOAD / DYLIBSYMBOL. Declaring GetStdHandle at module level would clash with windows.bi in every program that includes it -- and most programs that want a logger are Win32 programs.
-
-## Measured And Not Measured
-
-Asserted: a filtered call performs no sink write **and** no value construction; four threads × 10,000 records through one sink produce an exact line count with no line containing a fragment of another; the text output is byte-exact with colour forced both ways.
-
-Not measured: throughput. There is no benchmark, so "a lock per sink is cheap enough" is an argument, not a number.
-
-Not observed: ConsoleSink's own serialisation. The thread test drives a capture sink built on the identical mutex-around-render-and-emit pattern; seeing the shipped sink's writes would need a child process with redirected stderr.
-
-Not exercised by any test: the Windows **console** path. Under the harness stderr is redirected, so every run took the not-a-console branch -- WriteConsoleW, the VT-mode enable and the wide encoding have been run by hand only.
 
 ## Tests
 
