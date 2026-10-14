@@ -1,4 +1,4 @@
-[Home](Home) › [Using the FreeBASIC compiler](Category-Using-the-FreeBASIC-compiler) › **Compiler Option: -i**
+[Home](Home) › **Compiler Option: -i**
 
 # Compiler Option: -i
 
@@ -26,12 +26,7 @@ See also
 
 - [`#include`](procedures-Include)
 - [Compiler Option: -include](Compiler-Option-Include)
-- [Header Files](Header-Files-Bi)
 - [Using the Command Line](Quick-Start#compile-a-program)
-
----
-
-**Category:** [Using the FreeBASIC compiler](Category-Using-the-FreeBASIC-compiler)
 
 ---
 

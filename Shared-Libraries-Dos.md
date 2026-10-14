@@ -1,4 +1,4 @@
-[Home](Home) › [Programmer's Guide](Category-Programmer-s-Guide) › **Shared Libraries - DOS**
+[Home](Home) › **Shared Libraries - DOS**
 
 # Shared Libraries - DOS
 
@@ -257,15 +257,10 @@ End Sub
 
 See also
 
-- [Shared Libraries](Shared-Libraries)
 - [`#inclib`](Inclib)
 - [`#include`](procedures-Include)
 - [Compiler Option: -dll](Compiler-Option-Dll)
 - [Compiler Option: -dylib](Compiler-Option-Dylib)
-
----
-
-**Category:** [Programmer's Guide](Category-Programmer-s-Guide)
 
 ---
 

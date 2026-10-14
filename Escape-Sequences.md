@@ -1,4 +1,4 @@
-[Home](Home) › [Language Documentation](Category-Language-Documentation) › **Escape Sequences**
+[Home](Home) › **Escape Sequences**
 
 # Escape Sequences
 
@@ -35,14 +35,9 @@ See also
 
 - [Operator ! (Escaped String)](Operator-Escaped-String-Literal)
 - [Operator $ (Non-Escaped String)](Operator-Non-Escaped-String-Literal)
-- [`Option Escape`](Option-Escape)
 - [`String`](String)
 - [`Chr`](Chr)
 - [Literals](Literals)
-
----
-
-**Category:** [Language Documentation](Category-Language-Documentation)
 
 ---
 

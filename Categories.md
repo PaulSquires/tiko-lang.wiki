@@ -46,8 +46,6 @@ The language and its standard library first, then the compatibility reference: t
 
 ## Compatibility reference (the FreeBASIC manual)
 
-- [Language Documentation](Category-Language-Documentation) — 8 pages
-- [Programmer's Guide](Category-Programmer-s-Guide) — 4 pages
 - [Variable Declarations](Category-Variable-Declarations) — 8 pages
 - [Standard Data Types](Category-Standard-Data-Types) — 21 pages
 - [User Defined Types](Category-User-Defined-Types) — 27 pages
@@ -76,12 +74,3 @@ The language and its standard library first, then the compatibility reference: t
 - [Intrinsic Defines](Category-Intrinsic-Defines) — 81 pages
 - [Miscellaneous Keywords](Category-Miscellaneous-Keywords) — 36 pages
 - [Modularizing](Category-Modularizing) — 13 pages
-- [Using the FreeBASIC compiler](Category-Using-the-FreeBASIC-compiler) — 74 pages
-- [Compiler](Category-Compiler) — 5 pages
-- [Compiler Options](Category-Compiler-Options) — 3 pages
-- [Compiler Switches](Category-Compiler-Switches) — 23 pages
-- [FreeBASIC dialects and QBASIC](Category-FreeBASIC-dialects-and-QBASIC) — 3 pages
-- [Tutorials](Category-Tutorials) — 223 pages
-- [FAQs](Category-FAQs) — 6 pages
-- [Miscellaneous](Category-Miscellaneous) — 9 pages
-- [Reference](Category-Reference) — 22 pages

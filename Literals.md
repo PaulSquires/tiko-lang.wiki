@@ -1,4 +1,4 @@
-[Home](Home) › [Language Documentation](Category-Language-Documentation) › **Literals**
+[Home](Home) › **Literals**
 
 # Literals
 
@@ -137,7 +137,7 @@ Print "See the ""word"" contained in double quotes."
  String literals can contain escape sequences if the string literal is prefixed by the [`! Operator`](Operator-Escaped-String-Literal) (Escaped String Literal). See [Escape Sequences](Escape-Sequences) for a list of accepted escape sequences.  
  `Print !"Hello\nWorld!"`
 
- By default, string literals are non-escaped unless [`Option Escape`](Option-Escape) was used in the source in which case all string literals following are by default escaped.
+ By default, string literals are non-escaped unless `Option Escape` was used in the source in which case all string literals following are by default escaped.
 
  A string may be explicitly specified as non-escaped when prefixed by the [`$ Operator`](Operator-Escaped-String-Literal) (Non-Escaped String Literal).  
  `Print $"C:\temp"`
@@ -166,10 +166,6 @@ See also
 - [`Const`](Const)
 - [`Standard Data Types`](Standard-Data-Types)
 - [`Table with variable types overview, limits and suffixes`](Standard-Data-Type-Limits)
-
----
-
-**Category:** [Language Documentation](Category-Language-Documentation)
 
 ---
 

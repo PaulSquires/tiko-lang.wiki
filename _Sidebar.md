@@ -53,8 +53,6 @@
 
 ### FreeBASIC manual
 
-- [Language Documentation](Category-Language-Documentation)
-- [Programmer's Guide](Category-Programmer-s-Guide)
 - [Variable Declarations](Category-Variable-Declarations)
 - [Standard Data Types](Category-Standard-Data-Types)
 - [User Defined Types](Category-User-Defined-Types)
@@ -83,15 +81,6 @@
 - [Intrinsic Defines](Category-Intrinsic-Defines)
 - [Miscellaneous Keywords](Category-Miscellaneous-Keywords)
 - [Modularizing](Category-Modularizing)
-- [Using the FreeBASIC compiler](Category-Using-the-FreeBASIC-compiler)
-- [Compiler](Category-Compiler)
-- [Compiler Options](Category-Compiler-Options)
-- [Compiler Switches](Category-Compiler-Switches)
-- [FreeBASIC dialects and QBASIC](Category-FreeBASIC-dialects-and-QBASIC)
-- [Tutorials](Category-Tutorials)
-- [FAQs](Category-FAQs)
-- [Miscellaneous](Category-Miscellaneous)
-- [Reference](Category-Reference)
 
 ---
 

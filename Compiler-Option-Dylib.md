@@ -1,4 +1,4 @@
-[Home](Home) › [Using the FreeBASIC compiler](Category-Using-the-FreeBASIC-compiler) › **Compiler Option: -dylib**
+[Home](Home) › **Compiler Option: -dylib**
 
 # Compiler Option: -dylib
 
@@ -23,13 +23,8 @@ Platform Differences
 See also
 
 - [`__FB_OUT_DLL__`](Fb-Out-Dll)
-- [Shared Libraries](Shared-Libraries)
 - [Using the Command Line](Quick-Start#compile-a-program)
 - [Compiler Option: -dll](Compiler-Option-Dll)
-
----
-
-**Category:** [Using the FreeBASIC compiler](Category-Using-the-FreeBASIC-compiler)
 
 ---
 

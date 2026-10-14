@@ -1,4 +1,4 @@
-[Home](Home) › [Using the FreeBASIC compiler](Category-Using-the-FreeBASIC-compiler) › **Compiler Option: -export**
+[Home](Home) › **Compiler Option: -export**
 
 # Compiler Option: -export
 
@@ -15,12 +15,7 @@ The `-export` compiler option exports symbols for dynamic linkage.
 See also
 
 - [`Export`](Export)
-- [Shared Libraries](Shared-Libraries)
 - [Using the Command Line](Quick-Start#compile-a-program)
-
----
-
-**Category:** [Using the FreeBASIC compiler](Category-Using-the-FreeBASIC-compiler)
 
 ---
 
