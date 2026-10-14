@@ -2,7 +2,7 @@
 
 # Foreign Library Linking
 
-> 📘 **Also in this category:** [#foreignlib Tutorial](modern-Foreignlib-tutorial)
+> 📘 **Also in this category:** [#foreignlib Tutorial](modern-Foreignlib-tutorial) · [Using C Libraries Tutorial](Using-C-Libraries-Tutorial): SQLite, raylib, GLFW and SDL3, step by step
 
 ## Syntax
 
@@ -50,6 +50,12 @@ matches, the error lists every path that was tried.
 
 ## Remarks
 
+- **A `.dll` with no import library** (tiko, windows-x86_64, since 2026-10-13). When a `dynamic` spec
+  matches only a `.dll`, the link reads the DLL's export table, writes a `.def` naming the DLL as
+  its export directory names it (the name it was built as, not the file's), and makes the import
+  library with `llvm-dlltool` from clang's LLVM directory; it is deleted with the objects. An
+  export in a section with no code is written `DATA`. A file that is not a 64-bit x86-64 DLL is
+  `TKO0172`. A `.dll.a` or `.lib` with a matching name is found first and used as it is.
 - A `#foreignlib` contributes its libraries to the link whether or not any
   declaration names it, exactly as [`#inclib`](Inclib) does.
 - **`static` / `dynamic` is ignored for a `"system:"` spec.** The resolver hands
@@ -81,7 +87,7 @@ Together they let a binding ship **entirely inside your own source tree**:
 
 with no `Declare` and no `#ifdef` anywhere in the using code.
 
-> ⚠️ **The two do not resolve paths the same way.** `#foreignlib` resolves its library relative to the **file containing the directive**, which is the whole reason it exists. `#cinclude` does not: the header is resolved by **Clang**, against the compiler's working directory plus any `-cinclude` directories. A vendored header therefore still needs `tiko app.tiko -cinclude mylib/vendor` on the command line. See [#cinclude](modern-Cinclude) for the detail.
+> ℹ️ **How each finds its file.** `#foreignlib` resolves its library relative to the **file containing the directive**, which is the whole reason it exists. `#cinclude` looks for a quoted header under the **working directory** first, then **beside the file containing the directive**, then in each `-cinclude` directory (tiko since 2026-10-13; FBC-Modern searches only the working directory and `-cinclude`). So `mylib.ti` can name `"vendor/mylib.h"` and build from anywhere. A header that includes others with angle brackets still needs its include directory given with `-cinclude`. Because the working directory is searched first, a same-named header there wins. See [Using C Libraries](Using-C-Libraries-Tutorial).
 
 ### See also
 
@@ -117,7 +123,7 @@ declare function mylib_add cdecl lib MYLIB alias "mylib_add" _
 
 ## Pages in this category
 
-[#foreignlib](modern-Foreignlib) · [#foreignlib Tutorial](modern-Foreignlib-tutorial)
+[#foreignlib](modern-Foreignlib) · [#foreignlib Tutorial](modern-Foreignlib-tutorial) · [Using C Libraries Tutorial](Using-C-Libraries-Tutorial)
 
 ---
 
