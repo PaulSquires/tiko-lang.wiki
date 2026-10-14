@@ -12,7 +12,7 @@ dim q as (int32, ustring) = (3, "hi")
 print p = q                          ' true
 ```
 
-A tuple is an anonymous aggregate spelled '(T, U)' in any type position and '(a, b)' in any expression position. No '#include', no namespace, no runtime support -- it is a language feature.
+A tuple is an anonymous aggregate spelled '(T, U, ...)' in any type position and '(a, b, ...)' in any expression position. No '#include', no namespace, no runtime support -- it is a language feature.
 
 ## Why It Exists
 
@@ -46,6 +46,18 @@ declare sub h( byref p as (int32, int32) )
 ```
 
 Minimum arity is TWO. '(long)' is a syntax error, not a 1-tuple -- see NO 1-TUPLES below.
+
+There is no maximum. A tuple has as many elements as it is written with, and the return type, the literal and destructuring work the same at three elements as at two:
+
+```freebasic
+function foo( ) as (a as int32, b as int64, c as float64)
+    return (10, 20, 30.45)
+end function
+
+var (d, e, f) = foo( )
+
+print d, e, f                        ' prints: 10             20            30.45
+```
 
 The fields are named '\_1' through '\_N':
 
@@ -332,10 +344,6 @@ if (a, b) = (c, d)       element-wise comparison
 print (a, b)             TKO0871: a tuple has no printable form
 ```
 
-## Dialects
-
-tiko implements `#lang "fb"` only -- `#lang "qb"` is `TKO0317: unsupported language mode 'qb'` -- so tuples have no per-dialect rules.
-
 ## Separate Compilation
 
 Two modules that both mention '(long, string)' must produce the same external symbol, or a tuple-returning function cannot be called across a module boundary. Nothing is shared between them and nothing is written to disk: each module RE-DERIVES the name from the element types alone.
@@ -450,8 +458,6 @@ link-compatible name passes.
 `tests/vendor/fbc-tests/errors/tuple-errors.bas` collects the error cases.
 
 `errors/tuple-foreach-errors.bas`, beside it, covers the 'for each (k, v)' diagnostics. AS and BYREF on the list form get a file each: they are rejected while the binding is still being read, before the FOR compound is pushed, so the error skip leaves the following 'next' orphaned and suppresses every later diagnostic in the same file.
-
-fblite/tuple.bas, qb/tuple.bas and deprecated/tuple.bas run the destructuring forms in three other dialects. They are outside tiko's scope, which is `#lang "fb"` only.
 
 Under tiko: basic, identity, literal, dtor, destructure, equality, equality-overload and for-each build and run with exit 0; no-regress.bas compiles; and the two-module tuple-mm-main.bas + tuple-mm-a.bas builds and runs clean when both files are given to one `tiko` invocation (see IMPLEMENTATION for separate compilation). tiko's own suite: `tests/types/tuple-type.test` and eight `tests/mir/tuple-*.test` files.
 
