@@ -13,7 +13,7 @@ No. It is a separate compiler with its own frontend, its own typed IR and an LLV
 If it is `#lang "fb"` code, that is the aim. The known exceptions are listed on [Compatibility](Compatibility). They include `qb`/`fblite`/`deprecated` dialect code and inline `ASM`, each refused with a diagnostic. Code that must know it is being built by tiko tests `#ifdef __TIKO_COMPILER__`.
 
 **Do I have to build anything?**
-Yes, once. The repository holds the compiler's source, not a prebuilt toolchain. `bash build/package.sh --verify` builds one for your host. It needs the seed -- the earlier tiko release `sh seed/fetch-seed.sh` fetches -- to compile tiko, and clang to run it. See [Quick Start](Quick-Start).
+Normally not. Toolchains are published ready-built as GitHub [Releases](https://github.com/PaulSquires/tiko-lang/releases) -- the newest one titled *tiko toolchains* -- with one archive per host: `tiko-windows-x86_64-<commit>.zip` and `tiko-linux-x86_64-<commit>.tar.gz`. Unpack the one for your host and it is ready; the only other thing it needs is clang, to run (see *Which backends?* below). Building tiko from its source is for working on the compiler itself: `bash build/package.sh --verify` builds a toolchain for your host, compiling tiko with the seed -- the earlier tiko release `sh seed/fetch-seed.sh` fetches. See [Quick Start](Quick-Start).
 
 **Which targets are supported?**
 - `windows-x86_64`: the default on Windows, and it needs no Visual Studio.
@@ -22,7 +22,7 @@ Yes, once. The repository holds the compiler's source, not a prebuilt toolchain.
 x86-64 only: `-m32` and `-target win32` are refused. There is no macOS or ARM64 target.
 
 **Which backends?**
-One: tiko emits LLVM IR and runs clang. There is no `-gen` switch. clang 18 or newer must be installed; tiko looks for it at a fixed path or in `TKO_CLANG`, not on `PATH`. See [LLVM Backend](Category-LLVM-Backend).
+One: tiko emits LLVM IR and runs clang. There is no `-gen` switch. clang 18 or newer must be installed; tiko takes `TKO_CLANG` first, then the default install path, then `clang` on `PATH`. See [LLVM Backend](Category-LLVM-Backend).
 
 **Can I use inline `ASM`?**
 Not in tiko. It is refused with `TKO0407` rather than miscompiled.
