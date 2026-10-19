@@ -1,0 +1,30 @@
+[Home](Home) › [Date and Time (Chrono)](Category-Date-and-Time-Chrono) › [Chrono Date and Time](Category-Date-and-Time-Chrono) › **DateTime.PrevWeekday**
+
+# DateTime.PrevWeekday
+
+Returns the same time on the previous given weekday, always strictly earlier.
+
+## Syntax
+
+```freebasic
+DateTime.PrevWeekday( dow )
+```
+
+## Examples
+
+```freebasic
+#import "std/chrono"
+using chrono
+
+dim as DateTime d = DateTime( 2026, 8, 13, 14, 30, 5, 123 )
+'' The previous Monday, strictly before this value
+print d.PrevWeekday( DT_MONDAY ).ToIsoString( )     '' 2026-08-10T14:30:05.1230000
+
+'' Strictly before, so a value already on a Monday goes back a full week
+```
+
+---
+
+**Library:** [Chrono Date and Time](Category-Date-and-Time-Chrono)  
+**Category:** [Date and Time (Chrono)](Category-Date-and-Time-Chrono)  
+**Documented under:** The Members

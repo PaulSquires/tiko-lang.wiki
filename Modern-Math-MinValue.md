@@ -2,7 +2,7 @@
 
 # MinValue
 
-The smallest value added to a running accumulator.
+Returns the smallest value added so far.
 
 ## Syntax
 
@@ -14,7 +14,7 @@ RunningStats.MinValue( ) as float64
 
 - Tracked as values arrive, so it costs one comparison per `Add` rather than a second pass.
 - `MinOf` is the array equivalent.
-- On an empty accumulator it reads as 0.
+- On an empty accumulator it reads as NaN.
 
 ## Examples
 

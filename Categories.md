@@ -4,6 +4,8 @@
 
 The language and its standard library first, then the compatibility reference: the FreeBASIC manual, whose pages describe the `#lang "fb"` dialect tiko compiles.
 
+Looking for a function by what it does? The [Function Finder](Function-Finder) groups every function by task.
+
 ## The tiko language
 
 - [Generics](Category-Generics) — 1 pages
@@ -23,6 +25,9 @@ The language and its standard library first, then the compatibility reference: t
 - [Nullptr](Category-Nullptr) — 1 pages
 - [String Library](Category-String-Library) — 39 pages
 - [Format](Category-Format) — 1 pages
+- [Codec](Category-Codec) — 1 pages
+- [Hash](Category-Hash) — 1 pages
+- [UUID](Category-UUID) — 1 pages
 - [Array](Category-Array) — 22 pages
 - [Map](Category-Map) — 15 pages
 - [Set](Category-Set) — 11 pages
@@ -30,7 +35,13 @@ The language and its standard library first, then the compatibility reference: t
 - [OrderedMap](Category-OrderedMap) — 18 pages
 - [OrderedSet](Category-OrderedSet) — 17 pages
 - [Sorting](Category-Sorting) — 9 pages
+- [Searching](Category-Searching) — 1 pages
+- [PriorityQueue](Category-PriorityQueue) — 1 pages
+- [Deque](Category-Deque) — 1 pages
+- [BitSet](Category-BitSet) — 1 pages
 - [Optional](Category-Optional) — 7 pages
+- [OS](Category-OS) — 1 pages
+- [Process](Category-Process) — 1 pages
 - [Result](Category-Result) — 10 pages
 - [Smart Pointers](Category-Smart-Pointers) — 12 pages
 - [Date and Time (Chrono)](Category-Date-and-Time-Chrono) — 191 pages

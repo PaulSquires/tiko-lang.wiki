@@ -2,7 +2,7 @@
 
 # Ermn
 
-Error reporting function
+Returns a pointer to the name of the source file where the last error happened.
 
 ## Syntax
 
@@ -18,7 +18,7 @@ An error reporting function returning a pointer to the name of the module.
 
 Returns a pointer to the string identifying the module where the error occurred.
 
- Returns NULL if the source is not compiled with the *[-exx](Compiler-Option-Exx)* compiler option.
+ The module name is recorded whether or not the source is compiled with the *[-exx](Compiler-Option-Exx)* compiler option. It is [`Erfn`](Erfn) that returns NULL without *-exx*.
 
 ## Remarks
 
@@ -43,38 +43,32 @@ Returns a pointer to the string identifying the module where the error occurred.
 ## Examples
 
 ```freebasic
-'' test.bas
+'' test.tiko -- compile with: tiko -exx test.tiko
 
-'' compile with fbc -exx -lang fblite test.bas
+sub Generate_Error
 
-#lang "fblite"
+  on error goto handler
 
-Sub Generate_Error
+  error 1000
 
-  On Error Goto Handler
+  exit sub
 
-  Error 1000
+handler:
 
-  Exit Sub
+  print "Error Function: "; *erfn( )
 
-Handler:
+  print "Error Module  : "; *ermn( )
 
-  Print "Error Function: "; *Erfn()
+end sub
 
-  Print "Error Module  : "; *Ermn()
-
-  Resume Next
-
-End Sub
-
-Generate_Error
+Generate_Error( )
 ```
 
  **Output:**
 
 ```freebasic
 Error Function: GENERATE_ERROR
-Error Module  : test.bas
+Error Module  : test.tiko
 ```
 
 ---

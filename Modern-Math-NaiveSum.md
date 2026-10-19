@@ -2,12 +2,12 @@
 
 # NaiveSum
 
-the fast one, named so you meant it
+Adds up an array with a plain loop: faster than Sum, but small values can be lost.
 
 ## Syntax
 
 ```freebasic
-NaiveSum( a( ) )
+NaiveSum( byref a as Array( of T ) ) as float64
 ```
 
 ## Notes
@@ -18,14 +18,16 @@ NaiveSum( a( ) )
 
 ```freebasic
 #import "std/numeric"
+#import "std/containers"
 using numeric
+using containers
 
 '' The straight loop -- FASTER, and NAMED SO YOU MEANT IT
-dim as float64 a( 0 to 3 ) = { 1e16, 1.0, -1e16, 1.0 }
+dim as Array( of float64 ) a = { 1e16, 1.0, -1e16, 1.0 }
 
-print NaiveSum( a( ) )       '' 1 -- one of the two 1.0s vanished into
+print NaiveSum( a )       '' 1 -- one of the two 1.0s vanished into
                              '' the 1e16 and never came back
-print Sum( a( ) )            '' 2 -- compensated, so both survive
+print Sum( a )            '' 2 -- compensated, so both survive
 
 '' Use it when the values are of similar magnitude and the count is
 '' small; use Sum when they are not, or when you do not know

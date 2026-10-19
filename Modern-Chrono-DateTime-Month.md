@@ -1,0 +1,28 @@
+[Home](Home) › [Date and Time (Chrono)](Category-Date-and-Time-Chrono) › [Chrono Date and Time](Category-Date-and-Time-Chrono) › **DateTime.Month**
+
+# DateTime.Month
+
+Returns the month, 1 to 12.
+
+## Syntax
+
+```freebasic
+DateTime.Month
+```
+
+## Examples
+
+```freebasic
+#import "std/chrono"
+using chrono
+
+dim as DateTime d = DateTime( 2026, 8, 13, 14, 30, 5, 123 )
+print d.Month                '' 8 -- ONE-BASED, January is 1
+print DateTime.MonthName( d.Month )      '' August
+```
+
+---
+
+**Library:** [Chrono Date and Time](Category-Date-and-Time-Chrono)  
+**Category:** [Date and Time (Chrono)](Category-Date-and-Time-Chrono)  
+**Documented under:** The Members

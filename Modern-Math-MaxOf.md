@@ -2,29 +2,31 @@
 
 # MaxOf
 
-The largest value in the array.
+Returns the largest value in an array, or NaN if it is empty.
 
 ## Syntax
 
 ```freebasic
-MaxOf( a( ) as T ) as float64
+MaxOf( byref a as Array( of T ) ) as float64
 ```
 
 ## Notes
 
 - The array counterpart of `Max`, which takes two values.
-- An empty array gives 0.
+- An empty array gives NaN.
 
 ## Examples
 
 ```freebasic
 #import "std/numeric"
+#import "std/containers"
 using numeric
+using containers
 
-dim as float64 a( 0 to 4 ) = { 2.0, 4.0, 4.0, 4.0, 6.0 }
+dim as Array( of float64 ) a = { 2.0, 4.0, 4.0, 4.0, 6.0 }
 
-print MaxOf( a( ) )          '' 6
-print MaxOf( a( ) ) - MinOf( a( ) ) = Range( a( ) )   '' -1 (true)
+print MaxOf( a )          '' 6
+print MaxOf( a ) - MinOf( a ) = Range( a )   '' -1 (true)
 ```
 
 ---

@@ -184,7 +184,7 @@ Every module below is imported as `#import "std/<name>"` and used as `<name>.Som
 | Module | What it holds | Reference |
 |---|---|---|
 | `std/strings` | `Split`, `Join`, `Replace`, `Between`, padding, `Format` | [String Library](Category-String-Library) · [Format](Category-Format) |
-| `std/containers` | `Array`, `Map`, `Set`, `OrderedMap`, `OrderedSet`, `LinkedList`, sorting | [Map](Category-Map) · [Array](Category-Array) · [Sorting](Category-Sorting) |
+| `std/containers` | `Array`, `Map`, `Set`, `OrderedMap`, `OrderedSet`, `LinkedList`, `PriorityQueue`, `Deque`, `BitSet`, sorting, searching | [Map](Category-Map) · [Array](Category-Array) · [Sorting](Category-Sorting) · [Searching](Category-Searching) |
 | `std/fs` | Paths, files, directories, globbing | [Filesystem](Category-Filesystem) |
 | `std/chrono` | Dates, times, durations, time zones | [Date and Time](Category-Date-and-Time-Chrono) |
 | `std/tasks` | `spawn`, channels, `select channel`, wait groups (build with `-mt`) | [Goroutines and Channels](Category-Goroutines-and-Channels) |
@@ -194,6 +194,11 @@ Every module below is imported as `#import "std/<name>"` and used as `<name>.Som
 | `std/logs` | Logging at levels, to the console or a file | [Logging](Category-Logging) |
 | `std/tui` | Terminal user interfaces | [Terminal UI](Category-Terminal-TUI-Library) |
 | `std/memory` | Smart pointers | [Smart Pointers](Category-Smart-Pointers) |
+| `std/codec` | Base64, hex and percent-encoding; numbers in byte buffers | [Codec](Category-Codec) |
+| `std/uuids` | UUIDs: random and time-ordered | [UUID](Category-UUID) |
+| `std/hash` | Checksums, SHA-2, HMAC | [Hash](Category-Hash) |
+| `std/os` | Arguments, environment, host facts, Ctrl-C | [OS](Category-OS) |
+| `std/process` | Running other programs, pipes, exit codes | [Process](Category-Process) |
 
 A few language statements need a module too. `spawn` and `select channel` are built on
 `std/tasks`, so a file that uses them writes `#import "std/tasks"` (without it, the compiler says

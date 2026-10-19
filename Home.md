@@ -13,6 +13,7 @@ tiko is a compiled, statically typed programming language for building fast, sel
 | [What Is tiko](What-Is-tiko-lang) | What the language is, what it targets, and what it does not do |
 | [Quick Start](Quick-Start) | Build a toolchain and compile a program |
 | [Feature Index](Feature-Index) | Every language feature and library, one line each, with its reference page |
+| [Function Finder](Function-Finder) | Every function, grouped by what you want to do, with one line on what each one does |
 | [FAQ](tiko-lang-FAQ) | Short answers to the questions that come up first |
 
 ## Tutorials
@@ -44,11 +45,11 @@ Every listing in the book is a real program, compiled and run on Windows and Lin
 
 ## The standard library
 
-**Collections and algorithms:** [Array](Category-Array) · [Map](Category-Map) · [Set](Category-Set) · [LinkedList](Category-LinkedList) · [OrderedMap and OrderedSet](Category-OrderedMap) · [Sorting](Category-Sorting)
+**Collections and algorithms:** [Array](Category-Array) · [Map](Category-Map) · [Set](Category-Set) · [LinkedList](Category-LinkedList) · [OrderedMap and OrderedSet](Category-OrderedMap) · [Sorting](Category-Sorting) · [Searching](Category-Searching) · [PriorityQueue](Category-PriorityQueue) · [Deque](Category-Deque) · [BitSet](Category-BitSet)
 
-**Values and text:** [Optional](Category-Optional) · [Result](Category-Result) · [SharedPtr and WeakPtr](Category-Smart-Pointers) · [String Library](Category-String-Library) · [Format](Category-Format)
+**Values and text:** [Optional](Category-Optional) · [Result](Category-Result) · [SharedPtr and WeakPtr](Category-Smart-Pointers) · [String Library](Category-String-Library) · [Format](Category-Format) · [Codec](Category-Codec) · [Hash](Category-Hash) · [UUID](Category-UUID)
 
-**System and numbers:** [Chrono Date and Time](Category-Date-and-Time-Chrono) · [Filesystem Library](Category-Filesystem) · [Math Library](Category-Math-Library) · [Finance](Category-Finance) · [Logging](Category-Logging) · [Terminal TUI Library](Category-Terminal-TUI-Library)
+**System and numbers:** [Chrono Date and Time](Category-Date-and-Time-Chrono) · [Filesystem Library](Category-Filesystem) · [OS](Category-OS) · [Process](Category-Process) · [Math Library](Category-Math-Library) · [Finance](Category-Finance) · [Logging](Category-Logging) · [Terminal TUI Library](Category-Terminal-TUI-Library)
 
 ## The toolchain
 
