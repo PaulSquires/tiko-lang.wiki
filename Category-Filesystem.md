@@ -93,7 +93,7 @@ There is no `?` operator and no must-use diagnostic, so ignoring a Result stays 
 
 ### FsErrorCode
 
-Sixteen codes plus FS_OK, closed on purpose:
+Twenty-five codes plus FS_OK, closed on purpose:
 
 ```text
 FS_OK                (never appears inside a failure)
@@ -113,7 +113,18 @@ FS_CROSS_DEVICE      rename across volumes
 FS_INTERRUPTED       a signal interrupted the call (POSIX EINTR)
 FS_UNSUPPORTED       the platform or filesystem cannot do this AT ALL
 FS_UNKNOWN           mapped to nothing; OsCode( ) is the real answer
+FS_CLOSED            an operation on a file that is not open
+FS_UNEXPECTED_EOF    the data ended before the amount asked for
+FS_NOT_SEEKABLE      a seek or positional IO on a pipe, socket or terminal
+FS_INVALID_DATA      text decoding met data it was told to reject
+FS_TOO_LARGE         a size limit was exceeded
+FS_WOULD_BLOCK       a non-blocking attempt found the lock held
+FS_TOO_MANY_LINKS    the hard-link limit was reached
+FS_BROKEN_PIPE       a write to a pipe with no reader
+FS_INVALID_ARGUMENT  contradictory options, a negative offset, a zero size
 ```
+
+The codes after FS_UNKNOWN were added later and appended, so every code keeps its number.
 
 **FS_UNSUPPORTED means this will never work here**, as distinct from FS_ACCESS_DENIED, which means try again with more privilege. A caller can branch on it once at startup instead of treating it as transient.
 
@@ -200,6 +211,20 @@ PathSeparator( )         "\" or "/"
 PathIsCaseSensitive( )   compile-time, per platform -- NOT per volume
 ```
 
+### Components, Prefixes And Safety
+
+```text
+PathComponents( p [, gram ] )          for each -- PATH_PREFIX PATH_ROOT PATH_CURDIR PATH_PARENT PATH_NORMAL
+PathComponentList( p, comps [, gram ] )   the same, into an Array( of PathComponent )
+PathFilePrefix( p )                    "a.tar.gz" -> "a"     (PathStem gives "a.tar")
+PathAddExtension( p, ext )             "a.tar" + "gz" -> "a.tar.gz"
+PathIsLocal( p )                       safe to join under a directory, lexically
+PathIsReserved( p )                    CON, NUL, COM1 ... under the Windows grammar
+CanonicalPath( p, allowMissing )       canonical even when the end of it does not exist yet
+```
+
+**Join an untrusted name only after PathIsLocal.** PathJoin( base, name ) discards base when name is absolute, and a name with ".." can climb out of it; PathIsLocal rejects both, and reserved device names on Windows. It is lexical, so a symbolic link inside base can still lead elsewhere.
+
 ### The Eight Windows Path Forms
 
 Three of them are where hand-rolled path code goes wrong:
@@ -259,11 +284,12 @@ LStat( p )      FsResultInfo -- does NOT follow
 Exists( p )     boolean
 IsFile( p )     boolean -- follows links
 IsDir( p )      boolean -- follows links
+TryExists( p )  FsResultBool -- follows links; fails when it cannot tell
 ```
 
 **Absence is an error, not an empty success.** Stat and LStat fail with FS_NOT_FOUND, so FS_NOT_FOUND and FS_ACCESS_DENIED stay distinguishable. That is the whole argument for Result over Optional here.
 
-**The three predicates collapse every failure to false.** Exists( p ) is false when p is absent and also when the directory above it denies access. That is a real loss of information and it is deliberate -- it is what makes them usable in an IF. Call Stat when you need the distinction.
+**The three predicates collapse every failure to false.** Exists( p ) is false when p is absent and also when the directory above it denies access. That is a real loss of information and it is deliberate -- it is what makes them usable in an IF. So false means "could not confirm", not "does not exist". Call TryExists when you need the distinction: Ok( true ) when p is there, Ok( false ) only when it is absent (or a component of the path is a file), and a failure -- FS_ACCESS_DENIED, FS_LOOP -- when the answer is unknown. A dangling symbolic link is Ok( false ).
 
 There is deliberately no IsSymlink( p ) predicate: the answer depends on whether you followed, a two-valued result cannot say which it did, and LStat( p ) is one line away.
 
@@ -305,6 +331,23 @@ IsReadOnly and IsHidden are the portable two, and they mean different things und
 | IsHidden | FILE_ATTRIBUTE_HIDDEN | the name begins with `.` |
 
 A dotfile is hidden on Linux and not on Windows. That divergence is real.
+
+### Identity, Owner And Instants
+
+```text
+GetFileId( p [, followLinks ] )   FsResultId -- the volume and the file's number on it
+SameFile( a, b )                  FsResultBool -- follows links; a missing path is a failure
+File.Id( )                        the identity of an open file
+FileInfo.Modified( ) .Created( ) .Accessed( )   the same times as chrono.Instant
+FileInfo.HasOwner( ) .OwnerUid( ) .OwnerGid( )  POSIX
+Chown( p, uid, gid ) / LChown( p, uid, gid )    POSIX; -1 leaves an id unchanged
+SetTimes( p, modified, accessed )               with chrono.Instant
+SetTimesNoFollow( p, ... )                      a symbolic link's own times
+```
+
+**A FileId is not a FileInfo field.** On Windows the file id needs an open handle, so Stat does not pay for it: ask with GetFileId or File.Id when you need to know whether two paths are one file.
+
+**FileInfo's ticks are chrono.Instant's ticks** -- 100 ns since 0001-01-01 UTC -- so Modified( ), Created( ) and Accessed( ) convert nothing, and SetTimes takes an Instant directly.
 
 ### Resolvers
 
@@ -386,6 +429,19 @@ o.MaxDepth = 1
 for each r in WalkDir( root, o ) : ... : next
 ```
 
+### Pruning, Order And Filters
+
+```text
+.Filter / .FilterUser     a WalkFilter returning WalkDecision bits, with your pointer
+.ContentsFirst            FALSE; TRUE = a directory after what is in it
+.SortByName               FALSE; TRUE = ordinal name order in every directory
+WalkIterator.SkipChildren( )   do not enter the entry just yielded
+```
+
+**The filter sees every entry the walk reaches.** An entry is yielded only when the options and the filter both allow it, and walked into only when both do, so a filter can prune a directory that YieldDirectories = FALSE would never show. WALK_STOP ends the whole walk. A for each loop prunes this way; an explicit iterator loop can also call SkipChildren on the entry it was just given.
+
+**ContentsFirst** is the order for a recursive delete: everything inside a directory comes before it. **SortByName** compares names code unit by code unit, so the order is the same everywhere.
+
 ### The Walk Rules
 
 1. **Pre-order.** A directory is yielded before its contents.
@@ -430,12 +486,13 @@ wend
 ### Whole File
 
 ```text
-ReadAllText( p )                 FsResultUStr
-ReadAllBytes( p, buf )           FsResultI64 -- fills Array( of uint8 )
-ReadAllLines( p, lines )         FsResultLong -- fills Array( of ustring )
-WriteAllText( p, s )             FsResultBool
-WriteAllBytes( p, buf )          FsResultBool
-AppendAllText( p, s )            FsResultBool
+ReadAllText( p [, maxBytes ] )         FsResultUStr
+ReadAllBytes( p, buf [, maxBytes ] )   FsResultI64 -- fills Array( of uint8 )
+ReadAllLines( p, lines )               FsResultLong -- fills Array( of ustring )
+WriteAllText( p, s )                   FsResultBool
+WriteAllBytes( p, buf )                FsResultBool
+AppendAllText( p, s )                  FsResultBool
+AppendAllBytes( p, buf )               FsResultBool
 ```
 
 ### Creating And Removing Directories
@@ -462,14 +519,15 @@ RemoveFile( p )
 ```text
 ReplaceFile( target, replacement )
 WriteAtomic( p, s )
+WriteAtomic( p, bytes )          Array( of ubyte ), written as given
 ```
 
 ### Temporary Files
 
 ```text
 TempDir( )                       the system temp directory; creates nothing
-CreateTempFile( [ prefix ] )     CREATES it and returns the path
-CreateTempDir( [ prefix ] )      CREATES it and returns the path
+CreateTempFile( [ prefix ] )     CREATES it and returns the path; prefix defaults to "tiko"
+CreateTempDir( [ prefix ] )      CREATES it and returns the path; prefix defaults to "tiko"
 ```
 
 ### Text Encoding
@@ -488,11 +546,12 @@ CreateDirAll tolerates another process creating the same tree concurrently: an F
 
 ### RemoveDirAll
 
-Three rules, and the second is the most important destructive behaviour in the library:
+Four rules, and the second and third are the most important destructive behaviour in the library:
 
-1. It lists each level with ListDir rather than iterating, because deleting while enumerating is undefined.
-2. **A symlink to a directory is unlinked, never descended.** This is what stops a recursive delete of a tree containing a link to `C:\` from doing what it sounds like.
-3. The Windows read-only attribute is cleared before deleting, as `rm -rf` does. Without it the call fails partway through a checked-out repository.
+1. It lists each directory whole before deleting anything in it, because deleting while enumerating is undefined.
+2. **A symlink or junction inside the tree is unlinked, never descended.** This is what stops a recursive delete of a tree containing a link to `C:\` from doing what it sounds like.
+3. **It cannot be raced into following a link.** Each directory is opened relative to its already-open parent and without following a link, and every deletion is made relative to an open directory, so a subdirectory swapped for a link while the removal runs is removed as that link. For the same reason **p itself a link is refused** with FS_NOT_A_DIRECTORY and nothing is deleted.
+4. Read-only files are removed, as `rm -rf` does. Without that the call fails partway through a checked-out repository.
 
 On failure it reports the first error and stops; it does not continue destructively past something it did not understand.
 
@@ -512,6 +571,8 @@ CopyOptions          default
 
 ### MoveFile
 
+**Without overwrite, MoveFile refuses an existing destination atomically** wherever the system can: Windows refuses in the rename itself, and Linux uses renameat2 with RENAME_NOREPLACE, or link-then-unlink on a filesystem without it. Only on a filesystem that supports neither (vfat, exFAT) does it fall back to checking first and renaming after, which is not atomic.
+
 **MoveFile handles FS_CROSS_DEVICE.** On a cross-volume rename it copies, then deletes. If the delete then fails, the copy is not rolled back: the call reports the delete's error and the destination exists. Losing the destination to tidy up after a partial failure is worse than leaving both. The fallback is not atomic, and no API on either platform can make it so.
 
 ### WriteAtomic
@@ -522,13 +583,85 @@ What it actually guarantees, because the word is routinely oversold:
 | --- | --- |
 | a reader sees the old file or the new one, never a partial | **yes** |
 | survives a crash mid-call | **yes** |
-| survives power loss without an explicit directory sync | **no** |
+| the new contents survive power loss once it returns Ok | **yes** |
 
-It writes to a temporary in the same directory as the target -- not the system temp directory, which is often on another volume and would destroy the atomicity -- flushes it, then replaces. The temporary is cleaned up on every failure path.
+It writes a temporary in the same directory as the target -- not the system temp directory, which is often on another volume and would destroy the atomicity -- named from the platform CSPRNG and created exclusively. It flushes the temporary to the disk, renames it over the target write-through, and on POSIX syncs the directory too. The temporary takes the target's permission bits on POSIX, so a 0600 file stays 0600. It never touches RND, so a seeded program's random sequence is unchanged. The temporary is removed on every failure path.
+
+The durability costs a synchronous flush or two per call. That is the price of the name: a replace that can leave an empty file after a power cut protects nothing.
 
 ### CreateTempFile And CreateTempDir
 
 They **create** the object and return its path. They do not hand back a name for you to create: that is the classic tmpnam race, where the window between choosing and creating is an attacker's opportunity. Creation is atomic and the names come from the platform CSPRNG, never from RND. **Neither is deleted automatically.**
+
+## Files
+
+```text
+File                      an open file: a Stream over a handle it owns
+  .Open( p, opts ) .OpenRead( p ) .Create( p ) .CreateNew( p ) .OpenAppend( p )
+  .OpenTemp( [ dir ] [, prefix ] )     created exclusively, Read + Write, never auto-deleted
+  .Close( )               FsResultBool -- reports the close's own error
+  .ReadAt( pos, buf, n ) / .WriteAt( pos, buf, n )   positional; the position does not move
+  .Size( ) .SetSize( n ) .Sync( ) .SyncData( ) .Stat( )
+  .Lock( [ exclusive ] ) .TryLock( [ exclusive ] ) .Unlock( )
+  .IsOpen( ) .Path( ) .NativeHandle( )
+OpenOptions               Read Write Append Truncate Create CreateNew
+                          ShareRead ShareWrite ShareDelete Inheritable NoFollow PosixMode
+OpenOptionsRead( ) / OpenOptionsWrite( ) / OpenOptionsAppend( )
+```
+
+**A File is opened in place and closes itself.** Declare it, call one of the Open methods, and its destructor closes the handle when it goes out of scope. It cannot be copied -- pass it byref -- and every operation on a closed File fails with FS_CLOSED.
+
+**It is unbuffered.** Every Read and Write is one system call, so wrap many small ones in a buffer, or build the output in a MemoryStream and write it once.
+
+**Sharing is permissive by default**, on Windows as on Linux: a file you have open can still be read, written, renamed and deleted by other programs. ShareRead, ShareWrite and ShareDelete narrow that on Windows. **Handles are not inherited** by child processes unless Inheritable is set.
+
+**Positional IO does not move the position.** ReadAt and WriteAt work at an offset and leave Position( ) where it was, on both platforms, and may be called from several threads on one File. WriteAt is refused on an Append File.
+
+**Locks are whole-file and belong to the handle.** Lock waits, TryLock fails with FS_WOULD_BLOCK, and closing the File releases its lock. They use the same mechanism as FileLock, so the two exclude each other.
+
+## Streams
+
+```text
+Stream                    the byte-stream base type
+  .Read( buf, n )         FsResultI64 -- may be short; Ok( 0 ) is the end
+  .Write( buf, n )        FsResultI64 -- may be short, never 0
+  .Seek( offset [, origin ] )   FsResultI64 -- the new absolute position
+  .Flush( )               FsResultBool
+  .ReadExact( buf, n )    FsResultBool -- FS_UNEXPECTED_EOF if the data ends first
+  .ReadToEnd( buf )       FsResultI64 -- APPENDS to an Array( of ubyte )
+  .WriteAll( buf, n ) / .WriteBytes( buf ) / .WriteUtf8( s )
+  .Position( )            FsResultI64
+  .CanRead( ) .CanWrite( ) .CanSeek( )
+MemoryStream              a growable byte buffer; a value
+Copy( src, dst [, bufSize ] )   FsResultI64 -- src's position to its end
+```
+
+**One base type, with capability queries.** A tiko type has one base, so a stream that both reads and writes cannot extend a Reader and a Writer. Stream carries every operation and says which ones work. The operations it cannot do fail with FS_UNSUPPORTED.
+
+**Your own stream overrides the operations it supports.** Read, Write, Seek and Flush are virtual and return a Result; override the ones your stream can do, and CanRead, CanWrite and CanSeek to match. An override keeps the contract itself, the argument rule included. [Stream](Modern-Fs-Stream) has a complete example.
+
+**Short reads and writes are normal.** Read may return fewer bytes than asked; only Ok( 0 ) means the end. Write may write fewer than asked. ReadExact, WriteAll and Copy are the loops that make that invisible.
+
+**MemoryStream.ToUtf8Text decodes exactly as ReadAllText does** -- the same byte-order marks, the same UTF-8 default, the same U+FFFD for invalid input -- so text built in memory and text read from a file compare equal.
+
+### Buffered And Text
+
+```text
+BufferedReader( inner [, capacity ] )   a Stream: .ReadByte .ReadUntil .ReadLine (bytes) .Peek
+BufferedWriter( inner [, capacity ] )   a Stream: small writes passed on in large pieces
+TextReader( inner [, mode ] )           .ReadLine( line ) .ReadToEnd( s ) .Encoding( )
+TextWriter( inner [, writeBom ] )       .Write( s ) .WriteLine( [ s ] ) .NewLine .Flush( )
+ReadLines( p [, mode ] )                for each line -- one FsResultUStr per line, lazily
+TextErrorMode                           TEXT_REPLACE (U+FFFD) or TEXT_STRICT (FS_INVALID_DATA)
+```
+
+**A wrapper does not own what it wraps.** Each keeps a pointer to the stream it was given, which must outlive it, and none can be copied.
+
+**Lines are ReadAllLines' lines**, in every reader: a line ends at LF, one CR before it is dropped, a CR anywhere else is text, the last line needs no LF, and a final LF is not followed by an empty line.
+
+**Text is ReadAllText's text.** TextReader honours the same byte-order marks, defaults to UTF-8 the same way and replaces invalid input the same way, so a file read whole and the same file read through a TextReader agree. TextWriter writes UTF-8, with NewLine platform-native by default.
+
+**ReadLines never holds the file in memory**, yields its failures as elements, and closes the file when the loop is left early.
 
 ## Glob
 
@@ -608,6 +741,29 @@ SetReadOnly is genuinely portable, but **is not an exact inverse on POSIX** -- c
 SetHidden is portable in name only: on POSIX hiddenness is a naming convention, so honouring it would mean renaming the file behind your back. It returns FS_UNSUPPORTED there instead.
 
 **There is no owner, group or ACL API.** There is no portable subset beyond the read-only bit, and a partial ACL API is worse than none -- it invites code that looks portable and silently grants more than it meant to on one platform.
+
+## User Directories
+
+```text
+HomeDir( )            the home directory
+ConfigDir( )          user configuration         AppData\Roaming     $XDG_CONFIG_HOME  ~/.config
+DataDir( )            user data                  AppData\Local       $XDG_DATA_HOME    ~/.local/share
+CacheDir( )           files that can be rebuilt  AppData\Local       $XDG_CACHE_HOME   ~/.cache
+StateDir( )           logs, history, recents     AppData\Local       $XDG_STATE_HOME   ~/.local/state
+ExecutablePath( )     the running program's full path
+ExpandHome( p )       a leading ~ replaced by HomeDir( )
+```
+
+Each returns an FsResultUStr without a trailing separator. **Nothing is created and no application name is added**: join your own name and CreateDirAll it before writing there. On Windows the answers come from the shell's known folders, falling back to the environment; on Linux an XDG variable is honoured only when it is an absolute path, and $HOME falls back to the passwd entry.
+
+```freebasic
+#import "std/fs"
+using fs
+
+dim as ustring cfg = PathJoin( ConfigDir( ).ValueOr( "." ), "myapp" )
+CreateDirAll( cfg )
+WriteAtomic( PathJoin( cfg, "settings.ini" ), "[main]" & chr( 10 ) )
+```
 
 ## Volumes
 
@@ -864,6 +1020,15 @@ Nine fbcunit suites, vendored in tiko-lang at tests/vendor/fbc-tests/filesystem/
 | fsvolume | invariants, plus the one ground-truth check |
 | fsadvanced | locking, mapping, watching |
 | fsstrings | the whole STRING overload layer |
+| fs-p1 | the error codes added after FS_UNKNOWN, WriteAtomic's guarantees, MoveFile refusing an existing destination, TryExists |
+| fs-p2 | the Stream contract, a stream defined outside the library, Copy, and MemoryStream decoding as ReadAllText does |
+| fs-p3 | File: the option rules, every disposition, append, positional IO, SetSize, Stat, locks, inheritance, NoFollow, OpenTemp |
+| fs-file-nocopy | a File cannot be copied or assigned |
+| fs-p4 | buffered and text layers through a one-byte-at-a-time stream, line for line against ReadAllLines, ReadLines closing on exit for, the size limits |
+| fs-p5 | FileId through hard and symbolic links, SameFile, File.Id, Instant round trips, owner and Chown, SetTimesNoFollow on a link |
+| fs-p6 | walk order, filters, pruning and SkipChildren; components of every Windows prefix; PathIsLocal and PathIsReserved tables; CanonicalPath with a missing tail; CreateDirAll's mode |
+| fs-p7 | the user directories against the platform's own answer, XDG overrides and the passwd fallback, ExecutablePath, ExpandHome |
+| fs-p8 | RemoveDirAll's count, read-only files, a link inside the tree, p itself a link or a file, and a subdirectory swapped for a link to an outside sentinel while the removal runs |
 
 The suites deliberately do not assert that a truncating writer faults a live mapping, nor cross-process lock exclusion.
 
@@ -873,53 +1038,84 @@ One page per entry, 139 in all:
 
 |   |   |   |
 |---|---|---|
-| [AppendAllText](Modern-Fs-AppendAllText) | [FileInfo.NativeAttributes](Modern-Fs-FileInfo-NativeAttributes) | [PathIsCaseSensitive](Modern-Fs-PathIsCaseSensitive) |
-| [CopyDir](Modern-Fs-CopyDir) | [FileInfo.SetCurrentDir](Modern-Fs-FileInfo-SetCurrentDir) | [PathIsRoot](Modern-Fs-PathIsRoot) |
-| [CopyFile](Modern-Fs-CopyFile) | [FileInfo.Size](Modern-Fs-FileInfo-Size) | [PathJoin](Modern-Fs-PathJoin) |
-| [CopySymlinksAsLinks](Modern-Fs-CopySymlinksAsLinks) | [FileLock.Acquire](Modern-Fs-FileLock-Acquire) | [PathNextComponent](Modern-Fs-PathNextComponent) |
-| [CreateDir](Modern-Fs-CreateDir) | [FileLock.IsHeld](Modern-Fs-FileLock-IsHeld) | [PathNormalize](Modern-Fs-PathNormalize) |
-| [CreateDirAll](Modern-Fs-CreateDirAll) | [FileLock.Release](Modern-Fs-FileLock-Release) | [PathParent](Modern-Fs-PathParent) |
-| [CreateHardLink](Modern-Fs-CreateHardLink) | [FileWatcher.IsWatching](Modern-Fs-FileWatcher-IsWatching) | [PathRelativeTo](Modern-Fs-PathRelativeTo) |
-| [CreateSymlink](Modern-Fs-CreateSymlink) | [FileWatcher.Poll](Modern-Fs-FileWatcher-Poll) | [PathRoot](Modern-Fs-PathRoot) |
-| [CreateTempDir](Modern-Fs-CreateTempDir) | [FileWatcher.Start](Modern-Fs-FileWatcher-Start) | [PathRootLen](Modern-Fs-PathRootLen) |
-| [CreateTempFile](Modern-Fs-CreateTempFile) | [FileWatcher.Stop](Modern-Fs-FileWatcher-Stop) | [PathSeparator](Modern-Fs-PathSeparator) |
-| [DirEntry.Depth](Modern-Fs-DirEntry-Depth) | [FsChange.Kind](Modern-Fs-FsChange-Kind) | [PathSplit](Modern-Fs-PathSplit) |
-| [DirEntry.DirIterator](Modern-Fs-DirEntry-DirIterator) | [FsChange.Path](Modern-Fs-FsChange-Path) | [PathStartsWith](Modern-Fs-PathStartsWith) |
-| [DirEntry.FollowSymlinks](Modern-Fs-DirEntry-FollowSymlinks) | [FsError.Code](Modern-Fs-FsError-Code) | [PathStem](Modern-Fs-PathStem) |
-| [DirEntry.IncludeHidden](Modern-Fs-DirEntry-IncludeHidden) | [FsError.Message](Modern-Fs-FsError-Message) | [PathToNative](Modern-Fs-PathToNative) |
-| [DirEntry.Info](Modern-Fs-DirEntry-Info) | [FsError.Operation](Modern-Fs-FsError-Operation) | [PatternIsRecursive](Modern-Fs-PatternIsRecursive) |
-| [DirEntry.IsDirectory](Modern-Fs-DirEntry-IsDirectory) | [FsError.OsCode](Modern-Fs-FsError-OsCode) | [PatternWildcardAt](Modern-Fs-PatternWildcardAt) |
-| [DirEntry.IsFile](Modern-Fs-DirEntry-IsFile) | [FsError.Path](Modern-Fs-FsError-Path) | [PreservePermissions](Modern-Fs-PreservePermissions) |
-| [DirEntry.IsOther](Modern-Fs-DirEntry-IsOther) | [FsError.Path2](Modern-Fs-FsError-Path2) | [PreserveTimestamps](Modern-Fs-PreserveTimestamps) |
-| [DirEntry.IsSymlink](Modern-Fs-DirEntry-IsSymlink) | [GetDiskSpace](Modern-Fs-GetDiskSpace) | [ReadAllBytes](Modern-Fs-ReadAllBytes) |
-| [DirEntry.IsValid](Modern-Fs-DirEntry-IsValid) | [GetPosixMode](Modern-Fs-GetPosixMode) | [ReadAllLines](Modern-Fs-ReadAllLines) |
-| [DirEntry.MaxDepth](Modern-Fs-DirEntry-MaxDepth) | [GetVolumeInfo](Modern-Fs-GetVolumeInfo) | [ReadAllText](Modern-Fs-ReadAllText) |
-| [DirEntry.MoveNext](Modern-Fs-DirEntry-MoveNext) | [GetVolumes](Modern-Fs-GetVolumes) | [ReadDir](Modern-Fs-ReadDir) |
-| [DirEntry.Name](Modern-Fs-DirEntry-Name) | [GetWin32Attributes](Modern-Fs-GetWin32Attributes) | [ReadLink](Modern-Fs-ReadLink) |
-| [DirEntry.Path](Modern-Fs-DirEntry-Path) | [Glob](Modern-Fs-Glob) | [RemoveDir](Modern-Fs-RemoveDir) |
-| [DirEntry.StopOnError](Modern-Fs-DirEntry-StopOnError) | [GlobRoot](Modern-Fs-GlobRoot) | [RemoveDirAll](Modern-Fs-RemoveDirAll) |
-| [DirEntry.Value](Modern-Fs-DirEntry-Value) | [IsDir](Modern-Fs-IsDir) | [RemoveFile](Modern-Fs-RemoveFile) |
-| [DirEntry.WalkIterator](Modern-Fs-DirEntry-WalkIterator) | [IsFile](Modern-Fs-IsFile) | [ReplaceFile](Modern-Fs-ReplaceFile) |
-| [DirEntry.YieldDirectories](Modern-Fs-DirEntry-YieldDirectories) | [IsLink](Modern-Fs-IsLink) | [SetHidden](Modern-Fs-SetHidden) |
-| [DiskSpace.AvailableBytes](Modern-Fs-DiskSpace-AvailableBytes) | [LinkCount](Modern-Fs-LinkCount) | [SetPosixMode](Modern-Fs-SetPosixMode) |
-| [DiskSpace.FreeBytes](Modern-Fs-DiskSpace-FreeBytes) | [ListDir](Modern-Fs-ListDir) | [SetReadOnly](Modern-Fs-SetReadOnly) |
-| [DiskSpace.TotalBytes](Modern-Fs-DiskSpace-TotalBytes) | [LStat](Modern-Fs-LStat) | [SetTimes](Modern-Fs-SetTimes) |
-| [Exists](Modern-Fs-Exists) | [MatchPattern](Modern-Fs-MatchPattern) | [SetWin32Attributes](Modern-Fs-SetWin32Attributes) |
-| [FileInfo.AbsolutePath](Modern-Fs-FileInfo-AbsolutePath) | [MemoryMappedFile.Close](Modern-Fs-MemoryMappedFile-Close) | [Stat](Modern-Fs-Stat) |
-| [FileInfo.AccessedUtc](Modern-Fs-FileInfo-AccessedUtc) | [MemoryMappedFile.Data](Modern-Fs-MemoryMappedFile-Data) | [TempDir](Modern-Fs-TempDir) |
-| [FileInfo.CanonicalPath](Modern-Fs-FileInfo-CanonicalPath) | [MemoryMappedFile.Flush](Modern-Fs-MemoryMappedFile-Flush) | [VolumeInfo.FileSystem](Modern-Fs-VolumeInfo-FileSystem) |
-| [FileInfo.CreatedUtc](Modern-Fs-FileInfo-CreatedUtc) | [MemoryMappedFile.IsOpen](Modern-Fs-MemoryMappedFile-IsOpen) | [VolumeInfo.IsCaseSensitive](Modern-Fs-VolumeInfo-IsCaseSensitive) |
-| [FileInfo.CurrentDir](Modern-Fs-FileInfo-CurrentDir) | [MemoryMappedFile.Open](Modern-Fs-MemoryMappedFile-Open) | [VolumeInfo.IsReadOnly](Modern-Fs-VolumeInfo-IsReadOnly) |
-| [FileInfo.Exists](Modern-Fs-FileInfo-Exists) | [MemoryMappedFile.Size](Modern-Fs-MemoryMappedFile-Size) | [VolumeInfo.MaxComponentLen](Modern-Fs-VolumeInfo-MaxComponentLen) |
-| [FileInfo.HasAccessed](Modern-Fs-FileInfo-HasAccessed) | [MoveFile](Modern-Fs-MoveFile) | [VolumeInfo.Name](Modern-Fs-VolumeInfo-Name) |
-| [FileInfo.HasCreated](Modern-Fs-FileInfo-HasCreated) | [NativeAttributes](Modern-Fs-NativeAttributes) | [VolumeInfo.RootPath](Modern-Fs-VolumeInfo-RootPath) |
-| [FileInfo.IsDirectory](Modern-Fs-FileInfo-IsDirectory) | [Overwrite](Modern-Fs-Overwrite) | [VolumeInfo.SupportsLinks](Modern-Fs-VolumeInfo-SupportsLinks) |
-| [FileInfo.IsFile](Modern-Fs-FileInfo-IsFile) | [PathChangeExtension](Modern-Fs-PathChangeExtension) | [WalkDir](Modern-Fs-WalkDir) |
-| [FileInfo.IsHidden](Modern-Fs-FileInfo-IsHidden) | [PathEquals](Modern-Fs-PathEquals) | [WriteAllBytes](Modern-Fs-WriteAllBytes) |
-| [FileInfo.IsOther](Modern-Fs-FileInfo-IsOther) | [PathExtension](Modern-Fs-PathExtension) | [WriteAllText](Modern-Fs-WriteAllText) |
-| [FileInfo.IsReadOnly](Modern-Fs-FileInfo-IsReadOnly) | [PathFileName](Modern-Fs-PathFileName) | [WriteAtomic](Modern-Fs-WriteAtomic) |
-| [FileInfo.IsSymlink](Modern-Fs-FileInfo-IsSymlink) | [PathHasExtension](Modern-Fs-PathHasExtension) |  |
-| [FileInfo.ModifiedUtc](Modern-Fs-FileInfo-ModifiedUtc) | [PathIsAbsolute](Modern-Fs-PathIsAbsolute) |  |
+| [AppendAllBytes](Modern-Fs-AppendAllBytes) | [FileInfo.HasAccessed](Modern-Fs-FileInfo-HasAccessed) | [PathJoin](Modern-Fs-PathJoin) |
+| [AppendAllText](Modern-Fs-AppendAllText) | [FileInfo.HasOwner](Modern-Fs-FileInfo-HasOwner) | [PathIsRoot](Modern-Fs-PathIsRoot) |
+| [BufferedReader](Modern-Fs-BufferedReader) | [FileInfo.IsDirectory](Modern-Fs-FileInfo-IsDirectory) | [PathNextComponent](Modern-Fs-PathNextComponent) |
+| [BufferedReader.Peek](Modern-Fs-BufferedReader-Peek) | [FileInfo.IsFile](Modern-Fs-FileInfo-IsFile) | [PathNormalize](Modern-Fs-PathNormalize) |
+| [BufferedReader.ReadByte](Modern-Fs-BufferedReader-ReadByte) | [FileInfo.IsHidden](Modern-Fs-FileInfo-IsHidden) | [PathParent](Modern-Fs-PathParent) |
+| [BufferedReader.ReadLine](Modern-Fs-BufferedReader-ReadLine) | [FileInfo.IsOther](Modern-Fs-FileInfo-IsOther) | [PathRelativeTo](Modern-Fs-PathRelativeTo) |
+| [BufferedReader.ReadUntil](Modern-Fs-BufferedReader-ReadUntil) | [FileInfo.IsReadOnly](Modern-Fs-FileInfo-IsReadOnly) | [PathRoot](Modern-Fs-PathRoot) |
+| [BufferedWriter](Modern-Fs-BufferedWriter) | [FileInfo.IsSymlink](Modern-Fs-FileInfo-IsSymlink) | [PathRootLen](Modern-Fs-PathRootLen) |
+| [CacheDir](Modern-Fs-CacheDir) | [FileInfo.Modified](Modern-Fs-FileInfo-Modified) | [PathSeparator](Modern-Fs-PathSeparator) |
+| [Chown](Modern-Fs-Chown) | [FileInfo.ModifiedUtc](Modern-Fs-FileInfo-ModifiedUtc) | [PathSplit](Modern-Fs-PathSplit) |
+| [ConfigDir](Modern-Fs-ConfigDir) | [FileInfo.NativeAttributes](Modern-Fs-FileInfo-NativeAttributes) | [PathStartsWith](Modern-Fs-PathStartsWith) |
+| [Copy](Modern-Fs-Copy) | [FileInfo.OwnerGid](Modern-Fs-FileInfo-OwnerGid) | [PathStem](Modern-Fs-PathStem) |
+| [CopyDir](Modern-Fs-CopyDir) | [FileInfo.OwnerUid](Modern-Fs-FileInfo-OwnerUid) | [PathToNative](Modern-Fs-PathToNative) |
+| [CopyFile](Modern-Fs-CopyFile) | [FileInfo.SetCurrentDir](Modern-Fs-FileInfo-SetCurrentDir) | [PatternIsRecursive](Modern-Fs-PatternIsRecursive) |
+| [CopySymlinksAsLinks](Modern-Fs-CopySymlinksAsLinks) | [FileInfo.Size](Modern-Fs-FileInfo-Size) | [PatternWildcardAt](Modern-Fs-PatternWildcardAt) |
+| [CreateDir](Modern-Fs-CreateDir) | [FileLock.Acquire](Modern-Fs-FileLock-Acquire) | [PreservePermissions](Modern-Fs-PreservePermissions) |
+| [CreateDirAll](Modern-Fs-CreateDirAll) | [FileLock.IsHeld](Modern-Fs-FileLock-IsHeld) | [PreserveTimestamps](Modern-Fs-PreserveTimestamps) |
+| [CreateHardLink](Modern-Fs-CreateHardLink) | [FileLock.Release](Modern-Fs-FileLock-Release) | [ReadAllBytes](Modern-Fs-ReadAllBytes) |
+| [CreateSymlink](Modern-Fs-CreateSymlink) | [FileWatcher.IsWatching](Modern-Fs-FileWatcher-IsWatching) | [ReadAllLines](Modern-Fs-ReadAllLines) |
+| [CreateTempDir](Modern-Fs-CreateTempDir) | [FileWatcher.Poll](Modern-Fs-FileWatcher-Poll) | [ReadAllText](Modern-Fs-ReadAllText) |
+| [CreateTempFile](Modern-Fs-CreateTempFile) | [FileWatcher.Start](Modern-Fs-FileWatcher-Start) | [ReadDir](Modern-Fs-ReadDir) |
+| [DataDir](Modern-Fs-DataDir) | [FileWatcher.Stop](Modern-Fs-FileWatcher-Stop) | [ReadLines](Modern-Fs-ReadLines) |
+| [DirEntry.Depth](Modern-Fs-DirEntry-Depth) | [FsChange.Kind](Modern-Fs-FsChange-Kind) | [ReadLink](Modern-Fs-ReadLink) |
+| [DirEntry.DirIterator](Modern-Fs-DirEntry-DirIterator) | [FsChange.Path](Modern-Fs-FsChange-Path) | [RemoveDir](Modern-Fs-RemoveDir) |
+| [DirEntry.FollowSymlinks](Modern-Fs-DirEntry-FollowSymlinks) | [FsError.Code](Modern-Fs-FsError-Code) | [RemoveDirAll](Modern-Fs-RemoveDirAll) |
+| [DirEntry.IncludeHidden](Modern-Fs-DirEntry-IncludeHidden) | [FsError.Message](Modern-Fs-FsError-Message) | [RemoveFile](Modern-Fs-RemoveFile) |
+| [DirEntry.Info](Modern-Fs-DirEntry-Info) | [FsError.Operation](Modern-Fs-FsError-Operation) | [ReplaceFile](Modern-Fs-ReplaceFile) |
+| [DirEntry.IsDirectory](Modern-Fs-DirEntry-IsDirectory) | [FsError.OsCode](Modern-Fs-FsError-OsCode) | [SameFile](Modern-Fs-SameFile) |
+| [DirEntry.IsFile](Modern-Fs-DirEntry-IsFile) | [FsError.Path](Modern-Fs-FsError-Path) | [SeekOrigin](Modern-Fs-SeekOrigin) |
+| [DirEntry.IsOther](Modern-Fs-DirEntry-IsOther) | [FsError.Path2](Modern-Fs-FsError-Path2) | [SetHidden](Modern-Fs-SetHidden) |
+| [DirEntry.IsSymlink](Modern-Fs-DirEntry-IsSymlink) | [GetDiskSpace](Modern-Fs-GetDiskSpace) | [SetPosixMode](Modern-Fs-SetPosixMode) |
+| [DirEntry.IsValid](Modern-Fs-DirEntry-IsValid) | [GetFileId](Modern-Fs-GetFileId) | [SetReadOnly](Modern-Fs-SetReadOnly) |
+| [DirEntry.MaxDepth](Modern-Fs-DirEntry-MaxDepth) | [GetPosixMode](Modern-Fs-GetPosixMode) | [SetTimes](Modern-Fs-SetTimes) |
+| [DirEntry.MoveNext](Modern-Fs-DirEntry-MoveNext) | [GetVolumeInfo](Modern-Fs-GetVolumeInfo) | [SetTimesNoFollow](Modern-Fs-SetTimesNoFollow) |
+| [DirEntry.Name](Modern-Fs-DirEntry-Name) | [GetVolumes](Modern-Fs-GetVolumes) | [SetWin32Attributes](Modern-Fs-SetWin32Attributes) |
+| [DirEntry.Path](Modern-Fs-DirEntry-Path) | [GetWin32Attributes](Modern-Fs-GetWin32Attributes) | [Stat](Modern-Fs-Stat) |
+| [DirEntry.StopOnError](Modern-Fs-DirEntry-StopOnError) | [Glob](Modern-Fs-Glob) | [StateDir](Modern-Fs-StateDir) |
+| [DirEntry.Value](Modern-Fs-DirEntry-Value) | [GlobRoot](Modern-Fs-GlobRoot) | [Stream](Modern-Fs-Stream) |
+| [DirEntry.WalkIterator](Modern-Fs-DirEntry-WalkIterator) | [HomeDir](Modern-Fs-HomeDir) | [Stream.CanRead](Modern-Fs-Stream-CanRead) |
+| [DirEntry.YieldDirectories](Modern-Fs-DirEntry-YieldDirectories) | [IsDir](Modern-Fs-IsDir) | [Stream.CanSeek](Modern-Fs-Stream-CanSeek) |
+| [DiskSpace.AvailableBytes](Modern-Fs-DiskSpace-AvailableBytes) | [IsFile](Modern-Fs-IsFile) | [Stream.CanWrite](Modern-Fs-Stream-CanWrite) |
+| [DiskSpace.FreeBytes](Modern-Fs-DiskSpace-FreeBytes) | [IsLink](Modern-Fs-IsLink) | [Stream.Flush](Modern-Fs-Stream-Flush) |
+| [DiskSpace.TotalBytes](Modern-Fs-DiskSpace-TotalBytes) | [LChown](Modern-Fs-LChown) | [Stream.Position](Modern-Fs-Stream-Position) |
+| [ExecutablePath](Modern-Fs-ExecutablePath) | [LinkCount](Modern-Fs-LinkCount) | [Stream.Read](Modern-Fs-Stream-Read) |
+| [Exists](Modern-Fs-Exists) | [ListDir](Modern-Fs-ListDir) | [Stream.ReadExact](Modern-Fs-Stream-ReadExact) |
+| [ExpandHome](Modern-Fs-ExpandHome) | [LStat](Modern-Fs-LStat) | [Stream.ReadToEnd](Modern-Fs-Stream-ReadToEnd) |
+| [File](Modern-Fs-File) | [MatchPattern](Modern-Fs-MatchPattern) | [Stream.Seek](Modern-Fs-Stream-Seek) |
+| [File.Close](Modern-Fs-File-Close) | [MemoryMappedFile.Close](Modern-Fs-MemoryMappedFile-Close) | [Stream.Write](Modern-Fs-Stream-Write) |
+| [File.Create](Modern-Fs-File-Create) | [MemoryMappedFile.Data](Modern-Fs-MemoryMappedFile-Data) | [Stream.WriteAll](Modern-Fs-Stream-WriteAll) |
+| [File.CreateNew](Modern-Fs-File-CreateNew) | [MemoryMappedFile.Flush](Modern-Fs-MemoryMappedFile-Flush) | [Stream.WriteBytes](Modern-Fs-Stream-WriteBytes) |
+| [File.Id](Modern-Fs-File-Id) | [MemoryMappedFile.IsOpen](Modern-Fs-MemoryMappedFile-IsOpen) | [Stream.WriteUtf8](Modern-Fs-Stream-WriteUtf8) |
+| [File.IsOpen](Modern-Fs-File-IsOpen) | [MemoryMappedFile.Open](Modern-Fs-MemoryMappedFile-Open) | [TempDir](Modern-Fs-TempDir) |
+| [File.Lock](Modern-Fs-File-Lock) | [MemoryMappedFile.Size](Modern-Fs-MemoryMappedFile-Size) | [TextErrorMode](Modern-Fs-TextErrorMode) |
+| [File.NativeHandle](Modern-Fs-File-NativeHandle) | [MemoryStream](Modern-Fs-MemoryStream) | [TextReader](Modern-Fs-TextReader) |
+| [File.Open](Modern-Fs-File-Open) | [MemoryStream.Clear](Modern-Fs-MemoryStream-Clear) | [TextReader.Encoding](Modern-Fs-TextReader-Encoding) |
+| [File.OpenAppend](Modern-Fs-File-OpenAppend) | [MemoryStream.Length](Modern-Fs-MemoryStream-Length) | [TextReader.ReadLine](Modern-Fs-TextReader-ReadLine) |
+| [File.OpenRead](Modern-Fs-File-OpenRead) | [MemoryStream.ToBytes](Modern-Fs-MemoryStream-ToBytes) | [TextReader.ReadToEnd](Modern-Fs-TextReader-ReadToEnd) |
+| [File.OpenTemp](Modern-Fs-File-OpenTemp) | [MemoryStream.ToUtf8Text](Modern-Fs-MemoryStream-ToUtf8Text) | [TextWriter](Modern-Fs-TextWriter) |
+| [File.Path](Modern-Fs-File-Path) | [MoveFile](Modern-Fs-MoveFile) | [TextWriter.WriteLine](Modern-Fs-TextWriter-WriteLine) |
+| [File.ReadAt](Modern-Fs-File-ReadAt) | [NativeAttributes](Modern-Fs-NativeAttributes) | [TryExists](Modern-Fs-TryExists) |
+| [File.SetSize](Modern-Fs-File-SetSize) | [OpenOptions](Modern-Fs-OpenOptions) | [VolumeInfo.FileSystem](Modern-Fs-VolumeInfo-FileSystem) |
+| [File.Size](Modern-Fs-File-Size) | [OpenOptionsAppend](Modern-Fs-OpenOptionsAppend) | [VolumeInfo.IsCaseSensitive](Modern-Fs-VolumeInfo-IsCaseSensitive) |
+| [File.Stat](Modern-Fs-File-Stat) | [OpenOptionsRead](Modern-Fs-OpenOptionsRead) | [VolumeInfo.IsReadOnly](Modern-Fs-VolumeInfo-IsReadOnly) |
+| [File.Sync](Modern-Fs-File-Sync) | [OpenOptionsWrite](Modern-Fs-OpenOptionsWrite) | [VolumeInfo.MaxComponentLen](Modern-Fs-VolumeInfo-MaxComponentLen) |
+| [File.SyncData](Modern-Fs-File-SyncData) | [Overwrite](Modern-Fs-Overwrite) | [VolumeInfo.Name](Modern-Fs-VolumeInfo-Name) |
+| [File.TryLock](Modern-Fs-File-TryLock) | [PathAddExtension](Modern-Fs-PathAddExtension) | [VolumeInfo.RootPath](Modern-Fs-VolumeInfo-RootPath) |
+| [File.Unlock](Modern-Fs-File-Unlock) | [PathChangeExtension](Modern-Fs-PathChangeExtension) | [VolumeInfo.SupportsLinks](Modern-Fs-VolumeInfo-SupportsLinks) |
+| [File.WriteAt](Modern-Fs-File-WriteAt) | [PathComponent](Modern-Fs-PathComponent) | [WalkDecision](Modern-Fs-WalkDecision) |
+| [FileId](Modern-Fs-FileId) | [PathComponents](Modern-Fs-PathComponents) | [WalkDir](Modern-Fs-WalkDir) |
+| [FileInfo.AbsolutePath](Modern-Fs-FileInfo-AbsolutePath) | [PathEquals](Modern-Fs-PathEquals) | [WalkFilter](Modern-Fs-WalkFilter) |
+| [FileInfo.Accessed](Modern-Fs-FileInfo-Accessed) | [PathExtension](Modern-Fs-PathExtension) | [WalkIterator.SkipChildren](Modern-Fs-WalkIterator-SkipChildren) |
+| [FileInfo.AccessedUtc](Modern-Fs-FileInfo-AccessedUtc) | [PathFileName](Modern-Fs-PathFileName) | [WalkOptions.ContentsFirst](Modern-Fs-DirEntry-ContentsFirst) |
+| [FileInfo.CanonicalPath](Modern-Fs-FileInfo-CanonicalPath) | [PathFilePrefix](Modern-Fs-PathFilePrefix) | [WalkOptions.Filter](Modern-Fs-DirEntry-Filter) |
+| [FileInfo.Created](Modern-Fs-FileInfo-Created) | [PathHasExtension](Modern-Fs-PathHasExtension) | [WalkOptions.SortByName](Modern-Fs-DirEntry-SortByName) |
+| [FileInfo.CreatedUtc](Modern-Fs-FileInfo-CreatedUtc) | [PathIsAbsolute](Modern-Fs-PathIsAbsolute) | [WriteAllBytes](Modern-Fs-WriteAllBytes) |
+| [FileInfo.CurrentDir](Modern-Fs-FileInfo-CurrentDir) | [PathIsCaseSensitive](Modern-Fs-PathIsCaseSensitive) | [WriteAllText](Modern-Fs-WriteAllText) |
+| [FileInfo.Exists](Modern-Fs-FileInfo-Exists) | [PathIsLocal](Modern-Fs-PathIsLocal) | [WriteAtomic](Modern-Fs-WriteAtomic) |
+| [FileInfo.HasCreated](Modern-Fs-FileInfo-HasCreated) | [PathIsReserved](Modern-Fs-PathIsReserved) |  |
 
 ---
 
