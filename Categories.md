@@ -43,11 +43,13 @@ Looking for a function by what it does? The [Function Finder](Function-Finder) g
 - [OS](Category-OS) — 1 pages
 - [Process](Category-Process) — 1 pages
 - [Net](Category-Net) — 1 pages
+- [HTTP and TLS](Category-Http) — 1 pages
 - [Config](Category-Config) — 1 pages
 - [Result](Category-Result) — 10 pages
 - [Smart Pointers](Category-Smart-Pointers) — 12 pages
 - [Date and Time (Chrono)](Category-Date-and-Time-Chrono) — 191 pages
-- [Filesystem](Category-Filesystem) — 140 pages
+- [Filesystem](Category-Filesystem) — 164 pages
+- [File Streams](Category-File-Streams) — 69 pages
 - [Math Library](Category-Math-Library) — 197 pages
 - [Finance](Category-Finance) — 151 pages
 - [Logging](Category-Logging) — 33 pages
