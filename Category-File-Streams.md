@@ -68,17 +68,63 @@ WriteAtomic( p, s )                    FsResultBool -- see below
 WriteAtomic( p, bytes )                Array( of ubyte ), written as given
 ```
 
+Each text call also takes a text encoding: see [Choosing An Encoding](#choosing-an-encoding).
+
 ### Text Encoding
 
-Five rules:
+With no encoding named, five rules:
 
 1. **A BOM is honoured and consumed** -- UTF-8, UTF-16LE and UTF-16BE. It is not part of the returned text.
 2. **No BOM means UTF-8.** Not the ANSI codepage, not the console codepage, on either platform -- a codepage default would make the same file read differently on two machines.
 3. **Invalid input is replaced, not rejected.** ReadAllText on a binary file succeeds and returns mojibake. If you need to know, read bytes.
-4. **WriteAllText writes UTF-8 with no BOM.** Write one via WriteAllBytes if you need it.
+4. **WriteAllText writes UTF-8 with no BOM.** Name `Utf8( true )` if you need one.
 5. **ReadAllLines splits on `\n` and strips a preceding `\r`**, so CRLF, LF and a mixed file give the same lines. A final newline does not produce a trailing empty line; an empty file gives zero lines. A lone `\r` is not a terminator -- classic Mac endings are not supported.
 
+A file that starts with a UTF-32 byte-order mark (FF FE 00 00 or 00 00 FE FF) is refused with FS_UNSUPPORTED by every call that chooses the encoding itself -- ReadAllText, ReadAllLines, ReadLines and a TextReader -- rather than read as UTF-16 or UTF-8. A call given an encoding believes it.
+
 Reading a directory is FS_IS_A_DIRECTORY on both platforms. A file too large to allocate is FS_NO_SPACE, not a truncation.
+
+### Choosing An Encoding
+
+The rules above apply when you name no encoding. To read or write another encoding, add a `TextEncoding`, the same one [std/codec](Category-Codec#text-encodings) uses:
+
+```freebasic
+#import "std/fs"
+using fs
+
+dim as ustring dir_ = CreateTempDir( "fbdoc" ).Value( )
+dim as ustring p = PathJoin( dir_, "notes.txt" )
+
+WriteAllText( p, "café", Utf16LE( ) )              ' FF FE 63 00 61 00 66 00 E9 00
+print ReadAllText( p, Utf16LE( ) ).Value( )         ' café
+
+dim r as FsResultBool = WriteAllText( p, "snow " & wchr( &h2603 ), CodePage( 1252 ) )
+print r.IsOk( )                  ' false: 1252 has no snowman, so nothing was written
+r = WriteAllText( p, "snow " & wchr( &h2603 ), CodePage( 1252 ), TEXT_REPLACE )
+print r.IsOk( ), r.Value( )      ' true  false: written, but the snowman became ?
+
+RemoveDirAll( dir_ )
+```
+
+```text
+ReadAllText( p, enc [, mode ] )            mode TEXT_REPLACE by default
+ReadAllLines( p, lines, enc [, mode ] )
+WriteAllText( p, s, enc [, mode ] )        mode TEXT_STRICT by default
+AppendAllText( p, s, enc [, mode ] )
+WriteAtomic( p, s, enc [, mode ] )
+Stream.WriteText( s, enc [, mode ] )       the bytes WriteAllText would write
+MemoryStream.ToText( enc [, mode ] )       the text ReadAllText would read
+```
+
+The encodings are `Utf8( [bom] )`, `Utf16LE( [bom] )`, `Utf16BE( [bom] )`, `Ansi( )`, `CodePage( n )` and `BinaryMode( )`. `fs.TextEncoding` is `codec.TextEncoding` under another name. A program with both `using fs` and `using codec` has to qualify these names.
+
+- **The encoding you name is the one used.** A BOM that matches it is skipped. Any other leading bytes are text, so reading a file that starts with a UTF-8 BOM as `Ansi( )` gives you the three BOM characters. UTF-16 drops an odd last byte.
+- **Writes are strict by default.** If a character cannot be written in the encoding, the call fails with FS_INVALID_DATA and the file is not touched. With TEXT_REPLACE each such character becomes `?`, the write succeeds, and the result's value is `false`. A value of `true` means every character was written exactly. Characters are never replaced by lookalikes.
+- **BOMs.** `Utf16LE( )` and `Utf16BE( )` write one unless you pass `false`. `Utf8( )` writes one only as `Utf8( true )`. A code page and `BinaryMode( )` never do.
+- **AppendAllText checks the BOM.** If the file starts with a BOM for a different UTF encoding, the call fails with FS_INVALID_DATA and the file is not changed. A new or empty file gets the encoding's BOM. A file that already has text never gets a second one.
+- **`BinaryMode( )`** reads each byte as the character with the same number, U+0000 to U+00FF. The text writes back to exactly the same bytes, so any file round-trips.
+- **`Ansi( )`** is the system's ANSI code page, and exists only on Windows. On Linux, use `CodePage( 1252 )` or another built-in code page.
+- A call with no encoding behaves as before. `WriteAllText( p, s, Utf8( ) )` writes exactly the bytes `WriteAllText( p, s )` does.
 
 ### WriteAtomic
 
@@ -120,6 +166,29 @@ OpenOptionsRead( ) / OpenOptionsWrite( ) / OpenOptionsAppend( )
 
 **Locks are whole-file and belong to the handle.** Lock waits, TryLock fails with FS_WOULD_BLOCK, and closing the File releases its lock. They use the same mechanism as FileLock, so the two exclude each other.
 
+## Records
+
+```text
+RecordFile( of T )        a file of fixed-size records of T, numbered from 1
+  .Open( p [, recordLen ] ) / .Open( p, opts [, recordLen ] )   read + write + create by default
+  .GetRecord( n, r )      FsResultBool -- false, r untouched, if record n is not all there
+  .PutRecord( n, r )      FsResultBool -- past the end grows the file
+  .Append( r )            FsResultI64 -- the new record's number
+  .Count( )               FsResultI64 -- whole records only
+  .Close( ) .IsOpen( ) .RecordLength( )
+  for each r in rf        each an FsResult of T
+ReadRecord( of T )( f, n, r ) / WriteRecord( of T )( f, n, r ) / RecordCount( of T )( f )
+                          the same, on a File you opened yourself
+```
+
+**Records are numbered from 1**, and record n is the bytes at ( n - 1 ) times the record length, which is sizeof( T ) unless Open is given a longer one for a file whose records are padded. This is the model of [Random](Random) files, with the failures returned as values.
+
+**A record that is not there is not an error.** Reading past the end, or a short last record, gives a value of false and leaves the record as it was; Count( ) does not count a short record. Writing past the end grows the file, and the records in the gap read as zeros. Append can never leave a gap.
+
+**T must be plain data**: numbers, zstring * n and wstring * n, and types made of those. A ustring, string, pointer or dynamic array is written as the address it holds, which means nothing when the file is read back, and nothing checks this for you. The bytes are T's bytes in memory, padding included; `field = 1` removes the padding, and [std/codec](Category-Codec)'s Get and Put helpers lay out a format that must read the same on another machine.
+
+**It owns its File.** A RecordFile closes itself when it goes out of scope; do not copy one, pass it byref. There are no record locks: File.Lock locks the whole file.
+
 ## Streams
 
 ```text
@@ -131,9 +200,11 @@ Stream                    the byte-stream base type
   .ReadExact( buf, n )    FsResultBool -- FS_UNEXPECTED_EOF if the data ends first
   .ReadToEnd( buf )       FsResultI64 -- APPENDS to an Array( of ubyte )
   .WriteAll( buf, n ) / .WriteBytes( buf ) / .WriteUtf8( s )
+  .WriteText( s, enc [, mode ] )   FsResultBool -- false if written lossily
   .Position( )            FsResultI64
   .CanRead( ) .CanWrite( ) .CanSeek( )
 MemoryStream              a growable byte buffer; a value
+  .Length( ) .ToBytes( buf ) .ToUtf8Text( ) .ToText( enc [, mode ] ) .Clear( )
 Copy( src, dst [, bufSize ] )   FsResultI64 -- src's position to its end
 ```
 
@@ -150,9 +221,13 @@ Copy( src, dst [, bufSize ] )   FsResultI64 -- src's position to its end
 ```text
 BufferedReader( inner [, capacity ] )   a Stream: .ReadByte .ReadUntil .ReadLine (bytes) .Peek
 BufferedWriter( inner [, capacity ] )   a Stream: small writes passed on in large pieces
-TextReader( inner [, mode ] )           .ReadLine( line ) .ReadToEnd( s ) .Encoding( )
+TextReader( inner [, mode ] )           .ReadLine( line ) .ReadToEnd( s ) .Encoding( ) .Detected( )
+TextReader( inner, enc [, mode ] )      in a named TextEncoding
+TextReader( inner, opts [, mode ] )     detecting the encoding: a TextDetect
 TextWriter( inner [, writeBom ] )       .Write( s ) .WriteLine( [ s ] ) .NewLine .Flush( )
+TextWriter( inner, enc [, mode ] )      in a named TextEncoding; TEXT_STRICT by default
 ReadLines( p [, mode ] )                for each line -- one FsResultUStr per line, lazily
+ReadLines( p, enc [, mode ] )           in a named TextEncoding
 TextErrorMode                           TEXT_REPLACE (U+FFFD) or TEXT_STRICT (FS_INVALID_DATA)
 ```
 
@@ -161,6 +236,42 @@ TextErrorMode                           TEXT_REPLACE (U+FFFD) or TEXT_STRICT (FS
 **Lines are ReadAllLines' lines**, in every reader: a line ends at LF, one CR before it is dropped, a CR anywhere else is text, the last line needs no LF, and a final LF is not followed by an empty line.
 
 **Text is ReadAllText's text.** TextReader honours the same byte-order marks, defaults to UTF-8 the same way and replaces invalid input the same way, so a file read whole and the same file read through a TextReader agree. TextWriter writes UTF-8, with NewLine platform-native by default.
+
+**With an encoding, the same holds encoding by encoding.** `TextReader( s, enc )` reads as `ReadAllText( p, enc )` does, and `ReadLines( p, enc )` gives `ReadAllLines( p, lines, enc )`'s lines. Code pages and `BinaryMode( )` are cut into lines at the LF byte; no code page uses that byte inside a character. `TextReader( s, opts )` detects as `ReadAllText( p, found, opts )` does, but it judges only the first `opts.PrefixBytes` bytes (64 KiB) before its first line. A file whose first invalid UTF-8 comes after that point is read as UTF-8 by the stream, and in the fallback by the whole-file call. `Detected( )` says what the reader is using.
+
+**A TextWriter with an encoding encodes each Write in full before writing any of it.** Under TEXT_STRICT, the default, a Write that holds a character the encoding cannot represent fails with FS_INVALID_DATA and writes nothing, not even the BOM. A Write that succeeds returns `true` when every character was written exactly, and `false` when TEXT_REPLACE turned one into `?`.
+
+```freebasic
+#import "std/fs"
+using fs
+
+dim as ustring dir_ = CreateTempDir( "fbdoc" ).Value( )
+dim as ustring p = PathJoin( dir_, "log.txt" )
+
+scope
+    dim as File f
+    f.Create( p )
+    dim as TextWriter w = TextWriter( f, Utf16LE( ) )   ' FF FE, then UTF-16LE
+    w.WriteLine( "first" )
+    w.WriteLine( "caf" & wchr( &hE9 ) )
+end scope
+
+for each ln in ReadLines( p, Utf16LE( ) )
+    print ln.Value( )                                   ' first, café
+next
+
+' Detection: a BOM, else UTF-8, else the fallback -- here Windows-1252
+dim as File g
+g.OpenRead( p )
+dim as TextReader r = TextReader( g, TextDetect( CodePage( 1252 ) ) )
+dim as ustring s
+r.ReadLine( s )
+print s, r.Encoding( ), r.Detected( ).Bom             ' first  utf-16le  true
+g.Close( )
+
+RemoveDirAll( dir_ )
+```
+
 
 **ReadLines never holds the file in memory**, yields its failures as elements, and closes the file when the loop is left early.
 
@@ -208,6 +319,12 @@ Every entry, grouped by task. [Files and folders](Functions-Files) lists them be
 | [AppendAllText](Modern-Fs-AppendAllText) | Adds text to the end of a file, creating the file if it is not there. | `std/fs` |
 | [AppendAllBytes](Modern-Fs-AppendAllBytes) | Adds an Array of bytes to the end of a file, creating the file if it is not there. | `std/fs` |
 | [WriteAtomic](Modern-Fs-WriteAtomic) | Replaces a file so a reader sees the old or the new contents, never a half-written file. | `std/fs` |
+
+### File numbers: open and close files
+
+| Function | What it does | From |
+|---|---|---|
+| [Random](Random) | Opens a file with Open for reading and writing fixed-size records, 128 bytes by default. | built-in |
 
 ### Read and write text a line at a time
 
