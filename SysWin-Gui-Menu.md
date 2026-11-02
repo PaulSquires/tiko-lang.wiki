@@ -1366,8 +1366,7 @@ function TrackPopupMenuEx( byval hMenu as HMENU, byval uFlags as UINT, byval x a
 ```
 
 Shows a shortcut menu like [TrackPopupMenu](#trackpopupmenu), and keeps it clear of the
-rectangle in `ptpm` (for instance the button that opened it). Like
-[TrackPopupMenu](#trackpopupmenu) it returns a `boolean`.
+rectangle in `ptpm` (for instance the button that opened it).
 
 **Example**
 
