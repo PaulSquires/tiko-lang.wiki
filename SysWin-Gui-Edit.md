@@ -853,8 +853,8 @@ function GetCueBannerText overload( byval hEdit as HWND, byval cchText as DWORD 
 ```
 
 Reads the cue banner, the grey hint set with [SetCueBannerText](#setcuebannertext). The first
-form fills your buffer of `cchText` characters. The second returns a string of `cchText + 1`
-characters: the hint, a null character and spaces to the end; cut it at the null.
+form fills your buffer of `cchText` characters. The second returns a string of a maximum of `cchText`
+characters.
 
 | Parameter | Meaning |
 | --- | --- |
