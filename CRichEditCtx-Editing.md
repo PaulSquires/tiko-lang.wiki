@@ -881,9 +881,7 @@ Microsoft Learn: [EM_GETTEXTLENGTHEX](https://learn.microsoft.com/en-us/windows/
 function GetRawText() as string
 ```
 
-Returns the text exactly as the control stores it (`GT_RAWTEXT`), in the ANSI code page. The
-string is [GetRawTextLength](#getrawtextlength) bytes long whatever the text: the text, a null
-byte, and spaces up to that length (31 characters came back as 62 bytes). Cut it at the null.
+Returns the text exactly as the control stores it (`GT_RAWTEXT`), in the ANSI code page.
 
 **Returns** the buffer.
 
@@ -892,7 +890,6 @@ byte, and spaces up to that length (31 characters came back as 62 bytes). Cut it
 ```freebasic
 dim pRichEdit as CRichEditCtx ptr = CRichEditCtxPtr( hCtrl )
 dim sRaw as string = pRichEdit->GetRawText()
-sRaw = left( sRaw, instr( sRaw, chr(0) ) - 1 )
 ```
 
 Microsoft Learn: [EM_GETTEXTEX](https://learn.microsoft.com/en-us/windows/win32/controls/em-gettextex)
