@@ -860,16 +860,15 @@ characters: the hint, a null character and spaces to the end; cut it at the null
 | --- | --- |
 | `hEdit` | The edit control. |
 | `pwszText` | The buffer. |
-| `cchText` | The size of the buffer, or the longest hint to read, in characters. |
+| `cchText` | The size of the buffer, or the longest hint to read, in characters. The default value is 260 (second form) |
 
-**Returns** `true` on success (first form); the padded string, with the message's result (1 on
-success, 0 without version 6 of the common controls) in `GetLastError()` (second form).
+**Returns** `true` on success (first form); the padded string (second form).
 
 **Example**
 
 ```freebasic
-dim sCue as ustring = Edit.GetCueBannerText( hCtrl, 64 )
-print left( sCue, instr( sCue, chr(0) ) - 1 )
+dim sCue as ustring = Edit.GetCueBannerText( hEdit, 64 )
+print sCue
 ```
 
 Microsoft Learn: [EM_GETCUEBANNER](https://learn.microsoft.com/en-us/windows/win32/controls/em-getcuebanner)
