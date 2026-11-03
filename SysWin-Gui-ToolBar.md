@@ -1575,11 +1575,6 @@ Microsoft Learn: [TB_GETINSERTMARKCOLOR](https://learn.microsoft.com/en-us/windo
 function SetInsertMarkColor( byval hToolbar as HWND, byval clrInsertMark as COLORREF ) as COLORREF
 ```
 
-Meant to set the colour of the insertion mark. As written it sends `clrInsertMark` in the
-message's `wParam`, while the toolbar takes the colour from `lParam`, which is 0: whatever colour
-you pass, the mark becomes black (0). To set a colour, send the message yourself, as in the
-example.
-
 **Returns** the previous colour.
 
 **Example**
