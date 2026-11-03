@@ -412,23 +412,17 @@ Microsoft Learn: [LVM_SETCOLUMN](https://learn.microsoft.com/en-us/windows/win32
 ### GetColumnText
 
 ```freebasic
-function GetColumnText( byval hListView as HWND, byval iCol as long, byval cchTextMax as long = MAX_PATH + 1 ) as ustring
+function GetColumnText( byval hListView as HWND, byval iCol as long, byval cchTextMax as long = 260 ) as ustring
 ```
 
-Returns the title of column `iCol`, reading at most `cchTextMax` characters (a value below 1
-means `MAX_PATH + 1`).
-
-The `ustring` keeps the length of the buffer it was read into, `cchTextMax + 1` characters: the
-title, a null character and padding. Cut it at the null before comparing or joining it, as
-below.
+Returns the title of column `iCol`, reading at most `cchTextMax` characters.
 
 **Returns** the title in a buffer-sized `ustring`, or an empty string on failure.
 
 **Example**
 
 ```freebasic
-dim ustrTitle as ustring = ListView.GetColumnText( hCtrl, 1 )
-ustrTitle = *cast( wstring ptr, strptr( ustrTitle ) )   ' keep the text before the null
+dim ustrTitle as ustring = ListView.GetColumnText( hListView, 1 )
 print ustrTitle
 ```
 
