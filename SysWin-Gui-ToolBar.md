@@ -716,7 +716,7 @@ terminating null.
 The second form returns a `ustring`, or "" for a button without text.
 
 **Returns** the length of the text in characters, or -1 when the button has no text (first form);
-the text (second form).
+the text, or an empty string on failure (second form).
 
 **Example**
 
