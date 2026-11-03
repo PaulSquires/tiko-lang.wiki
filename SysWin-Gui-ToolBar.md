@@ -1751,11 +1751,6 @@ Microsoft Learn: [TB_SETCOLORSCHEME](https://learn.microsoft.com/en-us/windows/w
 sub SetWindowTheme( byval hToolbar as HWND, byval pwszTheme as wstring ptr )
 ```
 
-Meant to give the toolbar the visual style named `pwszTheme`. As written it sends the name in
-the message's `wParam`, while the toolbar takes it from `lParam`, which is left 0. To change the
-style, send the message with the name in `lParam`, as in the example, or call the Windows
-`SetWindowTheme`, as [SetDarkMode](#setdarkmode-removedarkmode) does.
-
 **Example**
 
 ```freebasic
