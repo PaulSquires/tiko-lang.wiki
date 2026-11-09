@@ -13,11 +13,8 @@ The model to keep in mind:
 
 - **It owns its handle.** The destructor calls `SysFreeString` on `m_bstr`. Anything you store in
   `m_bstr` yourself becomes the `BSTRING`'s to free.
-- **Text in, by encoding.** A wide string (`wstr( "…" )`, a `wstring` buffer, another
+- **Text in, by encoding.** A wide string (`wstr( "…" )`, a USTRING, another
   `BSTRING`) is copied as it is, and so is text assigned with `=` ([Let](#let)), narrow or wide.
-  A narrow string, literal or `ustring` given when the variable is created goes through the
-  code-page [Constructor](#constructor), which reads it as ANSI unless you pass `CP_UTF8`: start a
-  `BSTRING` that holds characters outside ASCII from `wstr()`.
 - **Text out.** Assign to a `ustring` (`dim u as ustring = bs`) or read [Utf8](#utf8). A
   function that reads a `BSTR` takes the `BSTRING` itself; `*bs` is the handle.
 
