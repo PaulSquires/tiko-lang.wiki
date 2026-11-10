@@ -1201,22 +1201,12 @@ function SetItemInfo overload( byval hMenu as HMENU, byval item as UINT, byval f
 function SetItemInfo overload( byval hMenu as HMENU, byval item as UINT, byval fByPositon as boolean, byref mii as MENUITEMINFOW ) as boolean
 ```
 
-Passes a `MENUITEMINFOW` on to Windows to change the attributes named in `fMask`, redrawing the
-bar on success. Before passing it, the function sets `cbSize` to the size of a `MENUINFO`
-(40 bytes), not of a `MENUITEMINFOW` (80); Windows rejects that size, and the call returns
-`false` with `GetLastError()` 87 (`ERROR_INVALID_PARAMETER`). Call `SetMenuItemInfoW` directly,
-with `cbSize = sizeof( MENUITEMINFOW )`, and then [DrawBar](#drawbar).
-
-**Returns** `false`, as described.
+**Returns** `true`, on success; `false`otherwise.
 
 **Example**
 
 ```freebasic
-dim mii as MENUITEMINFOW
-mii.cbSize = sizeof( MENUITEMINFOW )
-mii.fMask = MIIM_STRING : mii.dwTypeData = @wstr( "&Quit" )
-SetMenuItemInfoW( Menu.GetHandle( hwnd ), 1003, false, @mii )
-if Menu.SetItemInfo( Menu.GetHandle( hwnd ), 1003, false, mii ) = false then print GetLastError()
+Menu.SetMenuItemInfoW( Menu.GetHandle( hwnd ), 1003, false, @mii )
 ```
 
 Microsoft Learn: [SetMenuItemInfoW](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setmenuiteminfow)
