@@ -1760,9 +1760,7 @@ function ConvertToPARGB32( byval hDC as HDC, byval pargb as DWORD ptr, byval hbm
 
 A helper of [AddIconToItem](#addicontoitem): reads the mask bitmap `hbmp` and gives the pixels at
 `pargb` an alpha byte from it, making a pixel transparent (0) where the mask is set and opaque
-where it is clear. The mask is read one pixel further only after a set mask pixel, and the row
-padding `cxRow - sizeImage.cx` is added after every pixel, so the result follows the mask only
-for masks that are all clear and buffers with no padding.
+where it is clear.
 
 **Returns** `true` whenever `hDC`, `pargb` and `hbmp` are not `NULL`, whether or not the pixels
 were read; `false` otherwise.
