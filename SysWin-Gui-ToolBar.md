@@ -797,8 +797,7 @@ function MapAccelerator overload( byval hToolbar as HWND, byval chAccel as DWORD
 ```
 
 Finds the button whose text has `chAccel` as its accelerator: the letter after `&`, or the
-first letter when the text has no `&`. Upper and lower case match alike. The character is sent
-with the ANSI form of the message, so letters outside ASCII may not be found.
+first letter when the text has no `&`. Upper and lower case match alike.
 
 **Returns** `true` when a button matches, with its command identifier stored in `pIDBtn` /
 `IDBtn` (first two forms); the command identifier, or 0 when no button matches (third form).
