@@ -2558,17 +2558,12 @@ Microsoft Learn: [LVM_SETWORKAREAS](https://learn.microsoft.com/en-us/windows/wi
 function GetNumberOfWorkAreas( byval hListView as HWND ) as DWORD
 ```
 
-Meant to return the number of working areas. The control writes the count into a variable and
-the message itself returns nothing; this function returns the message's result, so it gives 0
-however many areas there are. Read the count with the message directly, as below.
-
-**Returns** 0.
+**Returns** The number of working areas.
 
 **Example**
 
 ```freebasic
-dim nAreas as UINT
-SendMessageW( hCtrl, LVM_GETNUMBEROFWORKAREAS, 0, cast(LPARAM, @nAreas) )
+dim nAreas as UINT = ListView.GetNumberOfWorkAreas( hCtrl )
 print "work areas:"; nAreas
 ```
 
