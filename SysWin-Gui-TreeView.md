@@ -1495,8 +1495,7 @@ function GetISearchString overload( byval hTreeView as HWND ) as ustring
 ```
 
 The second form returns the incremental search string. The first copies it into a buffer, which
-must be large enough; it sends the message under its plain name, so in a program built without
-`UNICODE` the control writes 8-bit characters into the buffer. Prefer the `ustring` form.
+must be large enough.
 
 **Returns** the string, or `""` when no search is in progress; or, for the buffer form, the
 control's reply, nonzero when there is a search string.
