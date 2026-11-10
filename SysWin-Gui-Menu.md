@@ -1788,21 +1788,9 @@ function ConvertBufferToPARGB32( byval hPaintBuffer as HPAINTBUFFER, byval hDC a
 
 A helper of [AddIconToItem](#addicontoitem): looks at the pixels of a buffered-paint buffer into
 which an icon has been drawn and, when none has alpha, converts them with the icon's mask
-through [ConvertToPARGB32](#converttopargb32). When the buffer already has alpha it returns
-`true` and changes nothing; after a conversion it returns `false` (the conversion's `true` is
-read as a failure code), which is why [AddIconToItem](#addicontoitem) adds nothing for an icon
-without alpha.
+through [ConvertToPARGB32](#converttopargb32).
 
-**Returns** `true` when the buffer had alpha; `false` after a conversion, on failure or for a
-`NULL` argument.
-
-**Example**
-
-```freebasic
-dim sz as SIZE : sz.cx = 16 : sz.cy = 16
-dim hPaintBuffer as HPAINTBUFFER   ' from BeginBufferedPaint
-dim bAlpha as boolean = Menu.ConvertBufferToPARGB32( hPaintBuffer, NULL, NULL, sz )   ' false: no buffer
-```
+**Returns** `true` when the buffer had alpha; `false` otherwise.
 
 Microsoft Learn: [GetBufferedPaintBits](https://learn.microsoft.com/en-us/windows/win32/api/uxtheme/nf-uxtheme-getbufferedpaintbits)
 
