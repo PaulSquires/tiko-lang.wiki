@@ -319,16 +319,14 @@ Microsoft Learn: [LVM_INSERTCOLUMN](https://learn.microsoft.com/en-us/windows/wi
 ### InsertColumn
 
 ```freebasic
-function InsertColumn overload( byval hListView as HWND, byval iCol as long, byval pcol as LVCOLUMN ptr ) as long
-function InsertColumn overload( byval hListView as HWND, byval iCol as long, byref col as LVCOLUMN ) as long
+function InsertColumn overload( byval hListView as HWND, byval iCol as long, byval pcol as LVCOLUMNW ptr ) as long
+function InsertColumn overload( byval hListView as HWND, byval iCol as long, byref col as LVCOLUMNW ) as long
 function InsertColumn( byval hListView as HWND, byval iCol as long, byref wszText as wstring, byval nWidth as long, byval nFormat as long = LVCFMT_LEFT ) as long
 ```
 
 The form with a title is the same as [AddColumn](#addcolumn).
 
-The structure forms pass your column structure as it is. They take `LVCOLUMN`, which is the
-ANSI `LVCOLUMNA` structure, and send the ANSI message, so `pszText` must point to a `zstring`.
-They return -1 at once for a null structure.
+The structure forms pass your column structure as it is.
 
 **Returns** the index of the new column, or -1 on failure.
 
@@ -2041,14 +2039,12 @@ Microsoft Learn: [LVM_GETBKIMAGE](https://learn.microsoft.com/en-us/windows/win3
 ### SetBkImage
 
 ```freebasic
-function SetBkImage overload( byval hListView as HWND, byval pvbki as LVBKIMAGE ptr ) as boolean
-function SetBkImage overload( byval hListView as HWND, byref vbki as LVBKIMAGE ) as boolean
+function SetBkImage overload( byval hListView as HWND, byval pvbki as LVBKIMAGEW ptr ) as boolean
+function SetBkImage overload( byval hListView as HWND, byref vbki as LVBKIMAGEW ) as boolean
 ```
 
 Sets or removes the background image, from a bitmap (`LVBKIF_SOURCE_HBITMAP`) or from a file or
-URL. It takes `LVBKIMAGE`, the ANSI `LVBKIMAGEA` structure, and sends the ANSI message, so a
-file name in `pszImage` is a `zstring`. Set the background colour to `CLR_NONE` for the image to
-show.
+URL. Set the background colour to `CLR_NONE` for the image to show.
 
 **Returns** `true` on success.
 
