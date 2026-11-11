@@ -717,8 +717,7 @@ Microsoft Learn: [HDM_GETITEM](https://learn.microsoft.com/en-us/windows/win32/c
 sub MakeHeaderFlat( byval hListView as HWND )
 ```
 
-Toggles the header's `HDS_BUTTONS` style: a header with button-like titles becomes flat, and a
-flat one gets buttons, so a second call undoes the first. It then asks the list view's parent
+Removes the header's `HDS_BUTTONS` style: a header with button-like titles becomes flat. It then asks the list view's parent
 to redraw its frame.
 
 **Example**
@@ -795,9 +794,6 @@ Inserts an item with the text `wszText` at index `iItem`. An index past the end 
 the return value is the index it got. The item's other columns are empty until
 [SetItemText](#setitemtext) fills them.
 
-`iImage` is stored in the structure but not marked as set, so the item does not take that
-image; give it one afterwards with [SetItem](#setitem) and `LVIF_IMAGE`.
-
 | Parameter | Meaning |
 | --- | --- |
 | `iItem` | Where to insert the item, from 0. |
@@ -846,8 +842,7 @@ Microsoft Learn: [LVM_INSERTITEM](https://learn.microsoft.com/en-us/windows/win3
 function AppendItem( byval hListView as HWND, byval iImage as long, byval pwszText as wstring ptr ) as long
 ```
 
-Adds an item with the text `pwszText` after the last one. As with [AddItem](#additem), `iImage`
-is not applied.
+Adds an item with the text `pwszText` after the last one.
 
 **Returns** the index of the new item, or -1 on failure.
 
@@ -2105,13 +2100,11 @@ Microsoft Learn: [LVM_SETIMAGELIST](https://learn.microsoft.com/en-us/windows/wi
 ```freebasic
 function CreateDragImage overload( byval hListView as HWND, byval i as long, byval lpptUpLeft as POINT ptr ) as HIMAGELIST
 function CreateDragImage overload( byval hListView as HWND, byval i as long, byref tUpLeft as POINT ) as HIMAGELIST
-function CreateDragImage overload( byval hListView as HWND, byval i as long, byval x as long, byval y as long ) as HIMAGELIST
 ```
 
 Creates an image list holding a picture of item `i`, for dragging it with the `ImageList_Drag*`
 functions. The control writes the image's upper-left corner, in view coordinates, into the
-`POINT` you pass. In the form with `x` and `y` those values are ignored: the corner is written
-to a local point and lost.
+`POINT` you pass.
 
 The image list is yours: destroy it with `ImageList_Destroy` when the drag ends.
 
@@ -3161,17 +3154,13 @@ Microsoft Learn: [LVM_SETGROUPMETRICS](https://learn.microsoft.com/en-us/windows
 ### GetGroupRect
 
 ```freebasic
-function GetGroupRect overload( byval hListView as HWND, byval iGroupId as long, byval nType as long, byval prc as RECT ptr ) as boolean
-function GetGroupRect overload( byval hListView as HWND, byval iGroupId as long, byval nType as long, byref rc as RECT ) as boolean
+function GetGroupRect overload( byval hListView as HWND, byval iGroupId as long, byval prc as RECT ptr ) as boolean
+function GetGroupRect overload( byval hListView as HWND, byval iGroupId as long, byref rc as RECT ) as boolean
 function GetGroupRect overload( byval hListView as HWND, byval iGroupId as long, byval nType as long ) as ( long, long, long, long )
 ```
 
 Reads the rectangle of group `iGroupId`, in client coordinates. `nType` picks the part:
 `LVGGR_GROUP` (the whole group), `LVGGR_HEADER`, `LVGGR_LABEL` or `LVGGR_SUBSETLINK`.
-
-The tuple form and the `RECT` form pass `nType` to the control. The pointer form does not: it
-uses whatever `prc->top` holds, so set `top` to the part you want. The tuple form leaves
-`GetLastError()` nonzero on success.
 
 **Returns** `true` on success, or the four edges.
 
