@@ -459,14 +459,12 @@ Microsoft Learn: [TB_GETBUTTON](https://learn.microsoft.com/en-us/windows/win32/
 ```freebasic
 function GetButtonInfo overload( byval hToolbar as HWND, byval iID as long, byval ptbbi as TBBUTTONINFOW ptr ) as long
 function GetButtonInfo overload( byval hToolbar as HWND, byval iID as long, byref tbbi as TBBUTTONINFOW ) as long
-function GetButtonInfo overload( byval hToolbar as HWND, byval iID as long ) as TBBUTTONINFOW
 ```
 
 Reads the attributes that `dwMask` asks for (`TBIF_COMMAND`, `TBIF_IMAGE`, `TBIF_STATE`,
 `TBIF_STYLE`, `TBIF_TEXT`, `TBIF_SIZE`, `TBIF_LPARAM` …) of the button with command identifier
 `iID`, or of the button at index `iID` when the mask includes `TBIF_BYINDEX`. Set `cbSize` to
-`sizeof( TBBUTTONINFOW )` first. The third form sends a structure whose `cbSize` and `dwMask`
-are 0, so the control fills in nothing and it comes back all zero; use one of the first two.
+`sizeof( TBBUTTONINFOW )` first.
 
 **Returns** the index of the button, or -1 on failure.
 
@@ -1298,13 +1296,11 @@ Microsoft Learn: [TB_SETPADDING](https://learn.microsoft.com/en-us/windows/win32
 ```freebasic
 sub GetMetrics overload( byval hToolbar as HWND, byval ptbMetrics as TBMETRICS ptr )
 sub GetMetrics overload( byval hToolbar as HWND, byref tbMet as TBMETRICS )
-function GetMetrics overload( byval hToolbar as HWND ) as TBMETRICS
 ```
 
 Reads the padding and spacing values that `dwMask` asks for (`TBMF_PAD`, `TBMF_BARPAD`,
 `TBMF_BUTTONSPACING`) into a `TBMETRICS`; `cbSize` is set for you. Needs version 6 of the
-common controls. The third form sends a structure whose `dwMask` is 0, so nothing is asked for
-and only `cbSize` comes back set; use one of the first two.
+common controls.
 
 **Example**
 
@@ -1414,13 +1410,9 @@ Microsoft Learn: [TB_SETROWS](https://learn.microsoft.com/en-us/windows/win32/co
 ```freebasic
 function HitTest overload( byval hToolbar as HWND, byval pptHitTest as POINT ptr ) as long
 function HitTest overload( byval hToolbar as HWND, byref ptHitTest as POINT ) as long
-function HitTest overload( byval hToolbar as HWND ) as POINT
 ```
 
 Finds the button under a point given in client coordinates of the toolbar.
-
-The third form tests the point (0, 0) and returns that point, not the result of the test; it is
-of no use, so pass a point to one of the first two.
 
 **Returns** the index of the button (not separator) under the point when it is 0 or more. A
 negative value means the point is on no button; its absolute value is then the index of the
