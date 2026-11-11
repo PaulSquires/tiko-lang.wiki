@@ -233,7 +233,6 @@ Microsoft Learn: [RB_GETBANDCOUNT](https://learn.microsoft.com/en-us/windows/win
 ```freebasic
 function GetBandInfo overload( byval hRebar as HWND, byval uBand as DWORD, byval prbbi as REBARBANDINFOW ptr ) as boolean
 function GetBandInfo overload( byval hRebar as HWND, byval uBand as DWORD, byref rbbi as REBARBANDINFOW ) as boolean
-function GetBandInfo overload( byval hRebar as HWND, byval uBand as DWORD ) as REBARBANDINFOW
 ```
 
 Reads the attributes that `fMask` asks for of the band at index `uBand`; `cbSize` is set for you.
@@ -510,14 +509,10 @@ Microsoft Learn: [RB_GETROWHEIGHT](https://learn.microsoft.com/en-us/windows/win
 ```freebasic
 function SizeToRect overload( byval hRebar as HWND, byval prc as RECT ptr ) as boolean
 function SizeToRect overload( byval hRebar as HWND, byref rc as RECT ) as boolean
-function SizeToRect overload( byval hRebar as HWND ) as ( long, long, long, long )
 ```
 
 Lays the bands out, wrapping them onto rows as needed, to fit as closely as it can the rectangle
-given, in client coordinates of the parent. The third form passes an empty rectangle
-(0, 0, 0, 0), returns it as `( left, top, right, bottom )` and leaves the message's result in
-`GetLastError()`; with one band it was observed to change nothing and leave 0. Use one of the
-first two.
+given, in client coordinates of the parent.
 
 **Returns** `true` when the layout changed (first two forms); the rectangle (third form).
 
