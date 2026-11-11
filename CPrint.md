@@ -251,6 +251,7 @@ IF psd.hDevNames THEN GlobalFree(psd.hDevNames)
 | Parameter | Meaning |
 | --- | --- |
 | `hwndOwner` | The window that owns the dialog, or `NULL` for none. |
+| `psd` | A `PAGESETUPDLGW` structure. |
 
 **Returns** `true` when the user clicked **OK**, `false` otherwise.
 
