@@ -116,7 +116,7 @@ end main()
 | [SetFormatFlags](#setformatflags) | Sets the format flags. |
 | [GetFormatFlags](#getformatflags) | Returns the format flags. |
 | [SetAlignment](#setalignment) | Sets the alignment along each line. |
-| [GetAlignment](#getalignment) | Returns the format flags (see the entry). |
+| [GetAlignment](#getalignment) | Returns the alignment. |
 | [SetLineAlignment](#setlinealignment) | Sets the alignment of the lines in the rectangle. |
 | [GetLineAlignment](#getlinealignment) | Returns the line alignment. |
 | [SetHotkeyPrefix](#sethotkeyprefix) | Sets what an `&` in the text does. |
