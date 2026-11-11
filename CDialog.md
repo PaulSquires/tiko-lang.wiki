@@ -544,7 +544,7 @@ and Enter then reports that control: call [SetDefId](#getdefid-setdefid) after t
 For `ImgButton`, `wszTitle` is `"#"` plus a resource number, a resource name, or a `.bmp` file
 name. Whether the button shows an icon or a bitmap is taken from the program's resources, so for
 a file pass `BS_BITMAP` in `dwStyle`. The image is loaded at its own size, or stretched to the
-button when the name is passed as upper-case `"IMGBUTTONX"` (that test is case-sensitive).
+button when the name is passed as `IMGBUTTONX`.
 
 `lpParam` is passed to `CreateWindowExW` as the creation parameter. `pCallbackProc` is not used.
 
