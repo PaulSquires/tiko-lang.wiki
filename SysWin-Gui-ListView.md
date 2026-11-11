@@ -364,15 +364,12 @@ Microsoft Learn: [LVM_DELETECOLUMN](https://learn.microsoft.com/en-us/windows/wi
 ```freebasic
 function GetColumn overload( byval hListView as HWND, byval iCol as long, byval pcol as LVCOLUMNW ptr ) as boolean
 function GetColumn overload( byval hListView as HWND, byval iCol as long, byref col as LVCOLUMNW ) as boolean
-function GetColumn overload( byval hListView as HWND, byval iCol as long ) as LVCOLUMNW
 ```
 
 Reads the attributes of column `iCol` that the structure's `mask` asks for (`LVCF_WIDTH`,
-`LVCF_FMT`, `LVCF_TEXT` with a buffer in `pszText` and its size in `cchTextMax` …). The form
-that returns the structure sends it with an empty mask, so it reads nothing; fill a structure
-yourself and pass it.
+`LVCF_FMT`, `LVCF_TEXT` with a buffer in `pszText` and its size in `cchTextMax` …).
 
-**Returns** `true` on success, or the structure.
+**Returns** `true` on success, or `false`otherwise.
 
 **Example**
 
@@ -3293,12 +3290,10 @@ Microsoft Learn: [LVM_SETTILEINFO](https://learn.microsoft.com/en-us/windows/win
 ```freebasic
 sub GetTileViewInfo overload( byval hListView as HWND, byval ptvi as LVTILEVIEWINFO ptr )
 sub GetTileViewInfo overload( byval hListView as HWND, byref tvi as LVTILEVIEWINFO )
-function GetTileViewInfo overload( byval hListView as HWND ) as LVTILEVIEWINFO
 ```
 
 Reads the tile view settings (tile size, lines of text, margins) that the `LVTILEVIEWINFO`'s
-`dwMask` asks for. The function sets `cbSize` itself. The form that returns the structure sends
-an empty `dwMask`, so it asks for nothing.
+`dwMask` asks for. The function sets `cbSize` itself.
 
 **Example**
 
@@ -3338,14 +3333,12 @@ Microsoft Learn: [LVM_SETTILEVIEWINFO](https://learn.microsoft.com/en-us/windows
 ```freebasic
 function GetFooterInfo overload( byval hListView as HWND, byval pvfi as LVFOOTERINFO ptr ) as boolean
 function GetFooterInfo overload( byval hListView as HWND, byref vfi as LVFOOTERINFO ) as boolean
-function GetFooterInfo overload( byval hListView as HWND ) as LVFOOTERINFO
 ```
 
 Reads the attributes of the control's footer (the area below the items that a list view can
-show, with clickable items) that the `LVFOOTERINFO`'s `mask` asks for. The form that returns the
-structure sends an empty mask.
+show, with clickable items) that the `LVFOOTERINFO`'s `mask` asks for.
 
-**Returns** `true` on success, or the structure.
+**Returns** `true` on success, or `false`otherwise.
 
 **Example**
 
@@ -3362,13 +3355,11 @@ Microsoft Learn: [LVM_GETFOOTERINFO](https://learn.microsoft.com/en-us/windows/w
 ```freebasic
 function GetFooterItem overload( byval hListView as HWND, byval iItem as long, byval pfi as LVFOOTERITEM ptr ) as boolean
 function GetFooterItem overload( byval hListView as HWND, byval iItem as long, byref fi as LVFOOTERITEM ) as boolean
-function GetFooterItem overload( byval hListView as HWND, byval iItem as UINT ) as LVFOOTERITEM
 ```
 
-Reads footer item `iItem` into an `LVFOOTERITEM`, as its `mask` asks. The form that returns the
-structure sends an empty mask.
+Reads footer item `iItem` into an `LVFOOTERITEM`, as its `mask` asks.
 
-**Returns** `true` on success, or the structure.
+**Returns** `true` on success, or `false` otherwise.
 
 **Example**
 
