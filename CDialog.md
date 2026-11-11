@@ -221,7 +221,7 @@ under `CDialog Examples`.
 | [ControlCenterHoriz](#controlcenterhoriz) | Centres a control horizontally in its parent. |
 | [ControlCenterVert](#controlcentervert) | Centres a control vertically in its parent. |
 | [ControlGetCheck, ControlSetCheck](#controlgetcheck-controlsetcheck) | Reads or sets the check state of a check box or radio button. |
-| [ControlSetOption](#controlsetoption) | Meant to check one radio button of a group. |
+| [ControlSetOption](#controlsetoption) | Checks one radio button of a group. |
 | [ControlGetUser, ControlSetUser](#controlgetuser-controlsetuser) | Reads or sets one of ten user values kept for a control. |
 | [GetUserDataItem](#getuserdataitem) | Returns where a control's user values are kept. |
 | [MenuContext](#menucontext) | Shows a shortcut menu and returns the command chosen. |
@@ -1739,8 +1739,7 @@ function ControlSetLoc( byval cId as long, byval nLeft as long, byval nTop as lo
 `ControlSetLoc` moves the control there without resizing it. Both are in dialog units, or
 physical pixels for a pixel dialog.
 
-**Returns** `true` on success. In pixel mode `ControlGetLoc` fills `nLeft` and `nTop` but
-returns `false`.
+**Returns** `true` on success.
 
 **Example**
 
@@ -1922,21 +1921,17 @@ Microsoft Learn: [BM_SETCHECK](https://learn.microsoft.com/en-us/windows/win32/c
 ### ControlSetOption
 
 ```freebasic
-function ControlSetOption( byval cId as long, byval minId as long, byval maxId as long ) as boolean
+function ControlSetOption (BYVAL minId AS LONG, BYVAL maxId AS LONG, BYVAL cId AS LONG) AS BOOLEAN
 ```
 
-Meant to check radio button `cId` and clear the others numbered `minId` to `maxId`. It passes the
-handle of control `cId`, not of the dialog, to Windows' `CheckRadioButton`, which then finds none
-of the buttons: no button changes and the function still returns `true`. Call
-`CheckRadioButton( pDlg->hDialog, minId, maxId, cId )` instead.
+Checks one radio button of a group. `minId`is the identifier of the first radio button in the group, `maxId`is the identifier of the last radio button in the group, and `cId` is the identifier of the radio button to select..
 
-**Returns** `true`.
+**Returns** `true`on success or `false`on failure.
 
 **Example**
 
 ```freebasic
-dim pDlg as CDialog ptr = CDialogPtr( hDlg )
-CheckRadioButton( pDlg->hDialog, 201, 203, 202 )   ' what ControlSetOption( 202, 201, 203 ) means
+ControlSetOption(hDlg, 201, 203, 202)
 ```
 
 Microsoft Learn: [CheckRadioButton](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-checkradiobutton)
