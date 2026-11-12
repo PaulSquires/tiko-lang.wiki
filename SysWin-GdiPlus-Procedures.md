@@ -542,9 +542,7 @@ image list and destroys the icon.
 | `wszFileName` | The image file. |
 | `dimPercent`, `bGrayScale` | As for [ImageFromFile](#imagefromfile). |
 
-**Returns** the index of the new image. When the file cannot be loaded it returns **0**, the
-same as the index of a first image: compare `ImageList_GetImageCount` before and after if you
-need to tell.
+**Returns** the index of the new image.
 
 **Example**
 
@@ -660,8 +658,7 @@ function AddIconFromRes( byval hIml as HIMAGELIST, byval hInstance as HINSTANCE,
 Converts an `RCDATA` image resource into an icon, with [ImageFromRes](#imagefromres), adds it to
 the end of an image list and destroys the icon.
 
-**Returns** the index of the new image; **0** when the resource cannot be loaded, as for
-[AddIconFromFile](#addiconfromfile).
+**Returns** the index of the new image.
 
 **Example**
 
