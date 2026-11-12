@@ -1904,8 +1904,7 @@ function Update( byval Value as long ) as HRESULT
 ```
 
 Brings the selection and the caret up to date after changes made through TOM; with `tomTrue` it
-also scrolls the caret into view. Unlike the other members it does not store its result for
-`GetLastResult()`.
+also scrolls the caret into view.
 
 | Parameter | Meaning |
 | --- | --- |
