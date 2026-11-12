@@ -415,8 +415,7 @@ touch the control.
 | --- | --- |
 | `wszFileName` | The path of the file. |
 
-**Returns** the contents. On failure `""`, and `GetLastResult()` is 2 (`ERROR_FILE_NOT_FOUND`)
-whenever the file cannot be opened, whatever the reason, or the Windows error of a failed read.
+**Returns** the contents or "" on failure.
 
 **Example**
 
