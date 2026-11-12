@@ -1941,13 +1941,9 @@ Microsoft Learn: [EM_SETTARGETDEVICE](https://learn.microsoft.com/en-us/windows/
 ### DisableWordWrap
 
 ```freebasic
-function DisableWordWrap( byval LineWidth as long = 32767 ) as boolean
+function DisableWordWrap( byval LineWidth as long = -1 ) as boolean
 ```
-
-Formats lines for a fixed width of `LineWidth` twips on the screen, instead of the width of the
-control. The default, 32 767 twips, is about 22.75 inches: lines shorter than that no longer
-wrap, but a longer paragraph still does (5000 characters broke after 364). To stop wrapping
-altogether call `SetTargetDevice( NULL, 1 )`.
+Disables wrapping. If you specify a positive value, formats lines for a fixed width of `LineWidth` twips on the screen, instead of the width of the control.
 
 **Returns** `true` on success; on failure `false`, and `GetLastResult()` is `S_FALSE`, or
 `E_FAIL` when no device context could be had.
