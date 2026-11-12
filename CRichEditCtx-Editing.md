@@ -891,8 +891,7 @@ Microsoft Learn: [EM_GETTEXTEX](https://learn.microsoft.com/en-us/windows/win32/
 function SaveRawText( byref wszFilename as wstring, byval Overwrite as boolean = false, byval dwFlagsAndAttributes as DWORD = FILE_ATTRIBUTE_NORMAL ) as boolean
 ```
 
-Writes the whole string [GetRawText](#getrawtext) returns to the file `wszFilename`, null byte
-and padding included: "abc" was saved as six bytes, `a`, `b`, `c`, a null and two spaces.
+Writes the whole string [GetRawText](#getrawtext) returns to the file `wszFilename`.
 
 | Parameter | Meaning |
 | --- | --- |
