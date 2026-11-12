@@ -1,29 +1,16 @@
 [Home](Home) › [All Categories](Categories) › [sys/win](Category-Sys-Win) › [sys/win/richedit](SysWin-RichEdit) › **RichEdit**
 
-# RichEdit
+# RichEd
 
 Sends rich edit messages to a control by its handle: text, selection, formatting and RTF.
 
-The `RichEdit` namespace holds one function per rich edit message, plus a few helpers that load
+The `RichEd` namespace holds one function per rich edit message, plus a few helpers that load
 RTF and set the font. Each takes the control's handle first, sends the message with
 `SendMessageW` and returns what the control returns, so they work on any rich edit control: one
 made with `CWindow.AddControl( "RichEdit", ... )` (which loads `Msftedit.dll` and creates a
 `RichEdit50W` control), the `hRichEdit` of a [CRichEditCtx](CRichEditCtx), or a rich edit control
 in a dialog. `CRichEditCtx` wraps most of the same messages as members; use these functions when
 all you have is a handle.
-
-**How to write the calls.** The namespace has the module's name, and names are not case
-sensitive, so a bare `RichEdit.` means the module `richedit` and `RichEdit.SetSel( ... )` does
-not compile. Write the module in front:
-
-```freebasic
-richedit.RichEdit.SetSel( hCtrl, 0, 5 )
-```
-
-`using richedit.RichEdit` makes the bare names visible too, but a function whose name Windows
-also uses then reaches the Windows function: `SetRect( hCtrl, 0, @rc )` and
-`SetScrollPos( hCtrl, @pt )` stop with an argument error. The qualified form always works and is
-the one this page uses.
 
 **Character positions** count characters from 0 at the start of the text. A range runs from its
 start to just before its end, and an end of -1 means the end of the text, so `SetSel( hCtrl, 0,
