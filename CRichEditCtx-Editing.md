@@ -23,13 +23,6 @@ is `0` to `32`.
 **Lines.** Line numbers are zero-based and count the lines as the control shows them: with word
 wrap on, one paragraph can be several lines.
 
-**Unicode.** The text members that take a `wstring` pass it to the control as UTF-16. Those
-that come in a `string` and a `wstring` form ([SetTextEx](#settextex),
-[InsertText](#inserttext), [ReplaceText](#replacetext)) choose by the argument: a narrow literal,
-a `string` and a `ustring` all pick the `string` form, which the control reads in the ANSI code
-page, so `"é"` from a `ustring` arrives as two characters. Pass a `wstring` for anything beyond
-ASCII.
-
 **Results.** Most members that return the control's answer to a message reset
 `GetLastResult()` to 0, and several of those that return nothing or a structure store the
 message's result there. The members that work through COM or a file (`Undo( Count )`,
@@ -922,14 +915,10 @@ Microsoft Learn: [CreateFileW](https://learn.microsoft.com/en-us/windows/win32/a
 ### SetTextEx
 
 ```freebasic
-function SetTextEx( byref strText as string ) as DWORD
 function SetTextEx( byref wszText as wstring ) as DWORD
 function SetTextEx( byref stex as .SETTEXTEX, byval buffer as any ptr ) as DWORD
-function SetTextEx( byref stex as .SETTEXTEX, byref strText as string ) as DWORD
 function SetTextEx( byref stex as .SETTEXTEX, byref wszText as wstring ) as DWORD
-function SetTextEx( byval nStart as long, byval nEnd as long, byref strText as string ) as DWORD
 function SetTextEx( byval nStart as long, byval nEnd as long, byref wszText as wstring ) as DWORD
-function SetTextEx( byval nPos as long, byref strText as string ) as DWORD
 function SetTextEx( byval nPos as long, byref wszText as wstring ) as DWORD
 ```
 
@@ -945,8 +934,7 @@ Puts text into the control. The text may be plain or RTF (it is RTF when it star
   range.
 
 The forms without a `SETTEXTEX` replace a selection and keep the undo queue, so the edit can be
-undone; their `string` forms read the text in the ANSI code page (see **Unicode** above). The
-same calls are also named [InsertText](#inserttext) and [ReplaceText](#replacetext).
+undone.
 
 **Returns** the number of characters put in when a selection was replaced (3 for "def", 14 for
 the RTF below); 1 when all the text was set.
@@ -964,9 +952,7 @@ Microsoft Learn: [EM_SETTEXTEX](https://learn.microsoft.com/en-us/windows/win32/
 ### InsertText
 
 ```freebasic
-function InsertText( byref strText as string ) as DWORD
 function InsertText( byref wszText as wstring ) as DWORD
-function InsertText( byval nPos as long, byref strText as string ) as DWORD
 function InsertText( byval nPos as long, byref wszText as wstring ) as DWORD
 ```
 
@@ -989,7 +975,6 @@ Microsoft Learn: [EM_SETTEXTEX](https://learn.microsoft.com/en-us/windows/win32/
 ### ReplaceText
 
 ```freebasic
-function ReplaceText( byval nStart as long, byval nEnd as long, byref strText as string ) as DWORD
 function ReplaceText( byval nStart as long, byval nEnd as long, byref wszText as wstring ) as DWORD
 ```
 
