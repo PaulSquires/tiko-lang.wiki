@@ -977,29 +977,19 @@ function SetFont( byval hRichEdit as HWND, byref wszFaceName as wstring, byval p
 
 Sets the face and size of **all** the text. It looks up the font's character set and pitch by
 enumerating the fonts called `wszFaceName`, then applies face, character set and size to the
-whole text with one `SCF_ALL` call. That call also switches **bold, italic, underline and
-strikeout off** everywhere, so call `SetFont` before formatting parts of the text.
-
-When the font is set, `SetFont` then **replaces the event mask with `ENM_CHANGE`** alone, so the
-control sends `EN_CHANGE` and stops sending the notifications it sent before; call
-[SetEventMask](#geteventmask-seteventmask) afterwards if you want others. A face that is not
-installed leaves the face name empty and the control picks a face of its own; the size is still
-applied.
+whole text with one `SCF_ALL` call.
 
 | Parameter | Meaning |
 | --- | --- |
 | `wszFaceName` | The font's face name, such as `"Segoe UI"`. |
 | `ptsize` | The size in points. |
 
-**Returns** 0 when the formatting failed. When it succeeded, the event mask the control had
-before (`SetEventMask`'s return value), which is 0 for a control with no notifications turned on,
-so 0 alone does not mean failure.
+**Returns** 0 when the formatting failed. If the operation succeeds, the return value is a nonzero value.
 
 **Example**
 
 ```freebasic
 richedit.RichEdit.SetFont( hCtrl, "Consolas", 10 )
-richedit.RichEdit.SetEventMask( hCtrl, ENM_CHANGE or ENM_SELCHANGE )
 ```
 
 Microsoft Learn: [EM_SETCHARFORMAT](https://learn.microsoft.com/en-us/windows/win32/controls/em-setcharformat), [EnumFontFamiliesW](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-enumfontfamiliesw)
@@ -1537,7 +1527,7 @@ function SetTypographyOptions( byval hRichEdit as HWND, byval pto as long, byval
 
 Read or change the typography options: `TO_ADVANCEDTYPOGRAPHY` (line breaking and layout for
 complex scripts), `TO_SIMPLELINEBREAK` and others. `SetTypographyOptions` sets the options in
-`fMask` to their values in `pto`. A new `RichEdit50W` control reads `TO_ADVANCEDTYPOGRAPHY` (1).
+`fMask` to their values in `pto`.
 
 **Returns** (`GetTypographyOptions`) the options; (`SetTypographyOptions`) nonzero on success.
 
