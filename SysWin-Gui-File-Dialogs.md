@@ -154,7 +154,7 @@ end main()
 | [GetResult](#getresult) | Returns the chosen item as an `IShellItem`. |
 | [GetResultString](#getresultstring) | Returns the name of the chosen item. |
 | [GetResults](#getresults) | Returns every chosen item as an `IShellItemArray`. |
-| [GetResultsString](#getresultsstring) | Returns the names of every chosen item, separated by "|". |
+| [GetResultsString](#getresultsstring) | Returns the names of every chosen item, separated by "\|". |
 | [GetResultsCount](#getresultscount) | Returns how many items were chosen. |
 | [ParseResults](#parseresults) | Returns one name from a comma-separated list. |
 | [GetCurrentSelection](#getcurrentselection) | Returns the name of the item selected while the dialog is open. |
@@ -801,10 +801,8 @@ Microsoft Learn: [IFileOpenDialog::GetResults](https://learn.microsoft.com/en-us
 function GetResultsString( byval sigdnName as SIGDN = SIGDN_NORMALDISPLAY ) as ustring
 ```
 
-Returns the names of every item the user chose, joined with commas and no spaces, in the order
-the dialog gives them. Split the list with [ParseResults](#parseresults). A name that itself
-contains a comma cannot be told apart from two names; use [GetResults](#getresults) when that
-matters.
+Returns the names of every item the user chose, joined with "\|"and no spaces, in the order
+the dialog gives them. Split the list with [ParseResults](#parseresults).
 
 **Returns** the list, or an empty string when there is no result.
 
