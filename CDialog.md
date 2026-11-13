@@ -403,10 +403,7 @@ function DialogNewPixels( byref wszClassName as wstring, byval hParent as HWND =
 ```
 
 Creates the dialog like [DialogNew](#dialognew), with the same styles and the same class-name
-rule, but makes pixels the object's unit. `cx` and `cy` are the client size in **96-DPI units**:
-they are multiplied by the desktop's scaling ratios, so `300, 200` gives a client area of 525 ×
-350 pixels at 175 %. The dialog is centred when `x` and `y` are both -1 or the style has
-`DS_CENTER`.
+rule, but makes pixels the object's unit. `cx` and `cy` are the client size: they are multiplied by the desktop's scaling ratios, so `300, 200` gives a client area of 525 × 350 pixels at 175 %. The dialog is centred when `x` and `y` are both -1 or the style has `DS_CENTER`.
 
 **Returns** the dialog handle, or `NULL` on failure.
 
@@ -1106,10 +1103,6 @@ function DialogSetLoc( byval nLeft as long, byval nTop as long ) as boolean
 
 `DialogGetLoc` reads the top-left corner of the dialog; `DialogSetLoc` moves the dialog there
 without resizing it. Both are in dialog units, or physical pixels for a pixel dialog.
-
-For a dialog without an owner both use screen coordinates. For a dialog that has an owner,
-`DialogGetLoc` measures from the owner's client area while `DialogSetLoc` still places the
-dialog in screen coordinates.
 
 **Returns** `true` on success.
 
@@ -1876,10 +1869,7 @@ pDlg->ControlCenterHoriz( IDOK )
 sub ControlCenterVert( byval cId as long )
 ```
 
-Moves control `cId` so that it is centred vertically in its parent's client area. It also moves
-the control **right by half its width**: a button 88 pixels wide at x = 140 ends up at x = 184.
-Put it back with [ControlSetLoc](#controlgetloc-controlsetloc) if the horizontal position must
-stay.
+Moves control `cId` so that it is centred vertically in its parent's client area.
 
 **Example**
 
@@ -2201,10 +2191,7 @@ function ControlSetImage( byval cId as long, byref wszImage as wstring ) as bool
 
 Loads an icon or bitmap resource, at its own size, into image label `cId` (an `Image` from
 [ControlAdd](#controladd)); the label takes the size of the image. `wszImage` is `"#"` plus a
-resource number or a resource name. The image that was in the label is passed to `DeleteObject`.
-
-A file name ending in `.ico` is tried as a file, but as a bitmap, and nothing is loaded; other
-file names are not tried as files. In practice the image must be a resource.
+resource number or a resource name. The image that was in the label is passed to `DeleteObject` or `DestroyIcon`.
 
 **Returns** `true` when control `cId` exists, whether or not an image was loaded; `false`
 otherwise.
@@ -2247,7 +2234,7 @@ function ControlSetImgButton( byval cId as long, byref wszImage as wstring ) as 
 Loads an icon or bitmap resource, at its own size, onto button `cId` (an `ImgButton` from
 [ControlAdd](#controladd), or a button with `BS_ICON` or `BS_BITMAP`). The button keeps its size
 and clips an image that is larger. Names and files are treated as in
-[ControlSetImage](#controlsetimage); the image that was on the button is passed to `DeleteObject`.
+[ControlSetImage](#controlsetimage); the image that was on the button is passed to `DeleteObject` or `DestrpyIcon`.
 
 **Returns** `true` when control `cId` exists.
 
