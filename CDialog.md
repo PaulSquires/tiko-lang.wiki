@@ -408,10 +408,6 @@ they are multiplied by the desktop's scaling ratios, so `300, 200` gives a clien
 350 pixels at 175 %. The dialog is centred when `x` and `y` are both -1 or the style has
 `DS_CENTER`.
 
-`x` and `y` themselves go into the dialog template unchanged, so Windows reads them as dialog
-units; to place the dialog at a pixel position, create it centred and call
-[DialogSetLoc](#dialoggetloc-dialogsetloc).
-
 **Returns** the dialog handle, or `NULL` on failure.
 
 **Example**
