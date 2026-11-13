@@ -251,12 +251,6 @@ Replaces item `index` with a new string and item data: it deletes the item, inse
 `pwszNewText` at the same index (a sorted list box is not re-sorted), sets its item data to
 `pNewData` (0 by default) and then selects it.
 
-The selection step depends on the style. A single-selection list box selects the new item. An
-`LBS_EXTENDEDSEL` list box keeps the new text but the selection step fails, and the function
-returns `LB_ERR`. An `LBS_MULTIPLESEL` list box gets `LB_SETSEL` with the index in the place of
-the select flag, so it selects item 0 (or, when `index` is 0, deselects it) and leaves the new
-item unselected.
-
 | Parameter | Meaning |
 | --- | --- |
 | `hListBox` | The list box. |
@@ -282,9 +276,7 @@ Microsoft Learn: [LB_INSERTSTRING](https://learn.microsoft.com/en-us/windows/win
 function SetText( byval hListBox as HWND, byval index as long, byval pwszNewText as wstring ptr ) as long
 ```
 
-Replaces the text of item `index`, like [ReplaceString](#replacestring) without the item-data
-step: the item is deleted and inserted again, so its item data becomes 0. The new item is then
-selected, with the same per-style behaviour as [ReplaceString](#replacestring).
+Replaces the text of item `index`.
 
 **Returns** as [ReplaceString](#replacestring).
 
