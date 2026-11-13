@@ -16,6 +16,9 @@ result is ordinary tiko source that builds on Windows, Linux and macOS without t
 myapp/
   tiko.toml
   main.tiko             starts the program and shows the first form
+  appTheme/
+    appTheme.tktheme    the project's theme: colours, fonts, shape, styles
+    appTheme.design.tiko generated from it: don't edit, do commit
   frmMain/
     frmMain.tkform      the form: the designer owns this
     frmMain.design.tiko generated from it: don't edit, do commit
@@ -108,6 +111,18 @@ Select a MenuBar, Toolbar, StatusBar, ListTree, ComboBox or TabControl and press
 Properties panel. Menu items are indented to make drop-downs and submenus. A menu item can have a
 shortcut such as `Primary+O`, and a handler. Set the text of a menu item to `-` for a separator.
 
+A MenuBar dropped on a form opens this editor straight away, filled with a standard menu -- **File**
+(New, Open, Save, Save As, Exit), **Edit** (Undo, Redo, Cut, Copy, Paste, Select All) and **Help**
+(About), with the usual shortcuts. Change what you like; **Cancel** leaves the bar empty. In the editor
+the arrow buttons move the selected item up or down and out or in a level, **+** adds one and the bin
+removes it.
+
+A StatusBar panel has a text, a width, a **Handler** and **Stretch**. The handler runs when the panel is
+clicked and is told how many clicks (`sub Form.OnPanel( byval clicks as long )`, 2 for a double click).
+**Stretch** gives that panel a share of the space the others leave; when several panels stretch they share
+it evenly. It is saved per panel (`stretch = true`). A form from before this keeps its bar's `ExpandPanel`
+property until the panels are next edited, when it becomes that panel's Stretch.
+
 ## Your own controls
 
 The Toolbox's **Custom** row places a labelled stand-in. In the Properties panel, give it the name of
@@ -127,11 +142,14 @@ can't have the same name as its module.
 
 ```freebasic
 #import "vendor/tkControls/tkApp"
+#import "./appTheme"
 #import "./frmMain"
 using tkApp
 
 dim as TKAPP_OPTIONS options
+appTheme.ApplyOptions( options )        ' the theme's fonts, read by tkApp_Init
 if tkApp_Init( options ) = false then end 1
+appTheme.Install( )                     ' the theme's colours, shape and styles
 dim as frmMain.Form mainForm
 mainForm.Build( )
 end tkApp_Run( mainForm.Wnd )
@@ -139,6 +157,12 @@ end tkApp_Run( mainForm.Wnd )
 
 `Build` makes the window, hidden. A second form can be shown beside the first with `Show`, or as a dialog
 with `ShowModal`, after which its controls can still be read. [tkForms](tkForms) has the details.
+
+## Colours and themes
+
+A project's look lives in `appTheme/appTheme.tktheme`: **Form > Project Theme...** picks or edits it,
+and each control's **Colors** row gives it a style or its own colours. The
+[Themes Tutorial](Themes-Tutorial) walks through it step by step.
 
 ## Other languages
 
@@ -157,6 +181,7 @@ lists any that are stale and exits with the count, which suits a build check.
 
 - [tkForms](tkForms): the form base
 - [tkLayout](tkLayout): anchors and docks
+- [Themes Tutorial](Themes-Tutorial): themes, styles and colours, in tkEdit and in code
 - [tkControls](Category-tkControls): every control
 - [partial type](Partial)
 - The toolchain's `examples/tkControls/tkContacts`: a small program built this way
