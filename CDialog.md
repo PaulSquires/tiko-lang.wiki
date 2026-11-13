@@ -2768,10 +2768,6 @@ records that client area as the whole content, shrinks the client area to `nWidt
 scrollable. From then on `CDialog` sets up the scroll bars on every `WM_SIZE` and scrolls the
 contents on `WM_HSCROLL` and `WM_VSCROLL`, in steps of 10 pixels. Centre the dialog afterwards.
 
-The scroll bars' ranges are set in pixels while `CDialog` keeps their positions in those 10-pixel
-steps: after two clicks on the down arrow the contents have moved 20 pixels and the thumb
-position reads 2, and dragging the thumb a few pixels scrolls straight to the end.
-
 **Returns** `true`.
 
 **Example**
