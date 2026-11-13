@@ -122,10 +122,6 @@ end function
 end main()
 ```
 
-`GetResultsString` joins the names with commas, so a selected file whose name contains a comma
-comes back from `ParseResults` in two pieces; [GetResults](#getresults) gives the names one by
-one.
-
 ## Members
 
 **CIOpenFileDialog**
@@ -158,7 +154,7 @@ one.
 | [GetResult](#getresult) | Returns the chosen item as an `IShellItem`. |
 | [GetResultString](#getresultstring) | Returns the name of the chosen item. |
 | [GetResults](#getresults) | Returns every chosen item as an `IShellItemArray`. |
-| [GetResultsString](#getresultsstring) | Returns the names of every chosen item, separated by commas. |
+| [GetResultsString](#getresultsstring) | Returns the names of every chosen item, separated by "|". |
 | [GetResultsCount](#getresultscount) | Returns how many items were chosen. |
 | [ParseResults](#parseresults) | Returns one name from a comma-separated list. |
 | [GetCurrentSelection](#getcurrentselection) | Returns the name of the item selected while the dialog is open. |
