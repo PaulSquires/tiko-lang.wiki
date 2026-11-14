@@ -333,20 +333,15 @@ print ds.dsBm.bmWidth; " x"; ds.dsBm.bmHeight; ","; ds.dsBm.bmBitsPixel; " bits 
 function GetBits() as any ptr
 ```
 
-Returns the pointer the class keeps for the buffer's pixels. The class never asks Windows for
-it, so the value is `NULL`. To reach the pixels, read `dsBm.bmBits` from the `DIBSECTION` of
-[GethBmp](#gethbmp): rows run from the bottom of the picture up, 4 bytes per pixel (blue, green,
-red, unused) at 32 bits per pixel.
+Returns the pointer the class keeps for the buffer's pixels.
 
-**Returns** `NULL`.
+**Returns** A pointer to the location of the DIB bit values.
 
 **Example**
 
 ```freebasic
 dim pGraphCtx as CGraphCtx ptr = CGraphCtxPtr( hCtrl )
-dim ds as DIBSECTION
-GetObjectW( pGraphCtx->GethBmp(), sizeof( ds ), @ds )
-dim pPixels as ulong ptr = iif( pGraphCtx->GetBits(), pGraphCtx->GetBits(), ds.dsBm.bmBits )
+dim pBits as any ptr = pGraphCtx.GetBits
 ```
 
 ### GethRC
