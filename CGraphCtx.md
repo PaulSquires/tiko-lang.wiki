@@ -530,16 +530,13 @@ pGraphCtx->LoadImageFromRes( GetModuleHandleW( NULL ), "#101", 0, false, ARGB_WH
 ### DrawBitmap
 
 ```freebasic
-function DrawBitmap( byval hbmp as HBITMAP, byval x as single = 0, byval y as single = 0, byval nRight as single = 0, byval nBottom as single = 0 ) as GpStatus
-function DrawBitmap( byval pBitmap as GpBitmap ptr, byval x as single = 0, byval y as single = 0, byval nRight as single = 0, byval nBottom as single = 0 ) as GpStatus
-function DrawBitmap( byref pMemBmp as CMemBmp, byval x as single = 0, byval y as single = 0, byval nRight as single = 0, byval nBottom as single = 0 ) as GpStatus
+function DrawBitmap( byval hbmp as HBITMAP, byval x as single = 0, byval y as single = 0 ) as GpStatus
+function DrawBitmap( byval pBitmap as GpBitmap ptr, byval x as single = 0, byval y as single = 0, ) as GpStatus
+function DrawBitmap( byref pMemBmp as CMemBmp, byval x as single = 0, byval y as single = 0 ) as GpStatus
 ```
 
 Draws a GDI bitmap, a GDI+ bitmap or a [CMemBmp](CMemBmp) onto the buffer with GDI+, its
-top-left corner at (`x`, `y`). Despite their names, `nRight` and `nBottom` are the **width and
-height** of the drawn image: when both are nonzero the image is stretched to that size,
-otherwise it is drawn at its own size. The buffer keeps its size and the control is not
-repainted.
+top-left corner at (`x`, `y`).
 
 GDI+ must be running: call `gdiplus.Init()` first, or keep a GDI+ object alive. The bitmap you
 pass stays yours.
