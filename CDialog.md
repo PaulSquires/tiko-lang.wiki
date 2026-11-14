@@ -656,10 +656,7 @@ Microsoft Learn: [IsDialogMessageW](https://learn.microsoft.com/en-us/windows/wi
 function DialogEnd( byval nResult as long = 0 ) as INT_PTR
 ```
 
-Records `nResult` for [DialogEndResult](#dialogendresult), destroys the dialog window and posts
-`WM_QUIT` to the thread. The modal loop and a `DialogDoEvents` loop stop because the window is
-gone; a `GetMessage` loop elsewhere in the program, such as [CWindow](CWindow)'s, receives the
-`WM_QUIT` and ends too.
+Records `nResult` for [DialogEndResult](#dialogendresult) and destroys the dialog window. The modal loop and a `DialogDoEvents` loop stop because the window is gone.
 
 Call it from the `WM_CLOSE` handler, so that the owner of a modal dialog is enabled again first.
 
