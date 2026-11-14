@@ -43,10 +43,7 @@ It gets `WM_INITDIALOG` with `lParam` pointing at the `CDialog`. To hand a value
 message whose result is not the return value, call [CBSetDlgMsgResult](#cbgetdlgmsgresult-cbsetdlgmsgresult)
 and return `true`.
 
-**Closing.** End a dialog by sending it `WM_CLOSE` and calling [DialogEnd](#dialogend) from the
-`WM_CLOSE` handler, as the example does: `CDialog` re-enables the parent of a modal dialog when
-the dialog receives `WM_CLOSE`, not when `DialogEnd` runs. `DialogEnd` destroys the window and
-also posts `WM_QUIT`.
+**Closing.** End a dialog by calling `DialogEnd`. 
 
 **What it handles for you.** Anchored controls move on `WM_SIZE`; the colours set with
 [ControlSetColor](#controlsetcolor) answer the `WM_CTLCOLOR…` messages (your procedure does not
