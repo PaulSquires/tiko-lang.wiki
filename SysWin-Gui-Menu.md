@@ -1461,9 +1461,7 @@ Microsoft Learn: [MenuItemFromPoint](https://learn.microsoft.com/en-us/windows/w
 function GetCheckMarkWidth() as long
 ```
 
-Returns the size of the default check mark, the size a bitmap for
-[SetItemBitmaps](#setitembitmaps) should have. It reads `SM_CYMENUCHECK`, the height; Windows
-makes the check mark square, so the value is the width as well (15 at 96 DPI).
+Returns the width of the default check mark, the size a bitmap for [SetItemBitmaps](#setitembitmaps) should have.
 
 **Returns** the size in pixels.
 
@@ -1481,8 +1479,7 @@ Microsoft Learn: [GetSystemMetrics](https://learn.microsoft.com/en-us/windows/wi
 function GetCheckMarkHeight() as long
 ```
 
-Returns the size of the default check mark from `SM_CXMENUCHECK`, the width; see
-[GetCheckMarkWidth](#getcheckmarkwidth).
+Returns the height of the default check mark, the size a bitmap for [SetItemBitmaps](#setitembitmaps) should have.
 
 **Returns** the size in pixels.
 
