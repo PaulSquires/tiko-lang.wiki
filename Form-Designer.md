@@ -4,6 +4,9 @@
 
 Draw a window in tkEdit, double-click a control, write the handler, press Run.
 
+New to it? The [Contacts Tutorial](Contacts-Tutorial) builds a whole program step by step: menus, a
+toolbar, a status bar, a list, a dialog with tabs, a popup menu, the Resource Center and SQLite.
+
 The Form Designer is part of tkEdit. A form is a `.tkform` file. Open one and it appears on a design
 surface of real [tkControls](Category-tkControls), so what you see is what the program will show. The
 result is ordinary tiko source that builds on Windows, Linux and macOS without the designer.
@@ -25,7 +28,7 @@ myapp/
     frmMain.tiko        your code
 ```
 
-**Form > New Form** adds another form to a program. Press **F5** to build and run.
+**Design > New Form...** adds another form to a program. Press **F5** to build and run.
 
 From the designer, **Alt+F5** (Test Form) shows the form in its own window with working controls and no
 handlers, so you can try the layout without building. Esc closes it.
@@ -35,6 +38,7 @@ handlers, so you can try the layout without building. Esc closes it.
 | To do this | Do this |
 |---|---|
 | Place a control | Click it in the Toolbox, then click or drag on the form |
+| Place one at its default size | Double-click it in the Toolbox. With a panel, group box or scroll panel selected, it goes in it; with a tab control, on the page showing |
 | Select | Click. Ctrl or Shift adds or removes. Drag on empty form for a band |
 | Move | Drag. It snaps to the grid; hold Alt to place it freely |
 | Resize | Drag a grip |
@@ -43,7 +47,7 @@ handlers, so you can try the layout without building. Esc closes it.
 | Remove | Delete |
 | Copy | Primary+X, C and V. Paste goes into the selected container |
 | Undo | Primary+Z and Primary+Shift+Z, one step per gesture |
-| Line up | The Form menu: align, same size, bring to front, send to back |
+| Line up | The Design menu: align, same size, spacing, bring to front, send to back |
 
 Primary is Ctrl on Windows and Linux, and Cmd on macOS.
 
@@ -139,8 +143,8 @@ Handlers follow what you do on the form:
 ## Menus, toolbars and lists
 
 Select a MenuBar, Toolbar, IconPanel, StatusBar, ListTree, ComboBox, SelectBar, TabBar or TabControl and press **Edit
-items** in the Properties panel. A SelectBar's items are its panels, a TabBar's its tabs and a TabControl's its
-pages; the **SelectedIndex** of each (like a ComboBox's) picks one of them once they're added. A TabControl's
+items** in the Properties panel. A SelectBar's items are its panels, a TabBar's its tabs (each with a **Glyph**, as a TabControl's pages have) and a TabControl's its
+pages, each with a caption and a **Glyph** drawn before it (the tab control's **GlyphSize** sizes them all); the **SelectedIndex** of each (like a ComboBox's) picks one of them once they're added. A TabControl's
 tabs have no close X unless **Closable** is on; its **Close** handler is then told which tab, and closing it
 (`tkTabControl_DeletePage`) is up to you.
 
@@ -152,7 +156,10 @@ shortcut such as `Primary+O`, and a handler. Set the text of a menu item to `-` 
 
 A MenuBar dropped on a form opens this editor straight away, filled with a standard menu -- **File**
 (New, Open, Save, Save As, Exit), **Edit** (Undo, Redo, Cut, Copy, Paste, Select All) and **Help**
-(About), with the usual shortcuts. Change what you like; **Cancel** leaves the bar empty. In the editor
+(About), with the usual shortcuts. Change what you like; **Cancel** leaves the bar empty. A Toolbar
+starts the same way, with New, Open, Save, a separator, Cut, Copy and Paste, each with a glyph and its
+words. Every other control with **Edit items** opens its editor when dropped too: a TabBar on its Tab1,
+a TabControl on its Page1, the rest empty. In the editor
 the arrow buttons move the selected item up or down and out or in a level, **+** adds one and the bin
 removes it. The pencil beside **Handler** closes the editor as **OK** does and shows that handler in
 the code; an item with no handler is first given one: the control's name and its menu path -- MenuBar1's
@@ -214,7 +221,7 @@ can't have the same name as its module.
 
 ## Resources: images and fonts
 
-A project keeps its images and fonts in one place, **Form > Resource Center...**, each under a name.
+A project keeps its images and fonts in one place, **Design > Resource Center...**, each under a name.
 A property that takes a file (a Button's **ImageLeft** and **ImageRight**, a Picture's **File**, the
 form's **Icon**) has a **...** button that opens the Center to pick one, and then holds `res:` and the
 name, `res:logo`. The Theme Center's font files have the same button, for a font of your own.
@@ -224,6 +231,12 @@ name, `res:logo`. The Theme Center's font files have the same button, for a font
 - Rename one in its **Name** box, and every form and the theme that use it follow.
 - **Build into the program** (on by default) puts the file inside the program. Off, the file is
   copied beside the program into `resources/` after each build, and read from there.
+- **Application icon (Windows)**, on an image, makes it the program's icon: the exe's in Explorer and
+  the taskbar, and the title-bar icon of every window whose form has no **Icon** of its own. One image
+  at a time. The Center writes `appResources/app.ico` (16 to 256 pixels; an `.ico` is used as it is)
+  and `appResources/app.rc`, and adds `resources = ["appResources/app.rc"]` to the `[target.<name>.windows]`
+  table of `tiko.toml`; unticking it takes all three away again. Linux and macOS programs have no icon
+  in the file, so the setting doesn't change them.
 
 The Center writes `appResources/appResources.tkres`, and from it `appResources.design.tiko`, whose
 `Register` names every resource before `tkApp_Init`. A typed path still works where a `res:` name
@@ -245,7 +258,7 @@ if tkApp_Init( options ) = false then end 1
 appTheme.Install( )                     ' the theme's colours, shape and styles
 dim as frmMain.Form mainForm
 mainForm.Build( )
-end tkApp_Run( mainForm.Wnd )
+end tkApp_Run( mainForm.Handle )
 ```
 
 `Build` makes the window, hidden. A second form can be shown beside the first with `Show`, or as a dialog
@@ -257,7 +270,7 @@ window, the first time or after the user closed it, so another form's handler ne
 dim shared as frmOther.Form other
 
 sub Form.btnOther_Click( )
-    other.Show( Wnd )                 ' owned by this form; its controls are other.txtName and so on
+    other.Show( Handle )              ' owned by this form; its controls are other.txtName and so on
 end sub
 ```
 
@@ -265,7 +278,7 @@ end sub
 
 ## Colours and themes
 
-A project's look lives in `appTheme/appTheme.tktheme`: **Form > Project Theme...** picks or edits it,
+A project's look lives in `appTheme/appTheme.tktheme`: **Design > Project Theme...** picks or edits it,
 and each control's **Colors** row gives it a style or its own colours. The
 [Themes Tutorial](Themes-Tutorial) walks through it step by step.
 
@@ -290,6 +303,13 @@ Its events:
 | Paint | `( byval pPaint as TK_PAINT ptr )` | The form's background, under its controls |
 | Destroy | `( )` | The window is going, its controls still there |
 | ThemeChanged | `( )` | The application's theme changed |
+| MouseMove | `( byval x as long, byval y as long, byval buttons as long, byval mods as long )` | The mouse moved over the form, or over a control with no MouseMove of its own; pixels from the client's top-left |
+
+Every control (not a Timer or a PopupMenu) has a **MouseMove** event too, with the same handler, `x`
+and `y` from the control's own top-left. A move goes to the nearest of the control under the mouse
+and its containers that has a MouseMove handler, so a form's handler follows the mouse across the whole
+form unless a control handles it itself. `buttons` is SDL's mouse-button mask (`SDL_BUTTON_LMASK` and
+so on), `mods` the modifier keys, as KeyDown's.
 
 ## Other languages
 
@@ -311,4 +331,5 @@ lists any that are stale and exits with the count, which suits a build check.
 - [Themes Tutorial](Themes-Tutorial): themes, styles and colours, in tkEdit and in code
 - [tkControls](Category-tkControls): every control
 - [partial type](Partial)
-- The toolchain's `examples/tkControls/tkContacts`: a small program built this way
+- [Contacts Tutorial](Contacts-Tutorial): an address book built step by step, finished in the
+  toolchain's `examples/tkControls/tkContacts`
