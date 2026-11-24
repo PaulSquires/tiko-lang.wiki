@@ -234,6 +234,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Compiler Option: -maxerr](Compiler-Option-Maxerr) | Set maximum number of errors to report before aborting compilation. | Using the FreeBASIC compiler |
 | [Compiler Option: -mt](Compiler-Option-Mt) | Link with thread-safe runtime library. | Using the FreeBASIC compiler |
 | [Compiler Option: -nocopylibs](Compiler-Option-Nocopylibs) |  | Using the tiko compiler |
+| [Compiler Option: -fsanitize](Compiler-Option-Fsanitize) |  | Using the tiko compiler |
 | [Compiler Option: -nodeflibs](Compiler-Option-Nodeflibs) | Do not include the default libraries. | Using the FreeBASIC compiler |
 | [Compiler Option: -noerrline](Compiler-Option-Noerrline) | Do not show source line where error occurred. | Using the FreeBASIC compiler |
 | [Compiler Option: -nolib](Compiler-Option-Nolib) | Do not include specific library(s). | Using the FreeBASIC compiler |
@@ -951,6 +952,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [MapPairIter](Modern-Map-MapPairIter) | Holds a position in Map.Pairs; each step gives the key and value as a tuple. | [Map](Category-Map) |
 | [MapPairView](Modern-Map-MapPairView) | Holds the view that Map.Pairs returns, for for each (k, v) to walk. | [Map](Category-Map) |
 | [MatchPattern](Modern-Fs-MatchPattern) | Returns true if a string matches a wildcard pattern, without touching the disk. | [Filesystem](Category-Filesystem) |
+| [Match](Category-Match) |  | [Match](Category-Match) |
 | [Math Library](Category-Math-Library) |  | [Math Library](Category-Math-Library) |
 | [Mathematical Functions](Mathematical-Functions) | Procedures that work with numbers mathematically. | [Mathematical Functions](Category-Mathematical-Functions) |
 | [Max](Modern-Math-Max) | Returns the larger of two values; a NaN argument gives NaN. | [Math Library](Category-Math-Library) |
