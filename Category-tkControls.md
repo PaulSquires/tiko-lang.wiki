@@ -2,7 +2,7 @@
 
 # tkControls
 
-> **In tiko.** Owner-drawn controls on **SDL3 and SDL_ttf**, for **Windows, Linux and macOS**, written in tiko. They ship with the toolchain as modules of the `vendor` package, source only: `#import "vendor/tkControls/tkButton"` and nothing on the command line.
+> **In tiko.** Owner-drawn controls on **SDL3 and SDL_ttf**, for **Windows, Linux and macOS**, written in tiko. They also run on **Android**, experimentally: see [Android](Android). They ship with the toolchain as modules of the `vendor` package, source only: `#import "vendor/tkControls/tkButton"` and nothing on the command line.
 
 Each control is driven through procedures and callbacks: setters change it silently, and only what the user does fires a callback. One program builds and runs on all three systems unchanged.
 
@@ -86,9 +86,9 @@ The toolchain's `examples/tkControls/tkApp` is a starter to copy: a form with a 
 | Containers and layout | [tkPanel](tkPanel), [tkGroupBox](tkGroupBox), [tkTabControl](tkTabControl), [tkSplitter](tkSplitter) |
 | Scrolling | [tkScrollPanel](tkScrollPanel), [tkVScrollBar](tkVScrollBar), [tkHScrollBar](tkHScrollBar) |
 | Popups and feedback | [tkMessageBox](tkMessageBox), [tkColorPicker](tkColorPicker), [tkFileDialog](tkFileDialog), [tkTooltip](tkTooltip), [tkProgressBar](tkProgressBar), [tkSpinner](tkSpinner), [tkInfoBar](tkInfoBar), [tkToast](tkToast) |
-| Static display | [tkLabel](tkLabel), [tkPicture](tkPicture), [tkBadge](tkBadge), [tkAvatar](tkAvatar), [tkAvatarGroup](tkAvatarGroup) |
+| Static display | [tkLabel](tkLabel), [tkPicture](tkPicture), [tkBadge](tkBadge), [tkAvatar](tkAvatar), [tkAvatarGroup](tkAvatarGroup), [tkBarcode](tkBarcode) |
 | Data display | [tkChart](tkChart) |
-| Printing | [tkPrint](tkPrint), [tkPrintPreview](tkPrintPreview), [tkPdf](tkPdf), [tkPrinter](tkPrinter), [tkPrintDialog](tkPrintDialog), [tkReportViewer](tkReportViewer), [tkReport](tkReport), [Report Designer](Report-Designer) |
+| Printing | [tkPrint](tkPrint), [tkPrintPreview](tkPrintPreview), [tkPdf](tkPdf), [tkPrinter](tkPrinter), [tkPrintDialog](tkPrintDialog), [tkReportViewer](tkReportViewer), [tkReport](tkReport), [Report Designer](Report-Designer), [tkReportBarcode](tkBarcode#reports) |
 | Components | [tkTimer](tkTimer), [tkContextMenu](tkContextMenu) |
 
 ## Support modules
@@ -96,6 +96,7 @@ The toolchain's `examples/tkControls/tkApp` is a starter to copy: a form with a 
 | Module | What it is |
 |---|---|
 | [tkLayout](tkLayout) | Automatic placement by anchor and dock, in design units, shared with the form designer |
+| [tkStack](tkStack) | A column or a row of controls, one after another: a phone screen's layout, with cards and a scroll panel's content height |
 | [tkForms](tkForms) | `FormBase`, the base a designed form extends: a window, a layout, modal and modeless show, caption translation |
 | [tkLanguage](tkLanguage) | Captions in another language: TOML catalogs built in with `#embed` or read from files, the user's language picked at start-up |
 | [tkImage](tkImage) | Image files (`.png`, `.bmp`, `.jpg`, `.gif`, `.ico`, ...) for icon slots, through SDL_image |
@@ -135,4 +136,6 @@ Each control's procedures are named `tk<Name>_*` (`tkButton_SetText`) and its co
 - [Vendor Packages](Vendor-Packages)
 - [SDL3 Tutorial](SDL3-Tutorial)
 - [Notepad Tutorial](Notepad2-Tutorial)
+- [Android Setup Tutorial](Android-Setup-Tutorial)
+- [Android App Tutorial: Fasting](Android-Fasting-App-Tutorial)
 - [tiko build](Category-Tiko-Build)
