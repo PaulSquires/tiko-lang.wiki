@@ -362,6 +362,7 @@ print chr( 65 ); asc( "B" ); " "; str( 42 ); val( "2.5" ) * 2
 
 '' std/strings
 print strings.Format( "{} + {} = {:05}", 2, 3, 5 )            '' {} {0} {:>8} {:.3f} {:x}
+print $"{left( s, 3 )} has {len( s ),4} chars, {len( s ):x} in hex"   '' interpolation: {expr,align:spec}
 var parts = strings.Split( "a,b,,c", "," )                    '' containers.Array( of ustring )
 print parts.Count( ); " "; strings.Join( parts, "|" )
 print strings.Replace( "a-b-c", "-", "+" ); " "; strings.StartsWith( s, "The" )
@@ -382,6 +383,7 @@ print sql
 '' → pad|  ===
 '' → A66 42 5
 '' → 2 + 3 = 00005
+'' → The has   19 chars, 13 in hex
 '' →  4 a|b||c
 '' → a+b+c true
 '' → 007 ababab
@@ -390,6 +392,9 @@ print sql
 '' →   from users
 ```
 
+- `$"…{x}…"` is [string interpolation](Category-String-Interpolation), lowered to `strings.Format`:
+  needs `#import "std/strings"`; no `"` inside a hole; `!$"…"` reads escapes. A brace meant as text
+  (a regex's `{3}`) goes in a plain `"…"` literal.
 - Build long strings with `&=` (amortised), or collect pieces and `strings.Join` them.
 - `s[lo to hi]` is a zero-copy `uslice`, 0-based and inclusive. Assign it to a `ustring` to
   keep it.
@@ -452,6 +457,16 @@ end scope                                 '' destructors run here, in reverse or
 - A type with no constructor can be built from a positional list:
   `dim as Point p = ( 1, 2 )`, or `type( 1, 2 )` as an expression.
 - `enum Color … end enum`, `union … end union` and `type … extends Base` exist too.
+- A `derive equal, order, hash, text` line in a type has the compiler write `=`/`<>`,
+  `<` `>` `<=` `>=`, a hash for Map and Set keys, and `p.ToText( )` (`Point(x=1, y=2)`) from
+  the fields. `print p` still needs `p.ToText( )`.
+- `enumname( v )` is a value's constant name (`""` if none), `enumcount( E )` the number of
+  constants (a compile-time constant), `enumvalue( E, i )` the i-th in declaration order.
+- `derive fields` lets `visitfields( x, v )` call a visitor per field, base first, private too:
+  `v.Visit( "name", x.f )`, `v.Enter( "name" )` … `v.Leave( )` around a nested `derive fields`
+  type, `v.VisitList( "name", x.f )` for a `containers.Array`. One `Visit` overload per field
+  type (a `byref` takes no widening); `VisitList( of U )` is the visitor's one generic and loops
+  `visitvalue( "", a[ i ], this )`.
 
 **Inheritance and interfaces.**
 
@@ -684,7 +699,7 @@ Import with `#import "std/<name>"` and call as `<name>.Function( )`.
 | `std/logs` | `Logger`, sinks, levels, structured fields |
 | `std/net`, `std/http`, `std/tls` | TCP and UDP, `http.Fetch`, TLS |
 | `std/tui` | terminal UI toolkit |
-| `vendor/sqlite3`, `vendor/cJSON`, `vendor/pcre2` | C libraries shipped with the toolchain, used through their C API |
+| `vendor/sqlite3`, `vendor/cJSON`, `vendor/pcre2`, `vendor/mxml`, `vendor/libpq`, `vendor/mariadb`, `vendor/miniaudio`, `vendor/pl_mpeg`, `vendor/libssh2`, `vendor/libcurl` | C libraries shipped with the toolchain, used through their C API |
 | `vendor/tkControls`, `vendor/SDL3`, `vendor/raylib6` | cross-platform GUI and graphics |
 | `sys/win` | the Windows API |
 
@@ -733,8 +748,8 @@ print seen.Count( ); " "; seen.Contains( "y" )
 ```
 
 `Map` and `Set` iterate in no particular order. Use `OrderedMap` / `OrderedSet`, or sort
-`m.Keys( )` / `s.Items( )`. A `Map` key type of your own must extend `containers.Hashable`,
-override `HashOf( ) as ulongint`, and define `operator =`.
+`m.Keys( )` / `s.Items( )`. A `Map` key type of your own needs a `derive equal, hash` line, or must extend
+`containers.Hashable`, override `HashOf( ) as ulongint`, and define `operator =`.
 
 ## Concurrency
 

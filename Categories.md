@@ -16,9 +16,11 @@ Looking for a function by what it does? The [Function Finder](Function-Finder) g
 - [Array Results](Category-Array-Results) — 1 pages
 - [Collection Initializers](Category-Collection-Initializers) — 1 pages
 - [Defer](Category-Defer) — 1 pages
+- [Move Semantics](Category-Move-Semantics) — 1 pages
 - [Match](Category-Match) — 1 pages
 - [Lambdas](Category-Lambdas) — 1 pages
 - [Block Strings](Category-Block-Strings) — 1 pages
+- [String Interpolation](Category-String-Interpolation) — 1 pages
 - [Partial Types](Category-Partial-Types) — 1 pages
 - [String Slices](Category-String-Slices) — 9 pages
 - [Array Slices](Category-Array-Slices) — 1 pages
@@ -47,6 +49,7 @@ Looking for a function by what it does? The [Function Finder](Function-Finder) g
 - [BitSet](Category-BitSet) — 1 pages
 - [Optional](Category-Optional) — 7 pages
 - [OS](Category-OS) — 1 pages
+- [Hardware](Category-Hardware) — 1 pages
 - [Process](Category-Process) — 1 pages
 - [Net](Category-Net) — 1 pages
 - [HTTP and TLS](Category-Http) — 1 pages

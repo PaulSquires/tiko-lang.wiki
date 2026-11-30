@@ -83,6 +83,9 @@ Jump to: [Start a Windows program](#start-a-windows-program) · [Measure, move a
 | [Resources](SysWin-Resources) | Reads raw data embedded in a program's resources into a string or out to a file. | `sys/win` |
 | [Internet](SysWin-Internet) | Reads the connection state, combines and cleans URLs, and finds browsers and mail. | `sys/win` |
 | [Strings](SysWin-Strings) | Converts case by locale, translates between code pages, formats sizes and splits fields. | `sys/win` |
+| [CBiosTable](CBiosTable) | Loads the SMBIOS firmware tables and reads the strings and numbers of one structure. | `sys/win/dmi` |
+| [Firmware functions](SysWin-Dmi-Firmware) | Returns the BIOS vendor, version, date and ROM size and the system UUID. | `sys/win/dmi` |
+| [Disk functions](SysWin-Dmi-Disks) | Returns a disk's size, geometry, model and serial number, and the disk a volume is on. | `sys/win/dmi` |
 
 ## Use fonts, colours and bitmaps
 

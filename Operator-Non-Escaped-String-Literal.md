@@ -18,6 +18,8 @@ This operator explicitly indicates that the string literal following it (wrapped
 
  Use the [! Operator (Escaped String Literal)](Operator-Escaped-String-Literal) to explicitly indicate that a string should be processed for escape sequences.
 
+ **tiko:** a `$"…"` that contains a `{…}` [interpolates](Category-String-Interpolation), as in C#: `$"{n} items"`. Without a brace it is the non-escaped literal described here; a literal with braces that must stay text is written `"…"`.
+
 ## Remarks
 
 ### Differences from QB

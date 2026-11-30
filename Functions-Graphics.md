@@ -141,6 +141,7 @@ Jump to: [Open a graphics window](#open-a-graphics-window) · [Draw lines, shape
 | [tkDateTimePicker](tkDateTimePicker) | Shows one field holding a date and a time, with a calendar and time columns beside it. | `vendor/tkControls/tkDateTimePicker` |
 | [tkTimePanel](tkTimePanel) | Draws a time chooser: a column each for the hours, minutes, seconds and AM/PM. | `vendor/tkControls/tkTimePanel` |
 | [tkAutoComplete](tkAutoComplete) | Draws a text box whose typing narrows a dropped list of suggestions, or a search box. | `vendor/tkControls/tkAutoComplete` |
+| [tkMaskEdit](tkMaskEdit) | Draws a text box whose input follows a mask: a phone number, a price, a date or a pattern. | `vendor/tkControls/tkMaskEdit` |
 
 ## Add buttons and switches
 
@@ -208,9 +209,11 @@ Jump to: [Open a graphics window](#open-a-graphics-window) · [Draw lines, shape
 |---|---|---|
 | [tkProgressBar](tkProgressBar) | Draws a horizontal or vertical progress bar, determinate or with a running marquee. | `vendor/tkControls/tkProgressBar` |
 | [tkSpinner](tkSpinner) | Shows a small animation while something takes its time. | `vendor/tkControls/tkSpinner` |
-| [tkChart](tkChart) | Draws line, column, HLOC and pie charts from series of labelled values. | `vendor/tkControls/tkChart` |
+| [tkChart](tkChart) | Draws line, area, column, bar, combo, HLOC, candlestick, scatter, bubble and pie charts. | `vendor/tkControls/tkChart` |
 | [tkPicture](tkPicture) | Shows an image, scaled or clipped to its area. | `vendor/tkControls/tkPicture` |
 | [tkBarcode](tkBarcode) | Draws 1D and 2D barcodes: EAN, UPC, Code 128, Code 39, QR, Data Matrix, PDF417, Aztec. | `vendor/tkControls/tkBarcode` |
+| [tkGauge](tkGauge) | Draws a radial or linear gauge, or a bullet graph: a value on a scale with ranges. | `vendor/tkControls/tkGauge` |
+| [tkSparkline](tkSparkline) | Draws a word-sized chart of one series: a line, an area, columns or win / loss. | `vendor/tkControls/tkSparkline` |
 | [tkBadge](tkBadge) | Draws a badge: a dot, a count, a short text or a presence mark, alone or on a control. | `vendor/tkControls/tkBadge` |
 | [tkAvatar](tkAvatar) | Draws a person's avatar: their photo, or their initials on a colour of their own. | `vendor/tkControls/tkAvatar` |
 | [tkAvatarGroup](tkAvatarGroup) | Draws a row of avatars, overlapping or apart, with a +N disc for the rest. | `vendor/tkControls/tkAvatarGroup` |

@@ -80,6 +80,69 @@ port = 8080
 
 **Comments are not kept.** A document read and written back loses its comments and may have its sections in a different order.
 
+### A Type Of Your Own
+
+A type with a `derive fields` line (see [VisitFields](Visitfields)) goes to TOML and back without a line of mapping code. `EncodeToml( x [, naming] )` returns its fields as a table in a `ConfigResultToml`; `DecodeToml( t, x [, naming [, strict]] )` reads a table into them and returns a `ConfigResultBool`.
+
+```freebasic
+#import "std/config"
+#import "std/containers"
+
+type Server
+    derive fields
+    as ustring Host = "localhost"
+    as int32 Port = 8080
+end type
+
+type AppConfig
+    derive fields
+    as ustring Name
+    as Server Main
+    as containers.Array( of int32 ) Retries
+end type
+
+dim as AppConfig c
+c.Name = "demo"
+c.Retries.Push( 1 ) : c.Retries.Push( 5 )
+
+'' Out: the fields as a table, the keys in snake_case.
+dim as config.ConfigResultToml e = config.EncodeToml( c, config.TOML_NAMES_SNAKE )
+if e.IsOk( ) then
+    dim as config.TomlValue t = e.Value( )
+    dim as config.ConfigResultText txt = config.ToTomlText( t )
+    if txt.IsOk( ) then print txt.Value( )
+end if
+
+'' In: a key that is absent keeps the field's value.
+dim as config.ConfigResultToml p = config.ParseToml( "name = ""live""" & chr( 10 ) & "[main]" & chr( 10 ) & "port = 443" )
+if p.IsOk( ) then
+    dim as config.TomlValue t = p.Value( )
+    dim as AppConfig back
+    dim as config.ConfigResultBool d = config.DecodeToml( t, back, config.TOML_NAMES_SNAKE )
+    if d.IsOk( ) then
+        print back.Name; " "; back.Main.Host; ":"; back.Main.Port
+    else
+        print d.Failure( ).Message( )
+    end if
+end if
+```
+
+```text
+name = "demo"
+retries = [1, 5]
+
+[main]
+host = "localhost"
+port = 8080
+
+live localhost: 443
+```
+
+- **The mapping.** A field is a key. A nested `derive fields` type is a sub-table, a `containers.Array` is an array (an array of tables when its elements derive fields). Integers, floats, booleans, strings, `chrono.DateTime`, `LocalDate`, `LocalTime` and a `TomlValue` field map to their kinds. An enum, a pointer or a fixed-size array field has no mapping and is an error where `EncodeToml` or `DecodeToml` is instantiated; a fixed-length string encodes but does not decode.
+- **The keys** are the declared names, or with `TOML_NAMES_SNAKE` their snake_case form (`GoalWeightKg` is `goal_weight_kg`; `TomlSnakeName( s )` gives it).
+- **Decoding** leaves a field whose key is absent as it was, so a fresh value keeps its initializers. An array replaces the field's contents. A value of the wrong kind is `CFG_WRONG_KIND` and an integer too big for its field `CFG_NUMBER_RANGE`, each with the key's path (`fasts[1].uid`); decoding stops at the first. With `strict`, a key that no field names is `CFG_UNKNOWN_KEY`.
+- **Encoding** fails only for a `ulongint` above the largest `longint`, as TOML's integers are 64-bit signed: `CFG_NUMBER_RANGE`.
+
 ### The Table Rules
 
 The reader enforces TOML's rules on where tables come from:
@@ -143,6 +206,8 @@ Every failure is a `ConfigError`: `Code( )`, `Line( )` and `Column( )` (1-based;
 | `CFG_INVALID_DATETIME` | a date or time that is malformed or does not exist |
 | `CFG_NOT_REPRESENTABLE` | a value `ToTomlText` cannot write |
 | `CFG_IO` | the file could not be read |
+| `CFG_WRONG_KIND` | `DecodeToml`: a value of another kind than its field |
+| `CFG_UNKNOWN_KEY` | `DecodeToml` with `strict`: a key no field names |
 
 Files are read as UTF-8, a byte order mark skipped.
 

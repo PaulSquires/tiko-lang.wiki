@@ -133,6 +133,7 @@ Jump to: [Find text in a string](#find-text-in-a-string) · [Check what a string
 | [Str](Str) | Returns a number or boolean as text. | built-in |
 | [WStr](Wstr) | Returns a number as a wide string. | built-in |
 | [Format](Category-Format) | Builds text from values with a format string such as "{:>6.2f}". | `std/strings` |
+| [String interpolation](Category-String-Interpolation) | Writes values into a string literal, formatted by Format: `$"{qty} x {item}"`. | `std/strings` |
 | [Format](Format) | Formats a number with a picture string such as "#,##0.00". | `string.bi` |
 | [Hex](Hex) | Returns a number as hexadecimal text. | built-in |
 | [WHex](Whex) | Returns a number as hexadecimal wide-string text. | built-in |

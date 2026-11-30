@@ -236,8 +236,24 @@ print strings.Format( "[{}] [{:>12}] [{:raw}]", m, m, m )    ' [$123.45] [     $
 - **`c` of an integer is a Unicode code point** -- `{:c}` of 233 is `é` -- where C++ takes it as a `char`.
 - **The result is always a `ustring`**, and the format string is one.
 
+## Interpolated Strings
+
+When the values are already in hand, a `$"…"` literal writes each one inside its field, and the
+compiler turns it into the `Format` call:
+
+```freebasic
+dim as int32 n = 7
+dim as float64 secs = 1.2345
+print $"item {n,4}: {secs:.2f}s"     ' same as strings.Format( "item {:>4}: {:.2f}s", n, secs )
+```
+
+Each `{…}` holds an expression, then optionally C#'s `,width` alignment and the `:` spec described
+above, checked the same way when the program compiles. See
+[String Interpolation](Category-String-Interpolation).
+
 ## See Also
 
+- [String Interpolation](Category-String-Interpolation), `$"{n} items"`: the values written in the format string's holes
 - [Typed Variadics](Category-Typed-Variadics), how `Format` takes its values
 - [String Library](Category-String-Library), the rest of `std/strings`
 - [Result](Category-Result), what `TryFormat` returns

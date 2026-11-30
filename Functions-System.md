@@ -115,6 +115,16 @@ Jump to: [Read the command line](#read-the-command-line) · [Run another program
 | [PageSize](Category-OS#host-facts) | Returns the memory page size in bytes. | `std/os` |
 | [TotalMemory](Category-OS#host-facts) | Returns the computer's physical memory in bytes, or 0 if it cannot be found. | `std/os` |
 | [IsTerminal](Category-OS#host-facts) | Returns true if stdin, stdout or stderr is an interactive terminal. | `std/os` |
+| [GetSystem](Category-Hardware#the-machine) | Returns the computer's maker, model, serial number and UUID, and its motherboard. | `std/hardware` |
+| [SystemInfo](Category-Hardware#the-machine) | Holds the maker, model, family, serial number, UUID and board GetSystem returns. | `std/hardware` |
+| [GetFirmware](Category-Hardware#firmware) | Returns the firmware's vendor, version and release date. | `std/hardware` |
+| [GetCpu](Category-Hardware#cpu) | Returns the processor's name, cores, threads, hybrid core kinds and top speed. | `std/hardware` |
+| [GetDisks](Category-Hardware#disks) | Returns every physical disk with its model, serial number, size, sector sizes and bus. | `std/hardware` |
+| [DiskOf](Category-Hardware#disks) | Returns the disk a file or folder is on. | `std/hardware` |
+| [DiskBusName](Category-Hardware#disks) | Returns a disk bus as text, such as "NVMe" or "USB". | `std/hardware` |
+| [GetSmbios](Category-Hardware#raw-smbios) | Returns the firmware's raw SMBIOS table and its version, where the system gives it. | `std/hardware` |
+| [SystemFromSmbios](Category-Hardware#raw-smbios) | Decodes the maker, model, serial number and UUID from an SMBIOS table. | `std/hardware` |
+| [FirmwareFromSmbios](Category-Hardware#raw-smbios) | Decodes the firmware's vendor, version and release date from an SMBIOS table. | `std/hardware` |
 
 ## Find the program's folder and the current folder
 
@@ -179,12 +189,15 @@ Jump to: [Read the command line](#read-the-command-line) · [Run another program
 | [OsErrorMessage](Category-OS#errors) | Returns the message text for a std/os error code, such as "invalid argument". | `std/os` |
 | [ProcError](Category-Process#errors) | Holds why a program could not be started or waited for: a code, a number, a message. | `std/process` |
 | [ProcErrorMessage](Category-Process#errors) | Returns the message text for a std/process error code, such as "program not found". | `std/process` |
+| [HwError](Category-Hardware#errors) | Holds why a std/hardware call failed: a code, the system's error number and a message. | `std/hardware` |
+| [HwErrorMessage](Category-Hardware#errors) | Returns the text of a std/hardware error code. | `std/hardware` |
 
 ## See Also
 
 - [Operating system functions](Category-Operating-System-Functions)
 - [Filesystem guide](Category-Filesystem)
 - [OS guide](Category-OS)
+- [Hardware guide](Category-Hardware)
 - [Process guide](Category-Process)
 
 ---

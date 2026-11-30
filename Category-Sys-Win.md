@@ -3,7 +3,8 @@
 # sys/win
 
 > **In tiko.** Windows programming support written in tiko by José Roca: helpers over the Win32
-> API, windows and dialogs, every common control, COM, rich edit, GDI+, Direct2D and WebView2.
+> API, windows and dialogs, every common control, COM, rich edit, GDI+, Direct2D, WebView2, and
+> the firmware's and the disks' description of the hardware.
 > It ships with the toolchain as the `sys` package, source only: `#import "sys/win"` and nothing
 > on the command line.
 
@@ -24,6 +25,7 @@ Each module also brings in the Windows headers it is built on, so the whole Win3
 | `#import "sys/win/gdiplus"` | `gdiplus` | The GDI+ classes: `CGpGraphics`, `CGpBitmap`, pens, brushes, paths, fonts, effects |
 | `#import "sys/win/direct2d"` | `direct2d` | Direct2D factories, render targets, brushes and geometries, DirectWrite and WIC |
 | `#import "sys/win/webview2"` | `webview2` | `CWebView2`, an Edge browser control in a window, and its event handlers |
+| `#import "sys/win/dmi"` | `dmi` | `CBiosTable` over the SMBIOS firmware tables, the BIOS and system UUID, and disk size, geometry, model and serial number |
 
 The other modules import `sys/win` themselves; a program names each one it calls into.
 
@@ -223,3 +225,13 @@ Start with the [sys/win/webview2 overview](SysWin-WebView2).
 | [CWebView2](CWebView2) | Hosts a Microsoft Edge browser in a window and drives it from tiko code. |
 | [WebView2 event handlers](SysWin-WebView2-Events) | Implements the WebView2 callback interfaces as classes to extend, one per event or result. |
 | [WebView2 interfaces and types](SysWin-WebView2-Interfaces) | Lists the WebView2 interfaces, enumerations and structures that sys/win/webview2 declares. |
+
+## sys/win/dmi
+
+Start with the [sys/win/dmi overview](SysWin-Dmi).
+
+| Page | What it does |
+| --- | --- |
+| [CBiosTable](CBiosTable) | Loads the SMBIOS firmware tables and reads the strings and numbers of one structure. |
+| [Firmware functions](SysWin-Dmi-Firmware) | Returns the BIOS vendor, version, date and ROM size and the system UUID. |
+| [Disk functions](SysWin-Dmi-Disks) | Returns a disk's size, geometry, model and serial number, and the disk a volume is on. |

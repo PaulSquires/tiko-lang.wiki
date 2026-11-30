@@ -130,6 +130,16 @@ never accepted. `Accepted = tkDatePicker_ParseIso( sText, pDate )` takes ISO dat
 day under the pointer (`Show` starts true), and **DayPaint** draws a calendar day, with
 `tkDatePicker_PaintDayDefault( d )` for the stock cell.
 
+A Label's **Links** row makes words of its text into links. Its **...** opens the links editor: add
+a link, type its **Words** (as the label's Text has them) and its **URL**. A link is the first place
+those words appear that isn't a link already, so to link the same words twice, add them twice; words
+the Text doesn't have are marked *not in the text*. A link with no URL opens nothing: only your
+**LinkClick** handler acts on it. The row holds them as one text, `words=url;words=url`, which you
+can also type (`\` before `;`, `=` or `\` makes it plain text). Links are drawn in the theme's
+accent colour; the **Colors** row's Link colours (Normal, and Hot under the pointer) change them for
+one label. A **LinkClick** handler is told the link (`nLink`, its place in Links) and its `url`; set
+`Handled` to keep the label from opening the url in the browser.
+
 Your file and the generated one are the same module, joined by a [partial type](Partial). A file's own
 `#import` and `using` lines apply only to it, so add those your code needs.
 
@@ -230,13 +240,13 @@ The Toolbox's **Custom** row places a labelled stand-in. In the Properties panel
 your type and the module it's in. Your type needs:
 
 ```freebasic
-public type Gauge
+public type Dial
     Handle as TK_WIDGET ptr
     declare sub Create( byval hParent as TK_WIDGET ptr, byval id as long )
 end type
 ```
 
-The module is imported as written, so a path like `../gauges` is relative to the form's folder. The type
+The module is imported as written, so a path like `../dials` is relative to the form's folder. The type
 can't have the same name as its module.
 
 ## Resources: images and fonts
@@ -370,6 +380,9 @@ end sub
 | Avatar | the display name, in only (the initials and the colour come from it); **BindImage** moves the image file's path both ways |
 | Chip | selected or not |
 | Barcode | the data, in only, as text: a number field is drawn as its digits (keep an EAN with leading zeros in a text field). Data the symbology refuses shows the control's error state; loading never fails |
+| MaskEdit | the value by its **MaskKind**: Fixed and Regex as text (**ValueFormat**: Raw, Literals, Prompts or Both); Numeric as a number; Date, Time and DateTime as a date, a time or both (a text field gets ISO `2026-12-25`, `14:30:00`). An incomplete value, one that does not match, or a date that does not exist stops **SaveTo** with "is incomplete" or "is not a real date". A Regex mask needs `tkMaskEditRegex_Enable( )` once in the program, before the form is built |
+| Gauge | the value (pointer 0's), in only, a number: a value past the scale is drawn at its end and still shown as text |
+| Sparkline | the series, in only, as text: numbers between commas or blanks, an empty entry a missing point (`3,5,,2`); an empty field clears it |
 | ChipGroup | the selected keys as text, `;` between them (the group's KeySeparator); **BindItems** moves the items the same way. The two load in either order: a key not yet among the items stays selected until its item arrives. With **AllowReorder**, BindItems saves the order the user left |
 | ComboBox | the selected item's index (-1 for none) |
 | ColorPicker | the colour |

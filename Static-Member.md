@@ -8,11 +8,11 @@ Declare a static member procedure or variable
 
 ```freebasic
 Type typename
-Static variablename As DataType [, ...]
+Static variablename As DataType [= initializer] [, ...]
 Declare Static Sub|Function procedurename ...
 ...
 End Type
-Dim typename.variablename As DataType [= initializer] [, ...]
+[Dim typename.variablename As DataType [= initializer] [, ...]]
 [Static] Sub|Function typename.procedurename ...
 ...
 ```
@@ -33,9 +33,14 @@ Dim typename.variablename As DataType [= initializer] [, ...]
 
 `Static` member variables are created and initialized only once independently of any object construction, in contrast to non-static ("instance") member variables which are created again and again for each separate object. `Static` members are always [`Shared`](Shared), even if [`Shared`](Shared) was not specified in the declaration. Thus, `Static` member variables are similar to global variables, except that they are declared in a `Type` namespace.
 
- Each `Static` member variable declared in a Type must be explicitly allocated somewhere outside the type by using a [`Dim`](Dim) statement. The declaration inside the Type is the prototype that is visible to every module seeing the Type declaration. The definition outside the Type allocates and optionally initializes the `Static` member variable. There can only be one definition per `Static` member variable: it can only be allocated in a single module, not in multiple ones. This is the same as for [`Extern`](Extern) variables.
+ The declaration inside the Type is the `Static` member variable's definition. No statement outside the Type is needed. Every module that uses the member defines it, and the linker keeps one copy:
 
- A `Static` member variable is subject to member access control except for its definition outside the Type. If a private `Static` member variable is to be explicitly initialized outside the Type's member procedures, an initializer must be provided with the definition.
+- Without an initializer, the member starts at zero. A member whose type has a constructor or a destructor is constructed once, before the program's first statement, and destroyed when the program ends.
+- An initializer written in the Type gives the member its starting value: `Static count As Long = 5`. For a type without a constructor it must be a constant (`TKO0778`). A type with a constructor may name one, `Static origin As Point = Point( 1, 2 )`, or give a value one of its constructors converts.
+
+ The FreeBASIC form also works: a definition outside the Type with [`Dim`](Dim), `Dim typename.variablename As DataType [= initializer]`, written in exactly one module. That module then allocates and initializes the member, as a [`Dim Shared`](Shared) variable is: in the module's initializer, before its first statement. No other module constructs it. A member initialized inside the Type cannot also be defined outside it (`TKO1290`), and two definitions outside it are a duplicate symbol when the program is linked.
+
+ A `Static` member variable is subject to member access control except for its definition outside the Type. A private one may be initialized in the Type, or in its definition outside it.
 
 ## Remarks
 

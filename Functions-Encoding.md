@@ -4,9 +4,10 @@
 
 The functions to encode and decode Base64, hex and percent-encoding; hash and checksum data; generate UUIDs, grouped by what you want to do. The **From** column says what a program needs before it can call one:
 
+- **built-in**: nothing; it is always available.
 - `std/<Name>`: `#import "std/<Name>"`, then `using <Name>` to call it by its bare name.
 
-Jump to: [Encode and decode base64](#encode-and-decode-base64) · [Encode and decode hex](#encode-and-decode-hex) · [Percent-encode text for URLs](#percent-encode-text-for-urls) · [Encode and decode base32](#encode-and-decode-base32) · [Find out why decoding failed](#find-out-why-decoding-failed) · [Hash or checksum data in one call](#hash-or-checksum-data-in-one-call) · [Pick a checksum or hash](#pick-a-checksum-or-hash) · [Hash data in pieces](#hash-data-in-pieces) · [Sign and check a message with HMAC](#sign-and-check-a-message-with-hmac) · [Make a UUID](#make-a-uuid) · [Turn a UUID into text or bytes and back](#turn-a-uuid-into-text-or-bytes-and-back) · [Inspect a UUID](#inspect-a-uuid) · [Read numbers from a byte buffer](#read-numbers-from-a-byte-buffer) · [Write numbers into a byte buffer](#write-numbers-into-a-byte-buffer)
+Jump to: [Encode and decode base64](#encode-and-decode-base64) · [Encode and decode hex](#encode-and-decode-hex) · [Percent-encode text for URLs](#percent-encode-text-for-urls) · [Encode and decode base32](#encode-and-decode-base32) · [Find out why decoding failed](#find-out-why-decoding-failed) · [Hash or checksum data in one call](#hash-or-checksum-data-in-one-call) · [Pick a checksum or hash](#pick-a-checksum-or-hash) · [Hash data in pieces](#hash-data-in-pieces) · [Sign and check a message with HMAC](#sign-and-check-a-message-with-hmac) · [Make a UUID](#make-a-uuid) · [Turn a UUID into text or bytes and back](#turn-a-uuid-into-text-or-bytes-and-back) · [Inspect a UUID](#inspect-a-uuid) · [Read numbers from a byte buffer](#read-numbers-from-a-byte-buffer) · [Write numbers into a byte buffer](#write-numbers-into-a-byte-buffer) · [Write and read a type of your own, field by field](#write-and-read-a-type-of-your-own-field-by-field)
 
 ## Encode and decode base64
 
@@ -143,6 +144,13 @@ Jump to: [Encode and decode base64](#encode-and-decode-base64) · [Encode and de
 | [AppendU16LE … AppendF64BE](Category-Codec#numbers-in-a-byte-buffer) | Adds a fixed-width number to the end of a byte array, little- or big-endian. | `std/codec` |
 | [AppendUVarint](Category-Codec#variable-length-integers) | Adds an unsigned integer to a byte array in as few bytes as it needs. | `std/codec` |
 | [AppendVarint](Category-Codec#variable-length-integers) | Adds a signed integer to a byte array, keeping small negative numbers short. | `std/codec` |
+
+## Write and read a type of your own, field by field
+
+| Function | What it does | From |
+|---|---|---|
+| [visitfields](Visitfields) | Calls a visitor for each field of a `derive fields` type, with the field's name and value. | built-in |
+| [visitvalue](Visitvalue) | Calls a visitor for one value under a name, by the rule `visitfields` uses for a field. | built-in |
 
 ## See Also
 
