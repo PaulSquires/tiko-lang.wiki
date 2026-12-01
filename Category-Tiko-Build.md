@@ -2,7 +2,7 @@
 
 # tiko build
 
-`tiko build`, `tiko run`, `tiko check`, `tiko clean` and `tiko metadata` build a project the way an editor, a terminal and a CI job all can: from a `tiko.toml`, with every compiled file cached, the misses compiled in parallel, and a line-per-event JSON stream for tools. They are subcommands of the one `tiko` executable. Everything else on a `tiko` command line is the compiler driver: `tiko main.tiko util.tiko -o app.exe` compiles every file every time.
+`tiko build`, `tiko run`, `tiko check`, `tiko clean` and `tiko metadata` build a project the way an editor, a terminal and a CI job all can: from a `tiko.toml` (or `project.toml`), with every compiled file cached, the misses compiled in parallel, and a line-per-event JSON stream for tools. They are subcommands of the one `tiko` executable. Everything else on a `tiko` command line is the compiler driver: `tiko main.tiko util.tiko -o app.exe` compiles every file every time.
 
 The book's [Building and Shipping](https://tiko-lang.net/book/ch31-building-shipping.html) chapter teaches this with a worked project; this page is the reference, and its [JSON stream](#the-json-event-stream) and [metadata](#tiko-metadata) sections are the contract editors code against.
 
@@ -35,7 +35,7 @@ The subcommand must be the first word. A later `build` is a file name.
 | Option | Means |
 |---|---|
 | `--profile <p>` | the [profile](#profiles); `debug` when a manifest is in force |
-| `--manifest <path>` | `tiko.toml`, or the directory holding it. Without it, the nearest `tiko.toml` at or above the current directory, if any |
+| `--manifest <path>` | `project.toml` / `tiko.toml`, or the directory holding it. Without it, the nearest one at or above the current directory, if any |
 | `--options "<flags>"` | compiler flags appended to every file of the build, relative to the current directory; they enter every cache key |
 | `-target <t>` | `windows-x86_64`, `linux-x86_64`, `linux-arm64` or `macos-arm64`; the host's by default |
 | `-j <n>` | how many files compile at once; `TIKO_JOBS` for this build and the processes it starts |
@@ -57,7 +57,7 @@ A word is a **target** when a manifest is in force and the word has no `.`, `/` 
 
 ## The manifest
 
-`tiko.toml` is the [package manifest](https://tiko-lang.net/book/ch15-modules-packages.html) with tables for building. **Every path in it is relative to `tiko.toml`**, including the value of every option in `options` that takes a directory, a file or a path (`-i`, `-p`, `--pkg-dir=`, `-o`) and every file named there. The command line's `--options` stay relative to where they were typed.
+`tiko.toml` is the [package manifest](https://tiko-lang.net/book/ch15-modules-packages.html) with tables for building. **`project.toml` is the same file under another name**: tiko reads whichever a directory holds, and a directory holding both is `TKO0144` — keep one. Everything this page says of `tiko.toml` holds for `project.toml`. **Every path in it is relative to `tiko.toml`**, including the value of every option in `options` that takes a directory, a file or a path (`-i`, `-p`, `--pkg-dir=`, `-o`) and every file named there. The command line's `--options` stay relative to where they were typed.
 
 ```toml
 [package]
@@ -141,6 +141,7 @@ A profile is a named set of compiler options, and part of every cache key.
 | `debug` | `-g -exx -O0`, the default |
 | `release` | `-O2` |
 | `asan` | `-g -exx -O1 -fsanitize=address`: [AddressSanitizer](Compiler-Option-Fsanitize) on top of the debug checks |
+| `none` | nothing: `--options` alone says how the build is made (what tkEdit builds with). Accepted, not listed by `tiko metadata` |
 
 `[profile.<name>]` changes a built-in or declares another:
 
@@ -153,6 +154,17 @@ A profile is a named set of compiler options, and part of every cache key.
 | `options` | array | further flags, after the above |
 
 An unknown profile is `TKO0163`. Each profile writes to its own `out/<profile>/`, so a debug and a release build of one project sit side by side.
+
+### `[run]`
+
+`[run]` belongs to the editor: how it runs the program it built. tiko skips it, and any `[run.<name>]` table, without reading a line of it, so an editor may keep there whatever it needs and `tiko build` never refuses the file for it. tkEdit keeps the program's command line there (Project Options, Run Arguments):
+
+```toml
+[run]
+command_line = '-v "two words"'
+```
+
+**tkEdit** builds a project's first `[target]` with the build configuration picked in its status line -- a `[[builds]]` entry of its `settings.toml` -- as `tiko build <target> --manifest <folder> --profile none --options "<the configuration's options>"`. The target's own `options`, `output`, `copy_to` and `resources` are tiko's to apply; tkEdit's Project Options dialog edits them, and leaves every other table and key of the file as it is.
 
 ## What is not done twice
 
@@ -331,7 +343,7 @@ The [tiko language server](https://github.com/PaulSquires/tiko-lsp), given `init
 
 | Id | Message |
 |---|---|
-| `TKO0144` | malformed tiko.toml: … |
+| `TKO0144` | malformed manifest: … |
 | `TKO0154` | '…' cannot be used with '…' |
 | `TKO0160` | no target named '…' (targets: …) |
 | `TKO0161` | target '…': '…' is a module directory; modules are reached through #import, not listed |

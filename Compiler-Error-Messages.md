@@ -72,7 +72,7 @@ Failures after code generation -- clang, the archiver, the linker, the resource 
 | `TKO0140` | error | cannot find module '‹arg1›' (searched: ‹arg2›) |
 | `TKO0141` | error | import cycle: ‹arg1› |
 | `TKO0142` | error | relative import '‹arg1›' leaves the package root '‹arg2›' |
-| `TKO0144` | error | malformed tiko.toml: ‹arg1› |
+| `TKO0144` | error | malformed manifest: ‹arg1› |
 | `TKO0145` | error | '‹arg1›' is in module directory '‹arg2›' but does not begin with '#module' |
 | `TKO0146` | error | dependency '‹arg1›': ‹arg2› |
 | `TKO0147` | error | module directory '‹arg1›' contains no .tiko or .bas files |
