@@ -1792,8 +1792,7 @@ Microsoft Learn: [VariantToGUID](https://learn.microsoft.com/en-us/windows/win32
 function ToGuidStr() as ustring
 ```
 
-Reads a GUID as [ToGuid](#toguid) does and returns it in canonical braced, upper-case form. Unlike
-the other methods it does not update [GetLastResult](#getlastresult).
+Reads a GUID as [ToGuid](#toguid) does and returns it in canonical braced, upper-case form.
 
 **Returns** the GUID text, or an empty string on failure.
 
