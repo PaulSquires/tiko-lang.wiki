@@ -191,10 +191,6 @@ function wchar() as wstring ptr
 Returns a copy of the characters in a block allocated with `CoTaskMemAlloc`, for a method that
 takes a wide string and frees it itself. Free it with `CoTaskMemFree` when nothing else does.
 
-The block is exactly as large as the characters, with no room for a terminating null, so the
-copy is only null-terminated when the text is empty; pass the length along or terminate it
-yourself.
-
 **Returns** the copy, or `NULL` when the allocation fails.
 
 **Example**
