@@ -42,7 +42,7 @@ if nFlags and &h8000 then print "it can boot from a CD"
 dim nExtBits as int32 = CBiosTable( 0 ).GetUByte( &h13 )
 if nExtBits and &h08 then print "UEFI is supported"
 if nExtBits and &h10 then print "this is a virtual machine"
-print "system UUID "; SMBIOS_GetSystemUUID()
+print "system UUID "; dmi.GetSystemUUID()
 ```
 
 On one desktop it prints (its UUID replaced here):
@@ -64,7 +64,7 @@ system UUID 12345678-9ABC-DEF0-0123-456789ABCDEF
 | [GetBiosVersion](#getbiosversion) | Returns the BIOS version. |
 | [GetBiosReleaseDate](#getbiosreleasedate) | Returns the BIOS release date, as `mm/dd/yyyy`. |
 | [GetBiosROMSize](#getbiosromsize) | Returns the BIOS ROM size field. |
-| [SMBIOS_GetSystemUUID](#smbios_getsystemuuid) | Returns the system UUID as text. |
+| [GetSystemUUID](#getsystemuuid) | Returns the system UUID as text. |
 
 ## Types
 
@@ -148,26 +148,23 @@ dim n as int32 = GetBiosROMSize() and &hFF
 if n <> &hFF then print "ROM:"; ( n + 1 ) * 64; " KB"
 ```
 
-### SMBIOS_GetSystemUUID
+### GetSystemUUID
 
 ```freebasic
-function SMBIOS_GetSystemUUID() as string
+function GetSystemUUID() as string
 ```
 
 Returns the 16-byte UUID of the system structure (type 1, offset `&h08`) as 32 hexadecimal
-digits in five groups, `12345678-9ABC-DEF0-0123-456789ABCDEF`.
+digits in five groups, `78563412-BC9A-F0DE-0123-456789ABCDEF`.
 
-The bytes are written in the order they are stored. Since SMBIOS 2.6 the first three groups are
-stored lowest byte first, and Windows (`Win32_ComputerSystemProduct.UUID`, `wmic csproduct`)
-reverses them for display: the same machine shows `78563412-BC9A-F0DE-0123-456789ABCDEF` there.
-Compare with the value from this function, or reverse the bytes of the first three groups.
+Since SMBIOS 2.6 the first three groups are stored lowest byte first, and Windows (`Win32_ComputerSystemProduct.UUID`, `wmic csproduct`) reverses them for display.
 
 **Returns** the UUID, or "" if there is no system structure.
 
 **Example**
 
 ```freebasic
-print "machine id: "; SMBIOS_GetSystemUUID()
+print "machine id: "; dmi.GetSystemUUID()
 ```
 
 ### BIOS characteristics
