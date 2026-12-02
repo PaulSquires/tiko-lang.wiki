@@ -17,11 +17,7 @@ COM objects this way, usually inside a `VARIANT` whose type has the `VT_ARRAY` b
 - **Locked and unlocked arrays.** An array made by a [Constructor](#constructor) is unlocked.
   One made by [Create](#create), [CreateEx](#createex), [CreateVector](#createvector) or
   [CreateVectorEx](#createvectorex), and every copy (the copy constructor, [Let](#let),
-  [CopyFrom](#copyfrom), the constructors that take a `SAFEARRAY ptr` or a `VARIANT ptr`, and the
-  arrays [StrSplit](#strsplit) and [FileReadAllLinesA, FileReadAllLinesW](#filereadalllinesa-filereadalllinesw)
-  return) and an attached one is kept locked. A locked array cannot change size: the `Append`,
-  `Insert`, `Delete` and `Remove` methods and the count-and-bound forms of [Redim](#redim) fail on it with
-  `DISP_E_ARRAYISLOCKED`. **To build a list that grows, create it with a constructor.**
+  [CopyFrom](#copyfrom), the constructors that take a `SAFEARRAY ptr` or a `VARIANT ptr`. A locked array cannot change size: the `Append`, `Insert`, `Delete` and `Remove` methods and the count-and-bound forms of [Redim](#redim) fail on it with`DISP_E_ARRAYISLOCKED`. **To build a list that grows, create it with a constructor.**
   [LocksCount](#lockscount) tells you which kind you have, and `SafeArrayUnlock( *dsa )` turns a
   locked one into an unlocked one.
 - **Indexes include the lower bound.** An array created with 5 elements and a lower bound of 1
@@ -1311,9 +1307,6 @@ a.PutVar( 0, dv )
 | Function | Does |
 | --- | --- |
 | [Operator * (descriptor)](#operator--descriptor) | Returns the `SAFEARRAY` descriptor. |
-| [StrSplit](#strsplit) | Splits a string into a `VT_BSTR` array. |
-| [StrJoin](#strjoin) | Joins the strings of a `VT_BSTR` array. |
-| [FileReadAllLinesA, FileReadAllLinesW](#filereadalllinesa-filereadalllinesw) | Read the lines of a text file into a `VT_BSTR` array. |
 | [DSafeArrayCompare, DSafeArrayReverseCompare](#dsafearraycompare-dsafearrayreversecompare) | Compare two `BSTR`s for `qsort`. |
 
 ### Operator * (descriptor)
@@ -1331,79 +1324,6 @@ Returns `m_psa`, like [GetPtr](#getptr).
 ```freebasic
 dim a as DSafeArray = DSafeArray( VT_I4, 4, 0 )
 print SafeArrayGetDim( *a )   ' 1
-```
-
-### StrSplit
-
-```freebasic
-function StrSplit( byref wszStr as wstring, byref wszDelimiters as wstring ) as DSafeArray
-```
-
-Splits `wszStr` at every character that occurs in `wszDelimiters` and returns the pieces in a
-`VT_BSTR` array with a lower bound of 1. Each delimiter is a single character; runs of delimiters
-and delimiters at either end produce no empty pieces. The array is locked (see the introduction).
-
-**Returns** the pieces; an array with no elements when there are none.
-
-**Example**
-
-```freebasic
-dim a as DSafeArray = StrSplit( "- This, a sample string.", " ,.-" )
-print a.Count; ": "; StrJoin( a, "|" )   ' 4: This|a|sample|string
-```
-
-### StrJoin
-
-```freebasic
-function StrJoin( byref dsa as DSafeArray, byref wszDelimiter as wstring ) as ustring
-```
-
-Joins the strings of a one-dimensional `VT_BSTR` array with `wszDelimiter` between them. When the
-delimiter is the three characters `","` (quote, comma, quote) every piece is also enclosed in
-quotes, giving a line of quoted comma-separated fields. An empty delimiter joins the pieces
-directly.
-
-**Returns** the joined text, or an empty string for an array that is empty, multi-dimensional or
-not `VT_BSTR`.
-
-**Example**
-
-```freebasic
-dim a as DSafeArray = StrSplit( "a b c", " " )
-print StrJoin( a, chr( 34, 44, 34 ) )   ' "a","b","c"
-```
-
-### FileReadAllLinesA, FileReadAllLinesW
-
-```freebasic
-function FileReadAllLinesA( byref wszFileName as wstring, byref szDelimiter as const zstring = chr( 13, 10 ) ) as DSafeArray
-function FileReadAllLinesW( byref wszFileName as wstring, byref wszDelimiter as const wstring = chr( 13, 10 ) ) as DSafeArray
-```
-
-Read a text file and return its lines in a `VT_BSTR` array with a lower bound of 1.
-`FileReadAllLinesA` reads an ANSI file (a UTF-8 byte-order mark is skipped, but the text is
-converted from the ANSI code page); `FileReadAllLinesW` reads a UTF-16 file, skipping a
-byte-order mark. The lines end at `szDelimiter` / `wszDelimiter`, CR LF by default.
-
-Both have limits to know about:
-
-- A line after the last delimiter is not returned, so end the file with a delimiter.
-- A line no longer than the delimiter (2 characters with CR LF in `FileReadAllLinesA`; 4 with
-  CR LF in `FileReadAllLinesW`, which compares characters with bytes) comes back empty.
-- The file is read into a buffer with no terminating null, which the delimiter search can run
-  past.
-
-The array is locked (see the introduction). A file that cannot be opened gives an empty array.
-
-**Returns** the lines.
-
-**Example**
-
-```freebasic
-dim lines as DSafeArray = FileReadAllLinesA( "notes.txt" )
-for i as long = lines.LBound to lines.UBound
-    print lines.GetStr( i ).Utf8
-next
 ```
 
 Microsoft Learn: [CreateFileW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew)
