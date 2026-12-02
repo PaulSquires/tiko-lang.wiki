@@ -1328,6 +1328,45 @@ print SafeArrayGetDim( *a )   ' 1
 
 Microsoft Learn: [CreateFileW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew)
 
+## StrSplit
+
+```freebasic
+function StrSplit( byref wszStr as wstring, byref wszDelimiters as wstring ) as DSafeArray
+```
+
+Splits `wszStr` at every character that occurs in `wszDelimiters` and returns the pieces in a
+`VT_BSTR` array with a lower bound of 1. Each delimiter is a single character; runs of delimiters
+and delimiters at either end produce no empty pieces. The array is locked (see the introduction).
+
+**Returns** the pieces; an array with no elements when there are none.
+
+**Example**
+
+```freebasic
+dim a as DSafeArray = StrSplit( "- This, a sample string.", " ,.-" )
+print a.Count; ": "; StrJoin( a, "|" )   ' 4: This|a|sample|string
+```
+
+### StrJoin
+
+```freebasic
+function StrJoin( byref dsa as DSafeArray, byref wszDelimiter as wstring ) as ustring
+```
+
+Joins the strings of a one-dimensional `VT_BSTR` array with `wszDelimiter` between them. When the
+delimiter is the three characters `","` (quote, comma, quote) every piece is also enclosed in
+quotes, giving a line of quoted comma-separated fields. An empty delimiter joins the pieces
+directly.
+
+**Returns** the joined text, or an empty string for an array that is empty, multi-dimensional or
+not `VT_BSTR`.
+
+**Example**
+
+```freebasic
+dim a as DSafeArray = StrSplit( "a b c", " " )
+print StrJoin( a, chr( 34, 44, 34 ) )   ' "a","b","c"
+```
 ### DSafeArrayCompare, DSafeArrayReverseCompare
 
 ```freebasic
