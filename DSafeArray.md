@@ -1214,8 +1214,7 @@ function GetVar( byval cElem as long, byval cDim as long ) as DVARIANT
 
 Returns the element at an index of a `VT_VARIANT` array as a `DVARIANT`.
 
-**Returns** the value. For an empty or wrongly typed array the result is a `DVARIANT` holding the
-number `E_FAIL` (`VT_I4`), not an empty one.
+**Returns** the value. For an empty or wrongly typed array the result is an empty one.
 
 **Example**
 
