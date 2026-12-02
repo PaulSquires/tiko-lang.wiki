@@ -139,7 +139,8 @@ vt = &h2003
 | [PutElement, Put](#putelement-put) | Stores one element. |
 | [PutStr](#putstr) | Stores one string in a `VT_BSTR` array. |
 | [PutVar](#putvar) | Stores one `DVARIANT` in a `VT_VARIANT` array. |
-
+| [StrSplit](#strsplit) | Splits a string into a `VT_BSTR` array. |
+| [StrJoin](#strjoin) | Joins the strings of a `VT_BSTR` array. |
 ## Reference
 
 ### Constructor
