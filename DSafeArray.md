@@ -1108,7 +1108,7 @@ one-dimensional `VT_BSTR` array.
 
 ```freebasic
 dim a as DSafeArray = StrSplit( "red green blue", " " )
-print a.Find( "GREEN" ), a.Find( "GREEN", false )   ' 2  0
+print a.Find( "GREEN" ), a.Find( "GREEN", false )   ' 2  -1
 ```
 
 ### Sort
