@@ -360,9 +360,9 @@ Microsoft Learn: [CLSIDFromString](https://learn.microsoft.com/en-us/windows/win
 ### GuidText
 
 ```freebasic
-function GuidText overload( byval classID as CLSID ptr ) as string
-function GuidText overload( byval classID as CLSID ) as string
-function GuidText overload( byval riid as REFIID ) as string
+function GuidText overload( byval classID as CLSID ptr ) as ustring
+function GuidText overload( byval classID as CLSID ) as ustring
+function GuidText overload( byval riid as REFIID ) as ustring
 ```
 
 Returns the 38-character text form of a GUID, in braces and upper case.
@@ -372,7 +372,7 @@ Returns the 38-character text form of a GUID, in braces and upper case.
 **Example**
 
 ```freebasic
-dim text as string = GuidText( IID_IDispatch )
+dim text as ustring = GuidText( IID_IDispatch )
 print len( text ); " "; left( text, 10 )      ' prints  38 {00020400-
 ```
 
