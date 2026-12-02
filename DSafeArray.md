@@ -1101,9 +1101,8 @@ function Find( byref wszFind as wstring, byval IgnoreCase as boolean = true ) as
 Search a one-dimensional `VT_BSTR` array for a string equal to `wszFind`, ignoring case unless
 `IgnoreCase` is `false`.
 
-**Returns** the index of the first match, or 0 when there is none or the array is not a
-one-dimensional `VT_BSTR` array. In an array whose lower bound is 0 a match at the first index
-also gives 0: compare the element when that matters.
+**Returns** the index of the first match, or -1 when there is none or the array is not a
+one-dimensional `VT_BSTR` array.
 
 **Example**
 
