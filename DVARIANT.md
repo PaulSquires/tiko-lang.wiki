@@ -1619,8 +1619,7 @@ Copies the bytes of a `VT_ARRAY or VT_UI1` variant out: the first `cb` bytes int
 `pv`, or all of them into a new `string`. [GetElementCount](#getelementcount) gives the size.
 
 The first form copies only `cb` bytes when the variant holds more, and fails (`E_FAIL`) when it
-holds fewer. The second form does not check the type: for a variant that is not an array it
-returns a single space (`" "`), and for an empty array an empty string.
+holds fewer. The second form returns an empty string for a variant that is not an array and for an empty array.
 
 **Returns** `S_OK` or an error `HRESULT`; the second form the bytes.
 
