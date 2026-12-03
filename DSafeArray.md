@@ -726,10 +726,7 @@ VariantClear( @v )
 function MoveFromVariant( byval pvar as VARIANT ptr ) as HRESULT
 ```
 
-Replaces the array with a copy of the one in `pvar` and sets the `VARIANT` to `VT_EMPTY`. The
-array the `VARIANT` held is not destroyed, and nothing refers to it any more: it leaks. Use
-[CopyFromVariant](#copyfromvariant) and then `VariantClear`, or [Attach](#attach)
-`pvar->parray` and set `pvar->vt` to `VT_EMPTY` yourself, to take the array over.
+Transfers ownership of the safe array contained in the variant parameter to this object.
 
 **Returns** as [CopyFromVariant](#copyfromvariant).
 
@@ -739,8 +736,7 @@ array the `VARIANT` held is not destroyed, and nothing refers to it any more: it
 dim v as VARIANT
 DSafeArray( VT_I4, 3, 0 ).CopyToVariant( @v )
 dim a as DSafeArray
-a.Attach( v.parray )   ' takes the array over without a copy
-v.vt = VT_EMPTY
+a.MoveFromVariant( @v )
 ```
 
 ### CopyToVariant
