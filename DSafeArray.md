@@ -331,7 +331,7 @@ Microsoft Learn: [SafeArrayCreateVector](https://learn.microsoft.com/en-us/windo
 function CreateVectorEx( byval vt as VARTYPE, byval cElements as ulong, byval lLBound as long, byval pvExtra as any ptr ) as HRESULT
 ```
 
-[CreateVector](#createvector) with `pvExtra` as in [CreateEx](#createex). The array is locked.
+[CreateVector](#createvector) with `pvExtra` as in [CreateEx](#createex).
 
 **Returns** as [CreateVector](#createvector).
 
@@ -457,9 +457,7 @@ Microsoft Learn: [SafeArrayGetVartype](https://learn.microsoft.com/en-us/windows
 function LocksCount() as UINT
 ```
 
-**Returns** how many times the array is locked without a matching unlock, read from the
-descriptor: 0 for an array made by a constructor, 1 for one made by `Create` or copied, one more
-while [AccessData](#accessdata) is in effect.
+**Returns** how many times the array is locked without a matching unlock.
 
 **Example**
 
@@ -1334,7 +1332,7 @@ function StrSplit( byref wszStr as wstring, byref wszDelimiters as wstring ) as 
 
 Splits `wszStr` at every character that occurs in `wszDelimiters` and returns the pieces in a
 `VT_BSTR` array with a lower bound of 1. Each delimiter is a single character; runs of delimiters
-and delimiters at either end produce no empty pieces. The array is locked (see the introduction).
+and delimiters at either end produce no empty pieces.
 
 **Returns** the pieces; an array with no elements when there are none.
 
