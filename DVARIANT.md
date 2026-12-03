@@ -192,7 +192,6 @@ Type mismatch.
 | [GetLastResult](#getlastresult) | Returns the result code of the last operation. |
 | [SetResult](#setresult) | Sets the stored result code. |
 | [GetErrorInfo](#geterrorinfo) | Describes a result code in words. |
-| [Compound assignment](#compound-assignment) | `+=`, `&=`, `-=`, `*=`, `/=`, `\=`, `^=`, `and=`, `or=`, `xor=`, `eqv=`, `imp=`, `mod=`. |
 | [Arithmetic operators](#arithmetic-operators) | `+`, `-`, `*`, `/`, `\`, `^` and negation between variants. |
 | [Concatenation](#concatenation) | `&` joins two variants as text. |
 | [Comparison operators](#comparison-operators) | `=`, `<>`, `<`, `>`, `<=`, `>=`. |
@@ -2528,48 +2527,6 @@ print dv.GetErrorInfo( E_INVALIDARG )   ' Error &h80070057, then The parameter i
 ```
 
 Microsoft Learn: [FormatMessageW](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-formatmessagew)
-
-### Compound assignment
-
-```freebasic
-operator +=( byref dv as DVARIANT )
-operator &=( byref dv as DVARIANT )
-operator -=( byref dv as DVARIANT )
-operator *=( byref dv as DVARIANT )
-operator /=( byref dv as DVARIANT )
-operator \=( byref dv as DVARIANT )
-operator ^=( byref dv as DVARIANT )
-operator and=( byref dv as DVARIANT )
-operator or=( byref dv as DVARIANT )
-operator xor=( byref dv as DVARIANT )
-operator eqv=( byref dv as DVARIANT )
-operator imp=( byref dv as DVARIANT )
-operator mod=( byref dv as DVARIANT )
-```
-
-Combines the variant with `dv` and stores the result, with Automation's rules for mixed types.
-The right-hand side must be a `DVARIANT`: write `x += DVARIANT( 1 )`, or keep the value in one.
-
-- `+=` and `&=` **concatenate** when both sides are strings and **add** otherwise, so `&=` on two
-  numbers adds them (`5 &= 1` gives 6).
-- The other operators do nothing when either side is a string: the variant is left as it was and
-  [GetLastResult](#getlastresult) is `S_OK`.
-- `and=`, `or=`, `xor=`, `eqv=`, `imp=` are bitwise on integers; `mod=` is the remainder.
-
-On failure the variant keeps its value and [GetLastResult](#getlastresult) holds the error.
-
-**Example**
-
-```freebasic
-dim x as DVARIANT = 7, y as DVARIANT = 2
-x += y  : print x        ' prints 9
-x \= y  : print x        ' prints 4
-x ^= y  : print x        ' prints 16
-dim s as DVARIANT = "ab"
-s &= DVARIANT( "cd" ) : print s    ' prints abcd
-```
-
-Microsoft Learn: [VarAdd](https://learn.microsoft.com/en-us/windows/win32/api/oleauto/nf-oleauto-varadd)
 
 ### Arithmetic operators
 
