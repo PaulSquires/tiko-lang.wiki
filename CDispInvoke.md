@@ -325,9 +325,7 @@ Releases the current object and takes over another.
 
 - The pointer form takes over the reference you hold, or adds one when `fAddRef` is `true`.
 - The `VARIANT ptr` form takes an object of type `VT_DISPATCH` and sets the variant to
-  `VT_EMPTY` without releasing it. It also adds a reference, so the object keeps one reference
-  more than it should and is not freed when the `CDispInvoke` releases it; prefer
-  `Attach( pvar->pdispVal )` followed by `pvar->vt = VT_EMPTY`.
+  `VT_EMPTY` without releasing it.
 
 **Returns** `S_OK`, or `E_INVALIDARG` for `NULL` or a variant that holds no object.
 
