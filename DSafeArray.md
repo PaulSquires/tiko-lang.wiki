@@ -1152,9 +1152,6 @@ the two indexes directly.
   variable of the element type. From a `VT_BSTR` array you receive a new `BSTR` to free, from a
   `VT_VARIANT` array a copy of the `VARIANT` to clear.
 - The `DVARIANT` forms copy the element of a `VT_VARIANT` array into `dvData`.
-- The `BSTRING` forms do not work as intended: they pass the `BSTRING`'s text where the address
-  of a `BSTR` is expected, so the copy of the element is written over the first characters of
-  `bsData` (or to address 0 when `bsData` is empty) and is never freed. Use [GetStr](#getstr).
 
 **Returns** `S_OK`; `DISP_E_BADINDEX` for an index outside the bounds; `E_FAIL` for an empty or
 wrongly typed array.
