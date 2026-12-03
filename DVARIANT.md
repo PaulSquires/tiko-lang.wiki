@@ -195,7 +195,7 @@ Type mismatch.
 | [Compound assignment](#compound-assignment) | `+=`, `&=`, `-=`, `*=`, `/=`, `\=`, `^=`, `and=`, `or=`, `xor=`, `eqv=`, `imp=`, `mod=`. |
 | [Arithmetic operators](#arithmetic-operators) | `+`, `-`, `*`, `/`, `\`, `^` and negation between variants. |
 | [Concatenation](#concatenation) | `&` joins two variants as text. |
-| [Comparison operators](#comparison-operators) | `<>`, `<`, `>`, `<=`, `>=`. |
+| [Comparison operators](#comparison-operators) | `=`, `<>`, `<`, `>`, `<=`, `>=`. |
 | [And, Or, Xor, Eqv, Imp, Mod, Not](#and-or-xor-eqv-imp-mod-not) | Bitwise and remainder operators, returning an `integer`. |
 | [Abs, Fix, Int](#abs-fix-int) | Absolute value and truncation, returning an `integer`. |
 | [Pointer operator](#pointer-operator) | `*dv` is the address of the `VARIANT`. |
@@ -2624,6 +2624,7 @@ Microsoft Learn: [VarCat](https://learn.microsoft.com/en-us/windows/win32/api/ol
 ### Comparison operators
 
 ```freebasic
+operator =( byref dv1 as DVARIANT, byref dv2 as DVARIANT ) as boolean
 operator <>( byref dv1 as DVARIANT, byref dv2 as DVARIANT ) as boolean
 operator <( byref dv1 as DVARIANT, byref dv2 as DVARIANT ) as boolean
 operator >( byref dv1 as DVARIANT, byref dv2 as DVARIANT ) as boolean
@@ -2633,7 +2634,6 @@ operator >=( byref dv1 as DVARIANT, byref dv2 as DVARIANT ) as boolean
 
 Compare two variants with Automation's rules, in the thread's locale: numbers by value, strings
 by text (case counts), and a number is always less than a string, so `7 <> "7"` is `true`.
-There is **no `=` operator** between two variants: write `not ( a <> b )`.
 
 **Example**
 
