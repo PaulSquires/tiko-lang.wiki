@@ -1343,10 +1343,6 @@ Returns a copy of element `iElem` of a one-dimensional array of variants
 (`VT_ARRAY or VT_VARIANT`), the kind most Automation collections return. `iElem` is the real
 index, so loop from [GetLBound](#getlbound) to [GetUBound](#getubound).
 
-The type is **not** checked: on any other variant the call treats the value as a safe array.
-On a number it crashes, and on an array of another element type it returns a meaningless
-value. Check `vType() = VT_ARRAY or VT_VARIANT` first.
-
 **Returns** the element; empty, with [GetLastResult](#getlastresult) set, when the index is out
 of range.
 
