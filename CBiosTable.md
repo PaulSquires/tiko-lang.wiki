@@ -117,7 +117,7 @@ has the field.
 | 1 | `&h05` | Product name | `GetString` | 2.0 |
 | 1 | `&h06` | Version | `GetString` | 2.0 |
 | 1 | `&h07` | Serial number | `GetString` | 2.0 |
-| 1 | `&h08` | UUID, 16 bytes; see [SMBIOS_GetSystemUUID](SysWin-Dmi-Firmware#smbios_getsystemuuid) | — | 2.1 |
+| 1 | `&h08` | UUID, 16 bytes; see [GetSystemUUID](SysWin-Dmi-Firmware#getsystemuuid) | — | 2.1 |
 | 1 | `&h18` | Wake-up type | `GetUByte` | 2.1 |
 | 1 | `&h19` | SKU number | `GetString` | 2.4 |
 | 1 | `&h1A` | Family | `GetString` | 2.4 |

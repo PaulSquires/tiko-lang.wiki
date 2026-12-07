@@ -86,7 +86,7 @@ end main()
 
 | Table | Holds |
 | --- | --- |
-| [RGB colours](#rgb-colours) | The 138 `RGB_*` `COLORREF` constants, by colour group. |
+| [RGB colours](#rgb-colours) | The 140 `RGB_*` `COLORREF` constants, by colour group. |
 | [ARGB colours](#argb-colours) | The 141 `ARGB_*` GDI+ colour constants, in alphabetical order. |
 
 ## Reference
@@ -94,9 +94,7 @@ end main()
 ### RGB colours
 
 `COLORREF` values, `&h00BBGGRR`, upper-case names, grouped as in the source.
-`RGB_LIGHTSALMON` is defined twice, among the reds and the oranges, and `RGB_MEDIUMSLATEBLUE`
-twice, among the purples and the blues, with the same value each time. There is no `RGB_AQUA`
-or `RGB_FUCHSIA`; use `RGB_CYAN` and `RGB_MAGENTA`.
+`RGB_FUCHSIA` is the same colour as `RGB_MAGENTA`, and `RGB_AQUA` the same as `RGB_CYAN`.
 
 **Example**
 
@@ -146,6 +144,7 @@ Microsoft Learn: [COLORREF](https://learn.microsoft.com/en-us/windows/win32/gdi/
 | `RGB_VIOLET` | `&hEE82EE` | 238, 130, 238 | Purple |
 | `RGB_ORCHID` | `&hD670DA` | 218, 112, 214 | Purple |
 | `RGB_MAGENTA` | `&hFF00FF` | 255, 0, 255 | Purple |
+| `RGB_FUCHSIA` | `&hFF00FF` | 255, 0, 255 | Purple |
 | `RGB_MEDIUMORCHID` | `&hD355BA` | 186, 85, 211 | Purple |
 | `RGB_MEDIUMPURPLE` | `&hDB7093` | 147, 112, 219 | Purple |
 | `RGB_BLUEVIOLET` | `&hE22B8A` | 138, 43, 226 | Purple |
@@ -176,10 +175,11 @@ Microsoft Learn: [COLORREF](https://learn.microsoft.com/en-us/windows/win32/gdi/
 | `RGB_OLIVE` | `&h008080` | 128, 128, 0 | Green |
 | `RGB_DARKOLIVEGREEN` | `&h2F6B55` | 85, 107, 47 | Green |
 | `RGB_MEDIUMAQUAMARINE` | `&hAACD66` | 102, 205, 170 | Green |
-| `RGB_DARKSEAGREEN` | `&h8FBC8F` | 143, 188, 143| Green |
+| `RGB_DARKSEAGREEN` | `&h8FBC8F` | 143, 188, 143 | Green |
 | `RGB_LIGHTSEAGREEN` | `&hAAB220` | 32, 178, 170 | Green |
 | `RGB_DARKCYAN` | `&h8B8B00` | 0, 139, 139 | Green |
 | `RGB_TEAL` | `&h808000` | 0, 128, 128 | Green |
+| `RGB_AQUA` | `&hFFFF00` | 0, 255, 255 | Blue |
 | `RGB_CYAN` | `&hFFFF00` | 0, 255, 255 | Blue |
 | `RGB_LIGHTCYAN` | `&hFFFFE0` | 224, 255, 255 | Blue |
 | `RGB_PALETURQUOISE` | `&hEEEEAF` | 175, 238, 238 | Blue |

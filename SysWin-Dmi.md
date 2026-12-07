@@ -53,13 +53,13 @@ function main() as long
     print "System: "; CBiosTable( 1 ).GetString( &h04 ); " "; CBiosTable( 1 ).GetString( &h05 )
     print "Board:  "; CBiosTable( 2 ).GetString( &h04 ); " "; CBiosTable( 2 ).GetString( &h05 )
     print "CPU:    "; trim( CBiosTable( 4 ).GetString( &h10 ) )
-    print "UUID:   "; SMBIOS_GetSystemUUID()
+    print "UUID:   "; GetSystemUUID()
 
     var (nSize, dwErr) = GetDiskSize( "//./PhysicalDrive0" )
     if dwErr then
         print "Disk 0: "; GetWinErrMsg( dwErr )
     else
-        print "Disk 0:"; nSize \ 1000000000; " GB, serial "; GetDeviceSerialNumber( "//./PhysicalDrive0" ).serialNumber
+        print "Disk 0:"; nSize \ 1000000000; " GB, serial "; GetStorageDeviceSerialNumber( "//./PhysicalDrive0" )._1
     end if
     print "C: is on PhysicalDrive"; GetVolumeDiskNumber( "//./C:" )
     return 0

@@ -17,7 +17,7 @@ COM objects this way, usually inside a `VARIANT` whose type has the `VT_ARRAY` b
 - **Locked and unlocked arrays.** An array made by a [Constructor](#constructor) is unlocked.
   One made by [Create](#create), [CreateEx](#createex), [CreateVector](#createvector) or
   [CreateVectorEx](#createvectorex), and every copy (the copy constructor, [Let](#let),
-  [CopyFrom](#copyfrom), the constructors that take a `SAFEARRAY ptr` or a `VARIANT ptr`. A locked array cannot change size: the `Append`, `Insert`, `Delete` and `Remove` methods and the count-and-bound forms of [Redim](#redim) fail on it with`DISP_E_ARRAYISLOCKED`. **To build a list that grows, create it with a constructor.**
+  [CopyFrom](#copyfrom), the constructors that take a `SAFEARRAY ptr` or a `VARIANT ptr`. A locked array cannot change size: the `Append`, `Insert`, `Delete` and `Remove` methods and the count-and-bound forms of [Redim](#redim) fail on it with `DISP_E_ARRAYISLOCKED`. **To build a list that grows, create it with a constructor.**
   [LocksCount](#lockscount) tells you which kind you have, and `SafeArrayUnlock( *dsa )` turns a
   locked one into an unlocked one.
 - **Indexes include the lower bound.** An array created with 5 elements and a lower bound of 1
@@ -1319,9 +1319,7 @@ dim a as DSafeArray = DSafeArray( VT_I4, 4, 0 )
 print SafeArrayGetDim( *a )   ' 1
 ```
 
-Microsoft Learn: [CreateFileW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew)
-
-## StrSplit
+### StrSplit
 
 ```freebasic
 function StrSplit( byref wszStr as wstring, byref wszDelimiters as wstring ) as DSafeArray
@@ -1360,6 +1358,7 @@ not `VT_BSTR`.
 dim a as DSafeArray = StrSplit( "a b c", " " )
 print StrJoin( a, chr( 34, 44, 34 ) )   ' "a","b","c"
 ```
+
 ### DSafeArrayCompare, DSafeArrayReverseCompare
 
 ```freebasic

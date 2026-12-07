@@ -1095,14 +1095,12 @@ Microsoft Learn: [InitVariantFromUInt16Array](https://learn.microsoft.com/en-us/
 ### PutLongArray
 
 ```freebasic
-function PutLongArray( byval prgn as long ptr, byval cElems as ulong ) as DVARIANT
+function PutLongArray( byval prgn as long ptr, byval cElems as ulong ) as HRESULT
 ```
 
 Clears the variant and stores `cElems` `long` values as an array of `VT_I4`.
 
-**Returns** a new `DVARIANT` holding the `HRESULT` as a `VT_I4` (0 on success), unlike the other
-`Put…Array` methods, which return the `HRESULT` itself. [GetLastResult](#getlastresult) has the
-same value.
+**Returns** `S_OK` or an error `HRESULT`; [GetLastResult](#getlastresult) has the same value.
 
 **Example**
 
@@ -1246,15 +1244,14 @@ Microsoft Learn: [PropVariantToVariant](https://learn.microsoft.com/en-us/window
 ### PutVariantArrayElement
 
 ```freebasic
-function PutVariantArrayElement( byval pvarIn as VARIANT ptr, byval iElem as ulong ) as DVARIANT
+function PutVariantArrayElement( byval pvarIn as VARIANT ptr, byval iElem as ulong ) as HRESULT
 ```
 
 Clears the variant and stores a copy of element `iElem` (counted from 0) of the array, or the
 value, in `pvarIn`. Pass the source as `*source` or `@source.vd`, not `source.vptr()`, which would
 empty it first.
 
-**Returns** a new `DVARIANT` holding the `HRESULT` as a `VT_I4` (0 on success);
-[GetLastResult](#getlastresult) has the same value.
+**Returns** `S_OK` or an error `HRESULT`; [GetLastResult](#getlastresult) has the same value.
 
 **Example**
 

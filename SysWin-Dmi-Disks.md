@@ -26,8 +26,8 @@ var (nSize, dwErr) = GetDiskSize( "//./PhysicalDrive0" )
 if dwErr then print GetWinErrMsg( dwErr ) else print nSize; " bytes"
 ```
 
-`ERROR_FILE_NOT_FOUND` (2) means there is no such device. Take a single field with its name
-when the error does not matter: `GetDiskSize().diskSize`.
+`ERROR_FILE_NOT_FOUND` (2) means there is no such device. Take a single value by its position
+when the error does not matter: `GetDiskSize()._1`.
 
 Each call opens and closes the device again; the geometry functions each read the whole
 `DISK_GEOMETRY_EX`.
@@ -67,7 +67,7 @@ function main() as long
         var (nMedia, e3) = GetMediaType( ustrDrive )
         print "    "; nSize \ 1000000000; " GB,"; nBps; " bytes a sector, "; _
               iif( nMedia = FixedMedia, "fixed", "removable" )
-        print "    serial "; GetDeviceSerialNumber( ustrDrive ).serialNumber
+        print "    serial "; GetStorageDeviceSerialNumber( ustrDrive )._1
     next
     return 0
 end function
@@ -99,7 +99,7 @@ the string the drive reports, punctuation included.
 | [GetTracksPerCylinder](#gettrackspercylinder) | Returns the number of tracks per cylinder. |
 | [GetSectorsPerTrack](#getsectorspertrack) | Returns the number of sectors per track. |
 | [GetMediaType](#getmediatype) | Returns the type of media, fixed or removable. |
-| [GetDeviceSerialNumber](#getdeviceserialnumber) | Returns the serial number of a disk. |
+| [GetStorageDeviceSerialNumber](#getstoragedeviceserialnumber) | Returns the serial number of a disk. |
 | [GetStorageDeviceDescriptor](#getstoragedevicedescriptor) | Returns the vendor, product, serial and bus of a disk, in one structure. |
 | [GetStorageDeviceDescriptorString](#getstoragedevicedescriptorstring) | Returns one of the strings of that structure. |
 | [GetVolumeDiskNumber](#getvolumedisknumber) | Returns the number of the disk a volume is on. |
@@ -110,7 +110,7 @@ the string the drive reports, punctuation included.
 
 ```freebasic
 function GetDiskSize( byref wszPath as wstring = "//./PhysicalDrive0" ) _
-    as (diskSize as LONGLONG, errcode as DWORD)
+    as (LONGLONG, DWORD)
 ```
 
 Returns the size of a disk in bytes, as its driver reports it.
@@ -134,7 +134,7 @@ Microsoft Learn: [IOCTL_DISK_GET_DRIVE_GEOMETRY_EX](https://learn.microsoft.com/
 
 ```freebasic
 function GetBytesPerSector( byref wszPath as wstring = "//./PhysicalDrive0" ) _
-    as (bps as DWORD, errcode as DWORD)
+    as (DWORD, DWORD)
 ```
 
 Returns the number of bytes in a sector of the disk: 512 on most disks, 4096 on some.
@@ -156,7 +156,7 @@ if errcode then print GetWinErrMsg( errcode ) else print "bytes per sector:"; bp
 
 ```freebasic
 function GetCylinders( byref wszPath as wstring = "//./PhysicalDrive0" ) _
-    as (cylinders as LONGLONG, errcode as DWORD)
+    as (LONGLONG, DWORD)
 ```
 
 Returns the number of cylinders of the disk. Modern disks have no real cylinders; the driver
@@ -173,14 +173,14 @@ reports a geometry that multiplies out to about the disk's size, with
 **Example**
 
 ```freebasic
-print "cylinders:"; GetCylinders().cylinders
+print "cylinders:"; GetCylinders()._1
 ```
 
 ### GetTracksPerCylinder
 
 ```freebasic
 function GetTracksPerCylinder( byref wszPath as wstring = "//./PhysicalDrive0" ) _
-    as (tracks as DWORD, errcode as DWORD)
+    as (DWORD, DWORD)
 ```
 
 Returns the number of tracks per cylinder (heads) in the geometry the driver reports.
@@ -194,14 +194,14 @@ Returns the number of tracks per cylinder (heads) in the geometry the driver rep
 **Example**
 
 ```freebasic
-print "tracks per cylinder:"; GetTracksPerCylinder().tracks
+print "tracks per cylinder:"; GetTracksPerCylinder()._1
 ```
 
 ### GetSectorsPerTrack
 
 ```freebasic
 function GetSectorsPerTrack( byref wszPath as wstring = "//./PhysicalDrive0" ) _
-    as (spt as DWORD, errcode as DWORD)
+    as (spt as DWORD, errCode as DWORD)
 ```
 
 Returns the number of sectors per track in the geometry the driver reports.
@@ -215,16 +215,16 @@ Returns the number of sectors per track in the geometry the driver reports.
 **Example**
 
 ```freebasic
-dim nCapacity as int64 = GetCylinders().cylinders * GetTracksPerCylinder().tracks _
-                       * GetSectorsPerTrack().spt * GetBytesPerSector().bps
-print "geometry capacity:"; nCapacity; " of"; GetDiskSize().diskSize
+dim nCapacity as int64 = GetCylinders()._1 * GetTracksPerCylinder()._1 _
+                       * GetSectorsPerTrack().spt * GetBytesPerSector()._1
+print "geometry capacity:"; nCapacity; " of"; GetDiskSize()._1
 ```
 
 ### GetMediaType
 
 ```freebasic
 function GetMediaType( byref wszPath as wstring = "//./PhysicalDrive0" ) _
-    as (mediaType as MEDIA_TYPE, errcode as DWORD)
+    as (MEDIA_TYPE, DWORD)
 ```
 
 Returns the type of media in the drive: `FixedMedia` (12) for a hard disk or SSD,
@@ -240,16 +240,16 @@ Returns the type of media in the drive: `FixedMedia` (12) for a hard disk or SSD
 **Example**
 
 ```freebasic
-if GetMediaType( "//./PhysicalDrive1" ).mediaType = RemovableMedia then print "removable"
+if GetMediaType( "//./PhysicalDrive1" )._1 = RemovableMedia then print "removable"
 ```
 
 Microsoft Learn: [MEDIA_TYPE](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ne-winioctl-media_type)
 
-### GetDeviceSerialNumber
+### GetStorageDeviceSerialNumber
 
 ```freebasic
-function GetDeviceSerialNumber( byref wszPath as wstring = "//./PhysicalDrive0" ) _
-    as (serialNumber as string, errCode as DWORD)
+function GetStorageDeviceSerialNumber( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (string, DWORD)
 ```
 
 Returns the serial number the disk reports through `IOCTL_STORAGE_QUERY_PROPERTY`. This is the
@@ -260,13 +260,13 @@ hardware's number, not the volume serial number that `dir` shows. On a volume pa
 | --- | --- |
 | `wszPath` | The device path. |
 
-**Returns** the serial number and 0, or "" and the error code: `ERROR_INVALID_ADDRESS` when the
-device reports no serial number.
+**Returns** the serial number and 0, or "" and the error code. A device that reports no serial
+number gives "" and 0.
 
 **Example**
 
 ```freebasic
-var (strSerial, dwErr) = GetDeviceSerialNumber( "//./C:" )
+var (strSerial, dwErr) = GetStorageDeviceSerialNumber( "//./C:" )
 if dwErr then print GetWinErrMsg( dwErr ) else print "serial: "; trim( strSerial )
 ```
 
@@ -276,7 +276,7 @@ Microsoft Learn: [IOCTL_STORAGE_QUERY_PROPERTY](https://learn.microsoft.com/en-u
 
 ```freebasic
 function GetStorageDeviceDescriptor( byref wszPath as wstring = "//./PhysicalDrive0" ) _
-    as (pdesc as PSTORAGE_DEVICE_DESCRIPTOR, errcode as DWORD)
+    as (PSTORAGE_DEVICE_DESCRIPTOR, DWORD)
 ```
 
 Returns the device's `STORAGE_DEVICE_DESCRIPTOR`: the bus type (`BusType`), whether the media is
