@@ -2,7 +2,7 @@
 
 # Disk functions
 
-Returns a disk's size, geometry, model and serial number, and the disk a volume is on.
+Returns a disk's size, geometry, model, serial number, alignment and adapter.
 
 The functions open a device by its path and send its driver an I/O control code with
 `DeviceIoControl`. They open it for no access, only to ask, so they need no administrator rights
@@ -18,8 +18,10 @@ and do not lock or touch the disk.
 Disk numbers are not drive letters and need not follow them: `C:` is often not on disk 0.
 [GetVolumeDiskNumber](#getvolumedisknumber) finds the disk of a volume.
 
-**Results.** Except [GetVolumeDiskNumber](#getvolumedisknumber), each function returns a tuple:
-the value and a Windows error code, 0 on success. On failure the value is 0 or "":
+**Results.** Except [GetVolumeDiskNumber](#getvolumedisknumber) and
+[GetStorageDeviceDescriptorString](#getstoragedevicedescriptorstring), each function returns a tuple:
+the value and a Windows error code, 0 on success. On failure the value is 0 or "" (−1 for
+[GetStorageAdapterSrbType](#getstorageadaptersrbtype)):
 
 ```freebasic
 var (nSize, dwErr) = GetDiskSize( "//./PhysicalDrive0" )
@@ -100,8 +102,30 @@ the string the drive reports, punctuation included.
 | [GetSectorsPerTrack](#getsectorspertrack) | Returns the number of sectors per track. |
 | [GetMediaType](#getmediatype) | Returns the type of media, fixed or removable. |
 | [GetStorageDeviceSerialNumber](#getstoragedeviceserialnumber) | Returns the serial number of a disk. |
+| [GetStorageDeviceVendorId](#getstoragedevicevendorid) | Returns the vendor of a disk. |
+| [GetStorageDeviceProductId](#getstoragedeviceproductid) | Returns the model of a disk. |
+| [GetStorageDeviceProductRevision](#getstoragedeviceproductrevision) | Returns the firmware revision of a disk. |
+| [GetStorageDeviceBusType](#getstoragedevicebustype) | Returns the bus a disk is on: SATA, NVMe, USB… |
 | [GetStorageDeviceDescriptor](#getstoragedevicedescriptor) | Returns the vendor, product, serial and bus of a disk, in one structure. |
 | [GetStorageDeviceDescriptorString](#getstoragedevicedescriptorstring) | Returns one of the strings of that structure. |
+| [GetStorageAccessBytesPerLogicalSector](#getstorageaccessbytesperlogicalsector) | Returns the size of a sector as the disk is addressed. |
+| [GetStorageAccessBytesPerPhysicalSector](#getstorageaccessbytesperphysicalsector) | Returns the size of a sector as the disk writes it. |
+| [GetStorageAccessBytesOffsetForSectorAlignment](#getstorageaccessbytesoffsetforsectoralignment) | Returns where the first logical sector starts in the first physical one. |
+| [GetStorageAccessBytesPerCacheLine](#getstorageaccessbytespercacheline) | Returns the size of the disk's cache line. |
+| [GetStorageAccessBytesOffsetForCacheAlignment](#getstorageaccessbytesoffsetforcachealignment) | Returns the offset that aligns access with the cache. |
+| [GetStorageAccessAlignmentDescriptor](#getstorageaccessalignmentdescriptor) | Returns the five alignment values, in one structure. |
+| [GetStorageAdapterBusType](#getstorageadapterbustype) | Returns the bus of the adapter a disk is attached through. |
+| [GetStorageAdapterBusMajorVersion](#getstorageadapterbusmajorversion) | Returns the major version of the adapter's bus. |
+| [GetStorageAdapterBusMinorVersion](#getstorageadapterbusminorversion) | Returns the minor version of the adapter's bus. |
+| [GetStorageAdapterMaximumTransferLength](#getstorageadaptermaximumtransferlength) | Returns the most bytes the adapter moves in one transfer. |
+| [GetStorageAdapterMaximumPhysicalPages](#getstorageadaptermaximumphysicalpages) | Returns the most memory pages one transfer can gather. |
+| [GetStorageAdapterAlignmentMask](#getstorageadapteralignmentmask) | Returns the alignment a transfer buffer needs. |
+| [GetStorageAdapterAdapterUsesPio](#getstorageadapteradapterusespio) | Tells whether the adapter uses programmed I/O. |
+| [GetStorageAdapterAdapterScansDown](#getstorageadapteradapterscansdown) | Tells whether the adapter scans from its highest device number. |
+| [GetStorageAdapterCommandQueueing](#getstorageadaptercommandqueueing) | Tells whether the adapter queues commands. |
+| [GetStorageAdapterAcceleratedTransfer](#getstorageadapteracceleratedtransfer) | Tells whether the adapter supports synchronous transfers. |
+| [GetStorageAdapterSrbType](#getstorageadaptersrbtype) | Returns the kind of request block the adapter takes. |
+| [GetStorageAdapterDescriptor](#getstorageadapterdescriptor) | Returns all the adapter's values, in one structure. |
 | [GetVolumeDiskNumber](#getvolumedisknumber) | Returns the number of the disk a volume is on. |
 
 ## Reference
@@ -272,6 +296,119 @@ if dwErr then print GetWinErrMsg( dwErr ) else print "serial: "; trim( strSerial
 
 Microsoft Learn: [IOCTL_STORAGE_QUERY_PROPERTY](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ni-winioctl-ioctl_storage_query_property)
 
+### GetStorageDeviceVendorId
+
+```freebasic
+function GetStorageDeviceVendorId( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (string, DWORD)
+```
+
+Returns the vendor the disk reports: the `VendorIdOffset` string of the
+[device descriptor](#getstoragedevicedescriptor). Many NVMe and SATA disks report none: the result is then "" with no error, and the product
+string names the maker. On a volume path such as `//./C:` it
+describes the disk the volume is on.
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** "" and 0 when the disk reports no such string; "" and the error code on failure.
+
+**Example**
+
+```freebasic
+print "vendor: "; trim( GetStorageDeviceVendorId()._1 )
+```
+
+Microsoft Learn: [IOCTL_STORAGE_QUERY_PROPERTY](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ni-winioctl-ioctl_storage_query_property)
+
+### GetStorageDeviceProductId
+
+```freebasic
+function GetStorageDeviceProductId( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (string, DWORD)
+```
+
+Returns the disk's model, such as `WD_BLACK SN850X 2000GB`: the `ProductIdOffset` string of the
+[device descriptor](#getstoragedevicedescriptor). On a volume path such as `//./C:` it
+describes the disk the volume is on.
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** "" and 0 when the disk reports no such string; "" and the error code on failure.
+
+**Example**
+
+```freebasic
+print "model: "; trim( GetStorageDeviceProductId( "//./C:" )._1 )
+```
+
+Microsoft Learn: [IOCTL_STORAGE_QUERY_PROPERTY](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ni-winioctl-ioctl_storage_query_property)
+
+### GetStorageDeviceProductRevision
+
+```freebasic
+function GetStorageDeviceProductRevision( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (string, DWORD)
+```
+
+Returns the disk's firmware revision: the `ProductRevisionOffset` string of the
+[device descriptor](#getstoragedevicedescriptor). On a volume path such as `//./C:` it
+describes the disk the volume is on.
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** "" and 0 when the disk reports no such string; "" and the error code on failure.
+
+**Example**
+
+```freebasic
+print "firmware: "; GetStorageDeviceProductRevision()._1
+```
+
+Microsoft Learn: [IOCTL_STORAGE_QUERY_PROPERTY](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ni-winioctl-ioctl_storage_query_property)
+
+### GetStorageDeviceBusType
+
+```freebasic
+function GetStorageDeviceBusType( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (STORAGE_BUS_TYPE, DWORD)
+```
+
+Returns the bus the disk is on, the `BusType` of the [device descriptor](#getstoragedevicedescriptor):
+
+| Value | Bus | Value | Bus |
+| --- | --- | --- | --- |
+| `BusTypeUnknown` (0) | Unknown | `BusTypeSas` (10) | SAS |
+| `BusTypeScsi` (1) | SCSI | `BusTypeSata` (11) | SATA |
+| `BusTypeAtapi` (2) | ATAPI | `BusTypeSd` (12) | SD card |
+| `BusTypeAta` (3) | ATA | `BusTypeMmc` (13) | MMC |
+| `BusType1394` (4) | IEEE 1394 | `BusTypeVirtual` (14) | Virtual |
+| `BusTypeSsa` (5) | SSA | `BusTypeFileBackedVirtual` (15) | A virtual disk backed by a file (VHD) |
+| `BusTypeFibre` (6) | Fibre Channel | `BusTypeSpaces` (16) | Storage Spaces |
+| `BusTypeUsb` (7) | USB | `BusTypeNvme` (17) | NVMe |
+| `BusTypeRAID` (8) | RAID | `BusTypeSCM` (18) | Storage-class memory |
+| `BusTypeiScsi` (9) | iSCSI | `BusTypeUfs` (19) | UFS |
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the bus type and 0, or 0 and the error code.
+
+**Example**
+
+```freebasic
+var (nBus, dwErr) = GetStorageDeviceBusType( "//./PhysicalDrive1" )
+if dwErr = 0 andalso nBus = BusTypeUsb then print "an external USB disk"
+```
+
+Microsoft Learn: [STORAGE_BUS_TYPE](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ne-winioctl-storage_bus_type)
+
 ### GetStorageDeviceDescriptor
 
 ```freebasic
@@ -329,8 +466,482 @@ NVMe disks report no vendor string; their product string names the maker.
 **Example**
 
 ```freebasic
-print GetStorageDeviceDescriptorString( pDesc, pDesc->SerialNumberOffset )
+var (pDesc, dwErr) = GetStorageDeviceDescriptor()
+if dwErr = 0 then
+    print GetStorageDeviceDescriptorString( pDesc, pDesc->SerialNumberOffset )
+    Deallocate( pDesc )
+end if
 ```
+
+### GetStorageAccessBytesPerLogicalSector
+
+```freebasic
+function GetStorageAccessBytesPerLogicalSector( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (DWORD, DWORD)
+```
+
+Returns the size of a logical sector, the unit the disk is addressed in: almost always 512. It is the `BytesPerLogicalSector` of the
+[alignment descriptor](#getstorageaccessalignmentdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the value and 0, or 0 and the error code. A device that does not answer the alignment query,
+as some USB and virtual disks do not, gives an error code.
+
+**Example**
+
+```freebasic
+print GetStorageAccessBytesPerLogicalSector()._1; " bytes a logical sector"
+```
+
+Microsoft Learn: [STORAGE_ACCESS_ALIGNMENT_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_access_alignment_descriptor)
+
+### GetStorageAccessBytesPerPhysicalSector
+
+```freebasic
+function GetStorageAccessBytesPerPhysicalSector( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (DWORD, DWORD)
+```
+
+Returns the size of a physical sector, the unit the disk writes in: 512, or 4096 on an
+"Advanced Format" disk that shows 512-byte logical sectors. Writes that are not whole, aligned
+physical sectors make the disk read, change and write back a full sector. It is the `BytesPerPhysicalSector` of the
+[alignment descriptor](#getstorageaccessalignmentdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the value and 0, or 0 and the error code. A device that does not answer the alignment query,
+as some USB and virtual disks do not, gives an error code.
+
+**Example**
+
+```freebasic
+var (nLogical, e1) = GetStorageAccessBytesPerLogicalSector( "//./PhysicalDrive1" )
+var (nPhysical, e2) = GetStorageAccessBytesPerPhysicalSector( "//./PhysicalDrive1" )
+if e1 = 0 andalso e2 = 0 andalso nPhysical > nLogical then print "512e: align writes to "; nPhysical
+```
+
+Microsoft Learn: [STORAGE_ACCESS_ALIGNMENT_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_access_alignment_descriptor)
+
+### GetStorageAccessBytesOffsetForSectorAlignment
+
+```freebasic
+function GetStorageAccessBytesOffsetForSectorAlignment( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (DWORD, DWORD)
+```
+
+Returns how far into the first physical sector the first logical sector starts, in bytes: 0
+on any disk made in the last decade. It is the `BytesOffsetForSectorAlignment` of the
+[alignment descriptor](#getstorageaccessalignmentdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the value and 0, or 0 and the error code. A device that does not answer the alignment query,
+as some USB and virtual disks do not, gives an error code.
+
+**Example**
+
+```freebasic
+if GetStorageAccessBytesOffsetForSectorAlignment()._1 then print "logical sector 0 is not aligned"
+```
+
+Microsoft Learn: [STORAGE_ACCESS_ALIGNMENT_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_access_alignment_descriptor)
+
+### GetStorageAccessBytesPerCacheLine
+
+```freebasic
+function GetStorageAccessBytesPerCacheLine( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (DWORD, DWORD)
+```
+
+Returns the size of the disk's cache line, in bytes; 0 when the disk does not say. It is the `BytesPerCacheLine` of the
+[alignment descriptor](#getstorageaccessalignmentdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the value and 0, or 0 and the error code. A device that does not answer the alignment query,
+as some USB and virtual disks do not, gives an error code.
+
+**Example**
+
+```freebasic
+print "cache line: "; GetStorageAccessBytesPerCacheLine()._1
+```
+
+Microsoft Learn: [STORAGE_ACCESS_ALIGNMENT_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_access_alignment_descriptor)
+
+### GetStorageAccessBytesOffsetForCacheAlignment
+
+```freebasic
+function GetStorageAccessBytesOffsetForCacheAlignment( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (DWORD, DWORD)
+```
+
+Returns the offset, in bytes, an access must start at to be aligned with the cache. It is the `BytesOffsetForCacheAlignment` of the
+[alignment descriptor](#getstorageaccessalignmentdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the value and 0, or 0 and the error code. A device that does not answer the alignment query,
+as some USB and virtual disks do not, gives an error code.
+
+**Example**
+
+```freebasic
+print "cache offset: "; GetStorageAccessBytesOffsetForCacheAlignment()._1
+```
+
+Microsoft Learn: [STORAGE_ACCESS_ALIGNMENT_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_access_alignment_descriptor)
+
+### GetStorageAccessAlignmentDescriptor
+
+```freebasic
+function GetStorageAccessAlignmentDescriptor( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (PSTORAGE_ACCESS_ALIGNMENT_DESCRIPTOR, DWORD)
+```
+
+Returns the device's `STORAGE_ACCESS_ALIGNMENT_DESCRIPTOR`, which holds the five values the
+functions above return one at a time. Ask for it when you want more than one of them: each of
+those functions opens the device and asks again.
+
+The structure is allocated for you: free it with `Deallocate` when you are done.
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** a pointer to the descriptor and 0, or 0 and the error code.
+
+**Example**
+
+```freebasic
+var (pAlign, dwErr) = GetStorageAccessAlignmentDescriptor( "//./PhysicalDrive1" )
+if dwErr then
+    print GetWinErrMsg( dwErr )
+else
+    print "sectors: "; pAlign->BytesPerLogicalSector; " / "; pAlign->BytesPerPhysicalSector
+    Deallocate( pAlign )
+end if
+```
+
+Microsoft Learn: [STORAGE_ACCESS_ALIGNMENT_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_access_alignment_descriptor)
+
+### GetStorageAdapterBusType
+
+```freebasic
+function GetStorageAdapterBusType( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (STORAGE_BUS_TYPE, DWORD)
+```
+
+Returns the bus of the adapter the disk is attached through, with the values of
+[GetStorageDeviceBusType](#getstoragedevicebustype). For a disk in a USB enclosure the two can
+differ.
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the bus type and 0, or 0 and the error code.
+
+**Example**
+
+```freebasic
+print "adapter bus:"; GetStorageAdapterBusType()._1
+```
+
+Microsoft Learn: [STORAGE_ADAPTER_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_adapter_descriptor)
+
+### GetStorageAdapterBusMajorVersion
+
+```freebasic
+function GetStorageAdapterBusMajorVersion( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (WORD, DWORD)
+```
+
+Returns the major version of the adapter's bus, if it has one: the `BusMajorVersion` of the
+[adapter descriptor](#getstorageadapterdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the version and 0, or 0 and the error code.
+
+**Example**
+
+```freebasic
+print "bus version "; GetStorageAdapterBusMajorVersion()._1; "."; GetStorageAdapterBusMinorVersion()._1
+```
+
+Microsoft Learn: [STORAGE_ADAPTER_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_adapter_descriptor)
+
+### GetStorageAdapterBusMinorVersion
+
+```freebasic
+function GetStorageAdapterBusMinorVersion( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (WORD, DWORD)
+```
+
+Returns the minor version of the adapter's bus, if it has one: the `BusMinorVersion` of the
+[adapter descriptor](#getstorageadapterdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the version and 0, or 0 and the error code.
+
+**Example**
+
+```freebasic
+var (nMinor, dwErr) = GetStorageAdapterBusMinorVersion( "//./PhysicalDrive1" )
+if dwErr = 0 then print "minor version "; nMinor
+```
+
+Microsoft Learn: [STORAGE_ADAPTER_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_adapter_descriptor)
+
+### GetStorageAdapterMaximumTransferLength
+
+```freebasic
+function GetStorageAdapterMaximumTransferLength( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (DWORD, DWORD)
+```
+
+Returns the largest number of bytes the adapter moves in one transfer: the `MaximumTransferLength` of the [adapter descriptor](#getstorageadapterdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the value and 0, or 0 and the error code.
+
+**Example**
+
+```freebasic
+print "max transfer:"; GetStorageAdapterMaximumTransferLength()._1 \ 1024; " KB"
+```
+
+Microsoft Learn: [STORAGE_ADAPTER_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_adapter_descriptor)
+
+### GetStorageAdapterMaximumPhysicalPages
+
+```freebasic
+function GetStorageAdapterMaximumPhysicalPages( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (DWORD, DWORD)
+```
+
+Returns the largest number of separate memory pages one transfer can gather from or scatter to: the `MaximumPhysicalPages` of the [adapter descriptor](#getstorageadapterdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the value and 0, or 0 and the error code.
+
+**Example**
+
+```freebasic
+print "max pages: "; GetStorageAdapterMaximumPhysicalPages()._1
+```
+
+Microsoft Learn: [STORAGE_ADAPTER_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_adapter_descriptor)
+
+### GetStorageAdapterAlignmentMask
+
+```freebasic
+function GetStorageAdapterAlignmentMask( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (DWORD, DWORD)
+```
+
+Returns the alignment a transfer buffer needs: its address `and` the mask must be 0, so 1 asks for
+an even address and 3 for a multiple of 4: the `AlignmentMask` of the [adapter descriptor](#getstorageadapterdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the value and 0, or 0 and the error code.
+
+**Example**
+
+```freebasic
+var (nMask, dwErr) = GetStorageAdapterAlignmentMask()
+dim pBuffer as any ptr = Allocate( 4096 )
+if dwErr = 0 andalso ( cast( uinteger, pBuffer ) and nMask ) then print "buffer not aligned"
+Deallocate( pBuffer )
+```
+
+Microsoft Learn: [STORAGE_ADAPTER_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_adapter_descriptor)
+
+### GetStorageAdapterAdapterUsesPio
+
+```freebasic
+function GetStorageAdapterAdapterUsesPio( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (BOOLEAN, DWORD)
+```
+
+Tells whether the adapter uses programmed I/O (PIO), so that its data buffers must be
+system-space addresses mapped to physical memory: the `AdapterUsesPio` of the [adapter descriptor](#getstorageadapterdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** `true` or `false` and 0, or `false` and the error code.
+
+**Example**
+
+```freebasic
+var (bYes, dwErr) = GetStorageAdapterAdapterUsesPio()
+if dwErr = 0 then print "AdapterUsesPio: "; bYes
+```
+
+Microsoft Learn: [STORAGE_ADAPTER_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_adapter_descriptor)
+
+### GetStorageAdapterAdapterScansDown
+
+```freebasic
+function GetStorageAdapterAdapterScansDown( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (BOOLEAN, DWORD)
+```
+
+Tells whether the adapter scans for BIOS devices from its highest device number down. Only
+legacy miniport drivers set it: the `AdapterScansDown` of the [adapter descriptor](#getstorageadapterdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** `true` or `false` and 0, or `false` and the error code.
+
+**Example**
+
+```freebasic
+var (bYes, dwErr) = GetStorageAdapterAdapterScansDown()
+if dwErr = 0 then print "AdapterScansDown: "; bYes
+```
+
+Microsoft Learn: [STORAGE_ADAPTER_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_adapter_descriptor)
+
+### GetStorageAdapterCommandQueueing
+
+```freebasic
+function GetStorageAdapterCommandQueueing( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (BOOLEAN, DWORD)
+```
+
+Tells whether the adapter supports SCSI tagged queuing or per-unit queues, or their non-SCSI
+equivalent such as NCQ or NVMe queues: the `CommandQueueing` of the [adapter descriptor](#getstorageadapterdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** `true` or `false` and 0, or `false` and the error code.
+
+**Example**
+
+```freebasic
+var (bYes, dwErr) = GetStorageAdapterCommandQueueing()
+if dwErr = 0 then print "CommandQueueing: "; bYes
+```
+
+Microsoft Learn: [STORAGE_ADAPTER_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_adapter_descriptor)
+
+### GetStorageAdapterAcceleratedTransfer
+
+```freebasic
+function GetStorageAdapterAcceleratedTransfer( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (BOOLEAN, DWORD)
+```
+
+Tells whether the adapter supports synchronous transfers to speed up I/O: the `AcceleratedTransfer` of the [adapter descriptor](#getstorageadapterdescriptor).
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** `true` or `false` and 0, or `false` and the error code.
+
+**Example**
+
+```freebasic
+var (bYes, dwErr) = GetStorageAdapterAcceleratedTransfer()
+if dwErr = 0 then print "AcceleratedTransfer: "; bYes
+```
+
+Microsoft Learn: [STORAGE_ADAPTER_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_adapter_descriptor)
+
+### GetStorageAdapterSrbType
+
+```freebasic
+function GetStorageAdapterSrbType( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (BYTE, DWORD)
+```
+
+Returns the kind of request block the adapter's driver takes: the `SrbType` of the
+[adapter descriptor](#getstorageadapterdescriptor).
+
+| Value | Means |
+| --- | --- |
+| 0 | `SRB_TYPE_SCSI_REQUEST_BLOCK`: SCSI request blocks. |
+| 1 | `SRB_TYPE_STORAGE_REQUEST_BLOCK`: extended request blocks. |
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** the type and 0, or **−1** (not 0, which is a type) and the error code.
+
+**Example**
+
+```freebasic
+var (nSrb, dwErr) = GetStorageAdapterSrbType()
+if dwErr = 0 then print iif( nSrb = 1, "extended SRBs", "SCSI SRBs" )
+```
+
+Microsoft Learn: [STORAGE_ADAPTER_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_adapter_descriptor)
+
+### GetStorageAdapterDescriptor
+
+```freebasic
+function GetStorageAdapterDescriptor( byref wszPath as wstring = "//./PhysicalDrive0" ) _
+    as (PSTORAGE_ADAPTER_DESCRIPTOR, DWORD)
+```
+
+Returns the `STORAGE_ADAPTER_DESCRIPTOR` of the adapter the disk is attached through, which
+holds the values the `GetStorageAdapter…` functions above return one at a time. Ask for it
+when you want more than one of them.
+
+The structure is allocated for you: free it with `Deallocate` when you are done.
+
+| Parameter | Meaning |
+| --- | --- |
+| `wszPath` | The device path. |
+
+**Returns** a pointer to the descriptor and 0, or 0 and the error code.
+
+**Example**
+
+```freebasic
+var (pAdapter, dwErr) = GetStorageAdapterDescriptor( "//./PhysicalDrive0" )
+if dwErr = 0 then
+    print "bus "; pAdapter->BusType; ", up to "; pAdapter->MaximumTransferLength; " bytes a transfer"
+    Deallocate( pAdapter )
+end if
+```
+
+Microsoft Learn: [STORAGE_ADAPTER_DESCRIPTOR](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-storage_adapter_descriptor)
 
 ### GetVolumeDiskNumber
 

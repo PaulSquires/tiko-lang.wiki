@@ -233,5 +233,5 @@ Start with the [sys/win/dmi overview](SysWin-Dmi).
 | Page | What it does |
 | --- | --- |
 | [CBiosTable](CBiosTable) | Loads the SMBIOS firmware tables and reads the strings and numbers of one structure. |
-| [Firmware functions](SysWin-Dmi-Firmware) | Returns the BIOS vendor, version, date and ROM size and the system UUID. |
-| [Disk functions](SysWin-Dmi-Disks) | Returns a disk's size, geometry, model and serial number, and the disk a volume is on. |
+| [Firmware functions](SysWin-Dmi-Firmware) | Returns the BIOS, system, board, chassis, processor and memory fields of the firmware. |
+| [Disk functions](SysWin-Dmi-Disks) | Returns a disk's size, geometry, model, serial number, alignment and adapter. |

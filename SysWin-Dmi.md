@@ -15,10 +15,11 @@ The module has three parts:
 
 - **[CBiosTable](CBiosTable)**, a class that loads the SMBIOS tables, finds the structure of
   one type and reads its strings and numbers by offset.
-- **[Firmware functions](SysWin-Dmi-Firmware)**: the BIOS vendor, version, release date and ROM
-  size, the system UUID, and the structures that describe the tables.
-- **[Disk functions](SysWin-Dmi-Disks)**: a disk's size, geometry, media type, model and serial
-  number, and the disk a volume such as `C:` is on.
+- **[Firmware functions](SysWin-Dmi-Firmware)**: one field each of the BIOS, the system, the
+  motherboard, the chassis, the first processor and the first memory slot, and the structures that
+  describe the tables.
+- **[Disk functions](SysWin-Dmi-Disks)**: a disk's size, geometry, media type, model, serial
+  number, sector alignment and adapter, and the disk a volume such as `C:` is on.
 
 **Errors.** The firmware functions return an empty string or 0 when the firmware does not
 supply a value. The disk functions return a tuple, the value and a Windows error code that is 0
@@ -50,9 +51,9 @@ using win, dmi
 
 function main() as long
     print "BIOS:   "; GetBiosVendor(); " "; GetBiosVersion(); ", "; GetBiosReleaseDate()
-    print "System: "; CBiosTable( 1 ).GetString( &h04 ); " "; CBiosTable( 1 ).GetString( &h05 )
-    print "Board:  "; CBiosTable( 2 ).GetString( &h04 ); " "; CBiosTable( 2 ).GetString( &h05 )
-    print "CPU:    "; trim( CBiosTable( 4 ).GetString( &h10 ) )
+    print "System: "; GetSystemManufacturer(); " "; GetSystemProductName()
+    print "Board:  "; GetBaseBoardManufacturer(); " "; GetBaseBoardProduct()
+    print "CPU:    "; trim( GetProcessorVersion() ); ","; GetProcessorCoreCount() and &hFF; " cores"
     print "UUID:   "; GetSystemUUID()
 
     var (nSize, dwErr) = GetDiskSize( "//./PhysicalDrive0" )
@@ -74,7 +75,7 @@ On one desktop it prints (its serial number and UUID replaced here):
 BIOS:   American Megatrends Inc. 2214, 01/02/2024
 System: ASUS System Product Name
 Board:  ASUSTeK COMPUTER INC. ROG STRIX B650-A GAMING WIFI
-CPU:    AMD Ryzen 9 7950X3D 16-Core Processor
+CPU:    AMD Ryzen 9 7950X3D 16-Core Processor, 16 cores
 UUID:   12345678-9ABC-DEF0-0123-456789ABCDEF
 Disk 0: 2048 GB, serial 1234567890123
 C: is on PhysicalDrive 1
@@ -88,8 +89,8 @@ a board maker left in. A virtual machine reports the hypervisor's values.
 | Page | What it does |
 | --- | --- |
 | [CBiosTable](CBiosTable) | Loads the SMBIOS firmware tables and reads the strings and numbers of one structure. |
-| [Firmware functions](SysWin-Dmi-Firmware) | Returns the BIOS vendor, version, date and ROM size and the system UUID. |
-| [Disk functions](SysWin-Dmi-Disks) | Returns a disk's size, geometry, model and serial number, and the disk a volume is on. |
+| [Firmware functions](SysWin-Dmi-Firmware) | Returns the BIOS, system, board, chassis, processor and memory fields of the firmware. |
+| [Disk functions](SysWin-Dmi-Disks) | Returns a disk's size, geometry, model, serial number, alignment and adapter. |
 
 ## See also
 
