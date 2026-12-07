@@ -4,9 +4,6 @@
 
 Names the web colours twice: as `RGB_*` values for GDI and as `ARGB_*` values for GDI+.
 
-The two sets name the same web colours, `RGB_STEELBLUE` and `ARGB_SteelBlue`, but pack them
-differently, and the two must not be mixed:
-
 | | `RGB_*` | `ARGB_*` |
 | --- | --- | --- |
 | Type | `COLORREF` | an `ARGB` (`ulong`) |
@@ -14,7 +11,7 @@ differently, and the two must not be mixed:
 | Red | `&h0000FF` | `&hFFFF0000` |
 | Used by | GDI: `SetTextColor`, `CreateSolidBrush`, `SetBkColor`, the controls' colour messages | GDI+, and the pixels of a 32-bit DIB section |
 
-Every `ARGB_*` colour is opaque (alpha `&hFF`) except `ARGB_Transparent_`, which is white with
+Every `ARGB_*` colour is opaque (alpha `&hFF`) except `ARGB_Transparent`, which is white with
 alpha 0.
 
 To build a colour from its parts, `BGR( r, g, b )` makes a `COLORREF` (`BGR( 255, 0, 0 )` is
@@ -179,7 +176,7 @@ Microsoft Learn: [COLORREF](https://learn.microsoft.com/en-us/windows/win32/gdi/
 | `RGB_OLIVE` | `&h008080` | 128, 128, 0 | Green |
 | `RGB_DARKOLIVEGREEN` | `&h2F6B55` | 85, 107, 47 | Green |
 | `RGB_MEDIUMAQUAMARINE` | `&hAACD66` | 102, 205, 170 | Green |
-| `RGB_DARKSEAGREEN` | `&h8FBC8F` | 143, 188, 143 | Green |
+| `RGB_DARKSEAGREEN` | `&h8FBC8F` | 143, 188, 143| Green |
 | `RGB_LIGHTSEAGREEN` | `&hAAB220` | 32, 178, 170 | Green |
 | `RGB_DARKCYAN` | `&h8B8B00` | 0, 139, 139 | Green |
 | `RGB_TEAL` | `&h808000` | 0, 128, 128 | Green |
@@ -253,9 +250,7 @@ Microsoft Learn: [COLORREF](https://learn.microsoft.com/en-us/windows/win32/gdi/
 
 ### ARGB colours
 
-GDI+ colours, `&hAARRGGBB`, with the GDI+ names. `ARGB_Tan_` and `ARGB_Transparent_` end in an
-underscore. `ARGB_DarkSeaGreen` is 143, 188, 139, as GDI+ defines it, while
-`RGB_DARKSEAGREEN` is 143, 188, 143.
+GDI+ colours, `&hAARRGGBB`, with the GDI+ names.
 
 **Example**
 
@@ -397,11 +392,11 @@ Microsoft Learn: [Color (GDI+)](https://learn.microsoft.com/en-us/windows/win32/
 | `ARGB_Snow` | `&hFFFFFAFA` | 255, 250, 250 |
 | `ARGB_SpringGreen` | `&hFF00FF7F` | 0, 255, 127 |
 | `ARGB_SteelBlue` | `&hFF4682B4` | 70, 130, 180 |
-| `ARGB_Tan_` | `&hFFD2B48C` | 210, 180, 140 |
+| `ARGB_Tan` | `&hFFD2B48C` | 210, 180, 140 |
 | `ARGB_Teal` | `&hFF008080` | 0, 128, 128 |
 | `ARGB_Thistle` | `&hFFD8BFD8` | 216, 191, 216 |
 | `ARGB_Tomato` | `&hFFFF6347` | 255, 99, 71 |
-| `ARGB_Transparent_` | `&h00FFFFFF` | 255, 255, 255 (alpha 0) |
+| `ARGB_Transparent` | `&h00FFFFFF` | 255, 255, 255 (alpha 0) |
 | `ARGB_Turquoise` | `&hFF40E0D0` | 64, 224, 208 |
 | `ARGB_Violet` | `&hFFEE82EE` | 238, 130, 238 |
 | `ARGB_Wheat` | `&hFFF5DEB3` | 245, 222, 179 |
