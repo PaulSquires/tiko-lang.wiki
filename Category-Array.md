@@ -61,6 +61,7 @@ Data( ) as T ptr                          O(1)   raw storage, unchecked
 SetCount( byval n as int32 )              O(n)   n is 0 to Capacity( )
 
 Push( byval v as T )                      amortised O(1)
+Emplace( ) byref as T                     amortised O(1) a default last element, by reference
 Pop( ) as T                               O(1)   removes and returns the last
 Insert( byval i as int32, byval v as T )   O(n)
 Remove( byval i as int32 )                 O(n)   preserves order
@@ -155,17 +156,15 @@ recs.Push( r )               '' copies r, which stays usable
 
 `move( )` works on a var-length `string` too: `names.Push( move( s ) )` hands `s`'s buffer to the array and leaves `s` as `""`.
 
-To build an element where it sits, with no value made elsewhere and moved in, reserve the room, take the next slot in with [SetCount](Modern-Array-SetCount), and fill it through `[ ]`:
+To build an element where it sits, with no value made elsewhere and moved in, take a new default one with [Emplace](Modern-Array-Emplace) and fill it through the reference it returns. The reference is valid until the array next grows:
 
 ```freebasic
-recs.Reserve( n )
-recs.SetCount( recs.Count + 1 )
-with recs[ recs.Count - 1 ]
+with recs.Emplace( )
     .name = "built in place"
 end with
 ```
 
-To fill slots from C or from a loop that skips the index check, write them through [Data](Modern-Array-Data) and then commit them with `SetCount`.
+To fill slots from C or from a loop that skips the index check, write them through [Data](Modern-Array-Data) and then commit them with [SetCount](Modern-Array-SetCount).
 
 Containers of containers work: Array( of Array( of long ) ) copies correctly, because the inner array's copy constructor does the right thing.
 
@@ -218,6 +217,7 @@ Every entry, grouped by task. [Collections](Functions-Collections) lists them be
 | Function | What it does | From |
 |---|---|---|
 | [Array.Push](Modern-Array-Push) | Adds a value at the end, growing the array as needed. | `std/containers` |
+| [Array.Emplace](Modern-Array-Emplace) | Adds a default element at the end and returns a reference to fill it in place. | `std/containers` |
 | [Array.Pop](Modern-Array-Pop) | Removes and returns the last element, or a default value if the array is empty. | `std/containers` |
 | [Array.Insert](Modern-Array-Insert) | Inserts a value at a position, moving the later elements up one place. | `std/containers` |
 | [Array.Remove](Modern-Array-Remove) | Removes the element at a position, keeping the rest in order. | `std/containers` |

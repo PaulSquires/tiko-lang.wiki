@@ -31,6 +31,7 @@ Jump to: [Choose a container](#choose-a-container) · [Array: add and remove](#a
 | Function | What it does | From |
 |---|---|---|
 | [Array.Push](Modern-Array-Push) | Adds a value at the end, growing the array as needed. | `std/containers` |
+| [Array.Emplace](Modern-Array-Emplace) | Adds a default element at the end and returns a reference to fill it in place. | `std/containers` |
 | [Array.Pop](Modern-Array-Pop) | Removes and returns the last element, or a default value if the array is empty. | `std/containers` |
 | [Array.Insert](Modern-Array-Insert) | Inserts a value at a position, moving the later elements up one place. | `std/containers` |
 | [Array.Remove](Modern-Array-Remove) | Removes the element at a position, keeping the rest in order. | `std/containers` |

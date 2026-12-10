@@ -546,6 +546,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Else](Else) | Control flow statement for conditional branching. | [Control Flow Statements](Category-Control-Flow-Statements) |
 | [ElseIf](Elseif) | Control flow statement for conditional branching. | [Control Flow Statements](Category-Control-Flow-Statements) |
 | [Emit](Modern-Log-Emit) | Sends a finished record straight to every attached sink. | [Logging](Category-Logging) |
+| [Emplace](Modern-Array-Emplace) | Adds a default element at the end and returns a reference to fill it in place. | [Array](Category-Array) |
 | [Enabled](Modern-Log-Enabled) | Returns true if a record at a level would be emitted, to skip building costly messages. | [Logging](Category-Logging) |
 | [Encoding](Encoding) | Sets the Unicode encoding of a text file in Open; a file read this way needs a BOM. | [File I/O Functions](Category-File-I-O-Functions) |
 | [End (Block)](End-Block) | Indicates the end of a compound statement block. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
