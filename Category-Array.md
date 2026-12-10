@@ -57,6 +57,8 @@ IsEmpty( ) as boolean                     O(1)   const
 a[ i ]                                    O(1)   byref, and an lvalue
 At( i ) byref as T                        O(1)   byref; see the note below
 Item( i ) byref as const T                O(1)   const: element i of a const Array
+Data( ) as T ptr                          O(1)   raw storage, unchecked
+SetCount( byval n as int32 )              O(n)   n is 0 to Capacity( )
 
 Push( byval v as T )                      amortised O(1)
 Pop( ) as T                               O(1)   removes and returns the last
@@ -152,6 +154,18 @@ recs.Push( r )               '' copies r, which stays usable
 ```
 
 `move( )` works on a TYPE, so a string inside one moves with it; a bare `string` cannot be moved into an `Array( of string )` without a copy.
+
+To build an element where it sits, with no value made elsewhere and moved in, reserve the room, take the next slot in with [SetCount](Modern-Array-SetCount), and fill it through `[ ]`:
+
+```freebasic
+recs.Reserve( n )
+recs.SetCount( recs.Count + 1 )
+with recs[ recs.Count - 1 ]
+    .name = "built in place"
+end with
+```
+
+To fill slots from C or from a loop that skips the index check, write them through [Data](Modern-Array-Data) and then commit them with `SetCount`.
 
 Containers of containers work: Array( of Array( of long ) ) copies correctly, because the inner array's copy constructor does the right thing.
 
@@ -250,6 +264,8 @@ Every entry, grouped by task. [Collections](Functions-Collections) lists them be
 | [Array.Capacity](Modern-Array-Capacity) | Returns how many elements fit before the array has to grow. | `std/containers` |
 | [Array.Reserve](Modern-Array-Reserve) | Makes room for at least n elements without adding any; it never shrinks. | `std/containers` |
 | [Array.Shrink](Modern-Array-Shrink) | Releases unused room, cutting the capacity down to the count. | `std/containers` |
+| [Array.SetCount](Modern-Array-SetCount) | Sets the count to n, taking in reserved slots or releasing elements past n. | `std/containers` |
+| [Array.Data](Modern-Array-Data) | Returns a pointer to the first storage slot, or a null pointer when nothing is reserved. | `std/containers` |
 
 <!-- finder:end -->
 

@@ -48,8 +48,8 @@ Array is faster for everything else -- contiguous storage, no per-element alloca
 Count( ) as int32                               O(1)
 IsEmpty( ) as boolean                           O(1)
 
-PushFront( byref v as T )                       O(1)
-PushBack( byref v as T )                        O(1)
+PushFront( byval v as T )                       O(1)
+PushBack( byval v as T )                        O(1)
 PopFront( ) as T                                O(1)  removes and returns
 PopBack( ) as T                                 O(1)  removes and returns
 Front( ) byref as T                             O(1)

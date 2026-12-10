@@ -299,6 +299,8 @@ Jump to: [Choose a container](#choose-a-container) · [Array: add and remove](#a
 | [Array.Capacity](Modern-Array-Capacity) | Returns how many elements fit before the array has to grow. | `std/containers` |
 | [Array.Reserve](Modern-Array-Reserve) | Makes room for at least n elements without adding any; it never shrinks. | `std/containers` |
 | [Array.Shrink](Modern-Array-Shrink) | Releases unused room, cutting the capacity down to the count. | `std/containers` |
+| [Array.SetCount](Modern-Array-SetCount) | Sets the count to n, taking in reserved slots or releasing elements past n. | `std/containers` |
+| [Array.Data](Modern-Array-Data) | Returns a pointer to the first storage slot, or a null pointer when nothing is reserved. | `std/containers` |
 | [Map.Capacity](Modern-Map-Capacity) | Returns the number of slots in the table, always a power of two. | `std/containers` |
 | [Map.Reserve](Modern-Map-Reserve) | Makes room for n entries, so filling the map does not have to regrow it. | `std/containers` |
 | [Set.Capacity](Modern-Set-Capacity) | Returns the number of slots in the table, always a power of two. | `std/containers` |

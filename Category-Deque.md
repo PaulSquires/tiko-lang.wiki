@@ -40,8 +40,8 @@ Every end operation is O(1) amortised, and indexing is O(1). The elements live i
 ## Members
 
 ```freebasic
-PushBack( byref v as T )                        O(1) amortised
-PushFront( byref v as T )                       O(1) amortised
+PushBack( byval v as T )                        O(1) amortised
+PushFront( byval v as T )                       O(1) amortised
 PopBack( ) as T                                 O(1)
 PopFront( ) as T                                O(1)
 TryPopBack( byref v as T ) as boolean           O(1)

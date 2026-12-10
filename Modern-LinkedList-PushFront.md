@@ -7,12 +7,13 @@ Adds a value at the front of the list.
 ## Syntax
 
 ```freebasic
-PushFront( byref v as T )
+PushFront( byval v as T )
 ```
 
 ## Notes
 
 - O(1)
+- `v` is taken by value and moved into the new node, so `PushFront( move( x ) )` and a temporary copy nothing; `PushFront( x )` copies `x`, which stays usable. See [Move Semantics](Category-Move-Semantics).
 
 ## Examples
 

@@ -102,7 +102,9 @@ and a container that grows by reallocating -- `containers.Array` -- cannot hold 
 `Array.Push` / `Insert`, `Deque.PushBack` / `PushFront`, `LinkedList.PushBack` /
 `PushFront`, `Map.Put` / `Add` and `Channel.Send` take their value **by value** and move it
 into place. Passing a temporary or `move( x )` copies nothing; passing a variable copies it
-exactly once, as before. `Channel.Receive` moves the value out of the buffer.
+exactly once, as before. `Channel.Receive` moves the value out of the buffer. To build an
+element in place instead, see [Ownership AND Copying](Category-Array#ownership-and-copying) on
+the Array page.
 
 ## Next To fbc
 

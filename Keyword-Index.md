@@ -390,6 +390,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [#define](Define) | Preprocessor directive to define a macro. | [Preprocessor](Category-Preprocessor) |
 | [$Dynamic](Dynamic) | Metacommand to change the way arrays are allocated. | [Array Functions](Category-Array-Functions) |
 | [Data](Data) | Statement to store data at compile time. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
+| [Data](Modern-Array-Data) | Returns a pointer to the first storage slot, or a null pointer when nothing is reserved. | [Array](Category-Array) |
 | [Date](Date) | Returns today's date as text in the form mm-dd-yyyy. | [Date and Time Functions](Category-Date-and-Time-Functions) |
 | [Date and Time Functions](Date-and-Time-Functions) | Procedures that work with dates and time. | [Date and Time Functions](Category-Date-and-Time-Functions) |
 | [DateAdd](Dateadd) | Returns a date serial moved by a number of years, months, days, hours or other units. | [Date and Time Functions](Category-Date-and-Time-Functions) |
@@ -1374,6 +1375,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Set](Category-Set) |  | [Set](Category-Set) |
 | [Set](Modern-Set-Set) | Holds each value at most once, in no particular order. | [Set](Category-Set) |
 | [SetCurrentDir](Modern-Fs-FileInfo-SetCurrentDir) | Changes the program's current folder, for every thread at once. | [Filesystem](Category-Filesystem) |
+| [SetCount](Modern-Array-SetCount) | Sets the count to n, taking in reserved slots or releasing elements past n. | [Array](Category-Array) |
 | [SetDate](Setdate) | Sets the system date from text like mm-dd-yyyy; needs admin rights, 0 means success. | [Date and Time Functions](Category-Date-and-Time-Functions) |
 | [SetEnviron](Setenviron) | Sets an environment variable from "NAME=value" text; returns 0 on success. | [Operating System Functions](Category-Operating-System-Functions) |
 | [SetHidden](Modern-Fs-SetHidden) | Sets or clears a file's hidden flag on Windows; fails as unsupported on Linux and macOS. | [Filesystem](Category-Filesystem) |

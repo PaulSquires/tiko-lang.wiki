@@ -7,12 +7,13 @@ Adds a value at the back of the list.
 ## Syntax
 
 ```freebasic
-PushBack( byref v as T )
+PushBack( byval v as T )
 ```
 
 ## Notes
 
 - O(1)
+- `v` is taken by value and moved into the new node, so `PushBack( move( x ) )` and a temporary copy nothing; `PushBack( x )` copies `x`, which stays usable. See [Move Semantics](Category-Move-Semantics).
 
 ## Examples
 
