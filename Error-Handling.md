@@ -134,6 +134,8 @@ See Runtime Error Codes for a listing of runtime error numbers and their associa
 
  No user error code range is defined. If [`Error`](Error) is used to set an error code it is wise to use high values to avoid collisions with the list of built-in error codes. (This built-in list may be expanded later.)
 
+ tiko adds one code to the list: **20**, *integer overflow*, raised by programs built with [`-eoverflow`](Compiler-Option-Eoverflow). With [`-etrace`](Compiler-Option-Etrace), an error no handler takes is followed by the chain of procedure calls that led to it. With [`-fcleanup-on-error`](Compiler-Option-Fcleanup-On-Error), the destructors and `defer`s of the procedures an error leaves run before its handler, or before the abort. New code reports failures with [Result and `?`](Category-Error-Propagation) instead.
+
 'On \[Local\] Error Goto' statement use
 
 *'On \[Local\] Error Goto label'* causes a program jump to a specified label as soon as an error occurs. Such errors can be triggered by built-in statements such as *'Open'*, *'Get'*, *'Put'*, or when the [`Error`](Error) statement is used.
@@ -312,6 +314,10 @@ End
 See also
 
 - [Error Handling Functions](Error-Handling-Functions)
+- [Compiler Option: -eoverflow](Compiler-Option-Eoverflow)
+- [Compiler Option: -etrace](Compiler-Option-Etrace)
+- [Compiler Option: -fcleanup-on-error](Compiler-Option-Fcleanup-On-Error)
+- [Error Propagation](Category-Error-Propagation)
 
 ---
 

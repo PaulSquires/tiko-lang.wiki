@@ -42,7 +42,14 @@ dim f as Fn = function[ byval bias ]( byval x as int32 ) as int32 ...
 
 It reaches an API through a GENERIC parameter instead. That is what containers.ForEach is for, and why it takes 'of F' rather than a procedure pointer.
 
-BOTH kinds are called the same way: 'f( 3 )'.
+Or it converts to a [DELEGATE](Category-Delegates), the third kind: a callable value with a signature, like a procptr, that carries the closure with it. A delegate can be returned, stored in a field or an array, and passed to a plain parameter; converting a capturing lambda to one moves its closure to the heap.
+
+```freebasic
+dim f as delegate function( byval x as int32 ) as int32 = _
+    function[ byval bias ]( byval x as int32 ) as int32 : return x + bias : end function
+```
+
+ALL of them are called the same way: 'f( 3 )'.
 
 ## Grammar
 
@@ -119,6 +126,8 @@ end function
 
 A closure holding a BYREF capture must not outlive the frame that owns the captured variable. BYVAL capture is always safe. The explicit capture list is what makes the question visible; it does not answer it.
 
+The one case that IS diagnosed is a lambda converted to a [delegate](Category-Delegates), which exists to be stored: a byref capture of a procedure's variable there is warning TKO1311.
+
 The closure TYPE is hoisted to module level, so it outlives the scope that named it.
 
 ## Anything Can Be Captured
@@ -160,6 +169,7 @@ tiko reports, one case per file:
 | a capture with no explicit BYVAL or BYREF | `TKO0413: every lambda capture needs an explicit 'byval' or 'byref'` |
 | a captured variable that is not declared | no diagnostic from the front end; the build then fails in clang on the IR tiko emitted (`TKO0113: clang failed`) |
 | a capturing lambda converted to a procedure pointer | `TKO0738: no conversion between these two types` |
+| a capturing lambda converted to a delegate, capturing a procedure's variable byref | warning `TKO1311` |
 | a malformed lambda header (source ends inside it) | `TKO0401: expected ')'` |
 | an unterminated lambda body (source ends inside it) | `TKO0405: expected 'end SUB'` |
 

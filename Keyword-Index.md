@@ -236,6 +236,9 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Compiler Option: -mt](Compiler-Option-Mt) | Link with thread-safe runtime library. | Using the FreeBASIC compiler |
 | [Compiler Option: -nocopylibs](Compiler-Option-Nocopylibs) |  | Using the tiko compiler |
 | [Compiler Option: -fsanitize](Compiler-Option-Fsanitize) |  | Using the tiko compiler |
+| [Compiler Option: -eoverflow](Compiler-Option-Eoverflow) | Stop on signed integer overflow. | Using the tiko compiler |
+| [Compiler Option: -etrace](Compiler-Option-Etrace) | Print the call chain under a runtime error. | Using the tiko compiler |
+| [Compiler Option: -fcleanup-on-error](Compiler-Option-Fcleanup-On-Error) | Run destructors and defers on the way to a runtime error's handler. | Using the tiko compiler |
 | [Compiler Option: -nodeflibs](Compiler-Option-Nodeflibs) | Do not include the default libraries. | Using the FreeBASIC compiler |
 | [Compiler Option: -noerrline](Compiler-Option-Noerrline) | Do not show source line where error occurred. | Using the FreeBASIC compiler |
 | [Compiler Option: -nolib](Compiler-Option-Nolib) | Do not include specific library(s). | Using the FreeBASIC compiler |
@@ -1456,6 +1459,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Stopwatch.Stop_](Modern-Chrono-Stopwatch-Stop) | Stops the stopwatch, freezing the elapsed time until it starts again. | [Date and Time (Chrono)](Category-Date-and-Time-Chrono) |
 | [Stopwatch.Stopwatch](Modern-Chrono-Stopwatch-Stopwatch) | Creates a stopped stopwatch on the monotonic clock, which never jumps. | [Date and Time (Chrono)](Category-Date-and-Time-Chrono) |
 | [Str](Str) | Returns a number or boolean as text. | [Converting Data Types](Category-Converting-Data-Types) |
+| [Strict Files](Category-Strict) | `#strict`: the file's conversions must be written, its overrides say `override`, and its procedures are checked in every build. | [Strict Files](Category-Strict) |
 | [Strig](Strig) | Reads button state from attached gaming devices. | [User Input Functions (Graphics Library)](Category-User-Input-Functions-Graphics-Library) |
 | [String](String) | Standard data type: 8 bit character string. | [Operators](Category-Operators) |
 | [String (Function)](String-Function) | Returns a string of n copies of one character. | [String Functions](Category-String-Functions) |

@@ -36,7 +36,7 @@ It catches:
 | Using the address of a procedure's local after it returns | `stack-use-after-return` |
 | A local array or `type` indexed past its end through a pointer | `stack-buffer-overflow` |
 
-Build with `-g` as well, or the report names procedures and not lines. `tiko build --profile asan` does both: the built-in `asan` profile is `-g -exx -O1 -fsanitize=address`, written to `out/asan/`.
+Build with `-g` as well, or the report names procedures and not lines. `tiko build --profile asan` does both: the built-in `asan` profile is `-g -exx -O1 -fsanitize=address -eoverflow -etrace`, written to `out/asan/`.
 
 The program exits 1 after a report on Windows and Linux; macOS aborts it (exit 134). It runs more slowly and uses more memory than a plain build, so this is a debugging build, not a release one.
 

@@ -143,5 +143,7 @@ An instantiation of a generic type is named by an internal number rather than by
 
 - [Compiler Option: -g](Compiler-Option-G)
 - [Compiler Option: -fsanitize](Compiler-Option-Fsanitize): memory errors a debugger does not show
+- [Compiler Option: -etrace](Compiler-Option-Etrace): the calls that led to a runtime error, without a debugger
+- [Compiler Option: -eoverflow](Compiler-Option-Eoverflow): signed integer overflow stops the program
 - [Compiler Error Messages](Compiler-Error-Messages)
 - [`Assert`](Assert)

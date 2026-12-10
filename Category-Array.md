@@ -58,9 +58,9 @@ a[ i ]                                    O(1)   byref, and an lvalue
 At( i ) byref as T                        O(1)   byref; see the note below
 Item( i ) byref as const T                O(1)   const: element i of a const Array
 
-Push( byref v as T )                      amortised O(1)
+Push( byval v as T )                      amortised O(1)
 Pop( ) as T                               O(1)   removes and returns the last
-Insert( byval i as int32, byref v as T )   O(n)
+Insert( byval i as int32, byval v as T )   O(n)
 Remove( byval i as int32 )                 O(n)   preserves order
 RemoveSwap( byval i as int32 )             O(1)   does NOT preserve order
 Clear( )                                  O(n)   drops elements, KEEPS capacity
@@ -144,6 +144,14 @@ Sorting is in its own file, with a comparer, a stable form and a LinkedList form
 The array owns its storage and cleans it up in its destructor.
 
 COPY AND ASSIGNMENT ARE DEEP. 'dim b = a' copies every element, invoking T's copy constructor; assignment destroys the old contents and deep-copies. That is the only rule consistent with tiko's value semantics for UDTs, and it is expensive. A [move](Category-Move-Semantics) is not: an array returned from a function, or handed on with `move( a )`, keeps its storage. `Push` and `Insert` take their value by value and move it in, so a temporary or `move( x )` costs no copy. Pass an array BYREF when the callee only reads it.
+
+```freebasic
+recs.Push( MakeRec( ) )      '' a temporary is handed over, never copied
+recs.Push( move( r ) )       '' no copy; r is left empty
+recs.Push( r )               '' copies r, which stays usable
+```
+
+`move( )` works on a TYPE, so a string inside one moves with it; a bare `string` cannot be moved into an `Array( of string )` without a copy.
 
 Containers of containers work: Array( of Array( of long ) ) copies correctly, because the inner array's copy constructor does the right thing.
 

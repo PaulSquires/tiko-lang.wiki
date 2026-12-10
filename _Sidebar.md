@@ -28,6 +28,7 @@
 - [Defer](Category-Defer)
 - [Move Semantics](Category-Move-Semantics)
 - [Match](Category-Match)
+- [Sum Types](Category-Sum-Types)
 - [Lambdas](Category-Lambdas)
 - [Block Strings](Category-Block-Strings)
 - [String Interpolation](Category-String-Interpolation)

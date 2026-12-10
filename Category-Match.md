@@ -48,6 +48,7 @@ parts of the value it matched.
 | `any` | anything | — |
 | `( p1, p2 )` | a tuple, element by element | what the elements bind |
 | `Name( p1, p2 )` | a UDT of type `Name`, field by field in declaration order | what the fields bind |
+| `Variant( p1, p2 )` | a [sum type](Category-Sum-Types) holding that variant, field by field | what the fields bind |
 | `x as Circle` | a `Shape ptr` that is not null and points at a `Circle` | `x`, a `Circle ptr` |
 | `any as Circle` | the same, binding nothing | — |
 | `starts "pre" rest` | a string that begins with `"pre"` | `rest`, the remainder |
@@ -107,6 +108,8 @@ error TKO1250: 'match' is not exhaustive: any other value is not handled
 - **a named enum**: its members' **values** (two members with one value are one case). An anonymous enum
   needs `else`.
 - **a tuple or UDT**: every combination of its elements' or fields' cases.
+- **a [sum type](Category-Sum-Types)**: every variant, each with every combination of its fields'
+  cases.
 - **everything else** — integers, floats, strings, pointers, type patterns: only `else`, `any` or a
   binding covers it.
 
@@ -155,6 +158,7 @@ before any `end match`.
 | TKO1255 | `starts` over something that is not a string |
 | TKO1256 | a binding in a `match` used as a value that hides a constant (warning) |
 | TKO1257 | a tuple pattern over something that is not a tuple |
+| TKO1321–1323 | sum types: no such variant, the wrong number of fields, a bare variant name that would bind |
 
 ## Known Limits
 
@@ -162,13 +166,15 @@ before any `end match`.
   (`'mid' takes a string` beside TKO1255, for instance).
 - No `match` expression in an `elseif` condition or a `case` value.
 - No `exit match`.
-- Sum types, which `match` will take apart when they exist, are a separate step.
+- A variant without fields inside a tuple or variant pattern is written `Empty( )`: a bare name there
+  binds (TKO1323). See [Sum Types](Category-Sum-Types).
 
 ## Implementation
 
 `src/parser/match.tiko` rewrites a `match` in the token buffer, before the parser reads it, into
 `scope`, `var`, `if` and `iif` — as `property` get/set blocks are rewritten. A UDT's *k*th field is
-reached through `__tko_pos<k>`, which Check's member lookup answers. What needs types is left as a
+reached through `__tko_pos<k>`, which Check's member lookup answers; a sum's variant is tested with
+`__tko_is_<variant>` and its fields reached with `__tko_pos<k>_<variant>`, members the sum declares. What needs types is left as a
 record on the AST arena and judged by `src/symbols/semmatch.tiko`.
 
 ## Tests

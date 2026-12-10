@@ -66,7 +66,7 @@ tiko test [<dirs> | <x_test.tiko>...] [--profile <p>] [--timeout <s>] [--filter 
 | *(no words)* | the project: the `tiko.toml`'s directory, else the current one |
 | `<dir>` | the tests under that directory |
 | `<x_test.tiko>` | that test file |
-| `--profile <p>` | `debug` unless given: `-g -exx -O0`, so a null or out-of-bounds access in a test is a runtime error with its line |
+| `--profile <p>` | `debug` unless given: `-g -exx -O0 -eoverflow -etrace`, so a null or out-of-bounds access or a signed overflow in a test is a runtime error with its line and the calls that led to it |
 | `--timeout <s>` | how long one test may run; 120 seconds unless given, `0` for no limit |
 | `--filter <text>` | only the tests whose names hold the text, in any case; may be repeated |
 | `--no-run` | build the test program only |

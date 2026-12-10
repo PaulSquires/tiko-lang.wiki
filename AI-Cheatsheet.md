@@ -48,6 +48,7 @@ snippet's output matters it is shown in `'' →` comments.
 | One file | `tiko app.tiko` → `app.exe` (Windows) or `./app` |
 | Optimised | `tiko -O2 app.tiko` |
 | Debug + runtime checks | `tiko -g -exx app.tiko` (bounds, null pointers) |
+| Overflow + call trace | `tiko -eoverflow -etrace app.tiko` (signed overflow is runtime error 20; a runtime error prints the calls behind it); on in `tiko build`'s `debug` profile |
 | Memory errors | `tiko -g -fsanitize=address app.tiko`, or `tiko build --profile asan`: use-after-free, double free, overflow |
 | Thread-safe runtime | `tiko -mt app.tiko`, or `#cmdline "-mt"` in the source |
 | Name the output | `-o name` (exact, so `-o name.exe` on Windows) |

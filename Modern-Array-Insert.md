@@ -7,12 +7,13 @@ Inserts a value at a position, moving the later elements up one place.
 ## Syntax
 
 ```freebasic
-Insert( byval i as int32, byref v as T )
+Insert( byval i as int32, byval v as T )
 ```
 
 ## Notes
 
 - O(n)
+- `v` is taken by value and moved into place, as with [Push](Modern-Array-Push): `Insert( i, move( x ) )` and a temporary copy nothing.
 
 ## Examples
 

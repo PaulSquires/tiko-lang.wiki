@@ -27,6 +27,8 @@ See also
 - [Compiler Option: -enullptr](Compiler-Option-Enullptr)
 - [Compiler Option: -ex](Compiler-Option-Ex)
 - [Compiler Option: -fsanitize](Compiler-Option-Fsanitize)
+- [Compiler Option: -eoverflow](Compiler-Option-Eoverflow)
+- [Compiler Option: -etrace](Compiler-Option-Etrace)
 - [Error Handling](Error-Handling)
 - [Using the Command Line](Quick-Start#compile-a-program)
 

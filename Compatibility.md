@@ -58,6 +58,7 @@ Each of these is a diagnostic, not a silent difference:
 | the same with `function F overload( ... )`, a definition, after the plain `declare` -- or after `windows.bi`'s `GetWindowText`, `GetWindowRect` | `error 40: Return type here does not match DECLARE prototype` | accepted, as above |
 | a `static` member variable with no `dim T.m` anywhere | link error: undefined reference to the member | accepted: the type defines it, and a member with a constructor is constructed once before the first statement (see [Static (Member)](Static-Member)) |
 | `static count as long = 5` inside a `type` | `error 135: EXTERN or COMMON variables cannot be initialized` | accepted: the member starts at 5 |
+| `dim shared as T a( 0 to 1 ) = { ( "x" ), ( "y" ) }` or `dim as T one = ( "x" )`, where `T` holds a `string` or `ustring` field -- shared, local or `static` | `error 24: Invalid data types` | accepted: the fields are filled by code, a shared one before the first statement. A shared or `static` one still needs constants, as any static's initializer does (`TKO0778`) |
 | on Windows, `open "日本.txt" for output as #1` (a UTF-8 name from the source), or the same name as a `wstring` | creates `æ—¥æœ¬.txt` -- the bytes read as the ANSI code page; the `wstring` fails (file not found) | creates `日本.txt` |
 
 The constructor case is the one form fbc leaves out. Both compilers accept the same call when the overload takes `byval w as W` or `byref w as W`, and when `F` is not overloaded at all. tiko applies the conversion to `byref ... as const` too.

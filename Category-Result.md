@@ -6,7 +6,7 @@ A **Result** is the answer from something that can fail. It holds exactly one of
 
 Think of taking a coat to a tailor: it comes back either altered, or with a note pinned to it -- "fabric too thin to take in". Either way you get something back, and when the alteration is missing, the note says why.
 
-You make a successful one with `Ok( ... )( value )` and a failed one with `Fail( ... )( reason )`. Whoever receives it asks `IsOk( )`, then reads `Value( )` on success or `Failure( )` on failure; `ValueOr( fallback )` gives the value, or the fallback when you do not need to know why. Because the reason travels inside the return value, a failure cannot be mistaken for a value.
+You make a successful one with `Ok( value )` and a failed one with `Fail( reason )`. Whoever receives it asks `IsOk( )`, then reads `Value( )` on success or `Failure( )` on failure; `ValueOr( fallback )` gives the value, or the fallback when you do not need to know why. Because the reason travels inside the return value, a failure cannot be mistaken for a value.
 
 Use a Result when the caller needs to know *why* something failed -- a file that would not open, text that would not parse. When "there is nothing" needs no explanation, use an [Optional](Category-Optional) instead.
 
@@ -20,10 +20,10 @@ type ParseResult as Result( of int32, ustring )
 
 function Parse( byref s as ustring ) as ParseResult
     if( len( s ) = 0 ) then
-        return Fail( of int32, ustring )( "empty" )
+        return Fail( "empty" )      ' T and E come from ParseResult
     end if
     ...
-    return Ok( of int32, ustring )( n )
+    return Ok( n )
 end function
 
 dim r as ParseResult = Parse( input_ )
@@ -64,12 +64,15 @@ Failure( ) byref as E                     O(1)   RAISES if successful
 ValueOr( byref dflt as T ) byref as T     O(1)   never raises
 ```
 
-and two FREE PROCEDURES, not constructors:
+and two FREE PROCEDURES, not constructors -- the variants of the [sum type](Category-Sum-Types)
+Result is:
 
 ```freebasic
-Ok( of T, E )( v ) as Result( of T, E )
-Fail( of T, E )( e ) as Result( of T, E )
+Ok( v ) as Result( of T, E )              T and E from the target, else Ok( of T, E )( v )
+Fail( e ) as Result( of T, E )            T and E from the target, else Fail( of T, E )( e )
 ```
+
+`match` takes one apart: `case Ok( v )`, `case Fail( e )`.
 
 There is deliberately no operator '=', no comparison, no ToString and no GetIterator. See WHY THERE ARE SO FEW MEMBERS below.
 
@@ -83,22 +86,34 @@ dim r as Result( of int32, ustring )   ' failed, with an empty reason
 
 This is the most important property of the type, and the choice is not arbitrary. A Result that nobody has set must not read as success, or every forgotten assignment becomes a silent Ok. There is no third state.
 
-## Both Type Arguments Must Be Written Out
+## Where T And E Come From
 
-Inference reads parameter positions only, and Ok( ) mentions just T while Fail( ) mentions just E, so neither call can infer the pair:
+In a `return` and in a typed `dim`, T and E come from the type the value is going to -- **target
+typing** -- so neither has to be written:
 
 ```freebasic
-return Ok( of int32, ustring )( 3L )
-return Fail( of int32, ustring )( "not a number" )
+function Parse( byref s as ustring ) as Result( of int32, ustring )
+    if len( s ) = 0 then return Fail( "empty" )
+    return Ok( 3 )
+end function
+dim r as Result( of int32, ustring ) = Ok( 0 )
 ```
 
-That is more ceremony than Optional's Some( x ), and it is the reason the pairing is normally named once:
+Anywhere else -- an assignment, an argument -- write them: Ok( ) mentions just T and Fail( ) just
+E, so neither call can infer the pair from its argument:
+
+```freebasic
+r = Ok( of int32, ustring )( 3L )
+r = Fail( of int32, ustring )( "not a number" )
+```
+
+The pairing is still worth naming once:
 
 ```freebasic
 type ParseResult as Result( of int32, ustring )
 ```
 
-The usual inference rule still applies inside: an untyped integer literal is an INTEGER, so Ok( of long, ustring )( 3 ) is a mismatch and Ok( ... )( 3L ) is not.
+Written out, the usual inference rule applies inside: an untyped integer literal is an INTEGER, so Ok( of long, ustring )( 3 ) is a mismatch and Ok( ... )( 3L ) is not.
 
 ## Reading The Wrong Side Raises
 
@@ -130,40 +145,25 @@ Fail( of int32, ustring )( "" )        ' a failure whose reason is ""
 
 Neither collapses into the other. Every "0 means error" or "empty means failed" convention Result replaces gets one of these wrong.
 
-## It Is NOT A Sum Type
+## It Is A Sum Type
 
-Result is a T and an E and a boolean -- three fields, not a tagged union:
-
-```freebasic
-sizeof( Result( of T, E ) ) >= sizeof( T ) + sizeof( E ) + sizeof( boolean )
-```
-
-Consequences, all of them observable:
-
-- BOTH T and E must be default-constructible, and both default constructors
+Result is a [sum type](Category-Sum-Types): a tag, and either a T or an E -- only the live one is
+constructed, stored and destroyed:
 
 ```freebasic
-run for every Result. A T or an E declaring any constructor suppresses the
-implicit default one and is refused:
-
-    error 183: TYPE or CLASS has no default constructor
-      in instantiation of 'Result( of long, NODEFAULTCTOR )'
+sizeof( Result( of T, E ) ) = the tag, padded, + the larger of sizeof( T ) and sizeof( E )
 ```
 
-- Both slots are destroyed, always -- not just the active one. A union-based
+`Result( of int64, ustring )` is 32 bytes (it was 40). Consequences:
 
-```freebasic
-implementation that destroyed only the live side would leak.
-```
+- BOTH T and E must still be default-constructible: an unset Result is `Fail` with a default E, and
+  Ok( ) / Fail( ) build their payload and then copy the value in. A T or an E with no default
+  constructor is refused (TKO0657).
+- T and E may be the SAME type. `Result( of ustring, ustring )` -- a parsed word, or a message saying
+  why not -- is legal and keeps the two apart.
 
-- The slots are independent, so T and E may be the SAME type.
-
-```freebasic
-Result( of ustring, ustring ) -- a parsed word, or a message saying why not --
-is legal and keeps the two apart.
-```
-
-This is the price of having no sum types in the language.
+(Before sum types a Result was a T and an E and a boolean, all three always constructed, and the
+toolchain's fb/result.bi is still that.)
 
 ## Why There Are So Few Members
 
@@ -177,28 +177,21 @@ dim s as Result( of int32, Array( of int32 ) )              ' fine
 dim n as Result( of Result( of int32, ustring ), ustring ) ' fine
 ```
 
-## Library Only
+## What Is Not There
 
-No compiler change went into this, and several things were deliberately NOT done:
+No implicit conversion to boolean: `if( r ) then` does not compile.
 
-```freebasic
-no '?' operator                     ' propagating early-return
-no must-use diagnostic              ' see below
-no sum type underneath              ' see above
-no implicit conversion to boolean   ' 'if( r ) then' does not compile
-```
-
-IGNORING A RESULT STAYS A CONVENTION. Nothing stops this:
+Two things the type does not do by itself are the compiler's, and documented in [Error Propagation](Category-Error-Propagation): the postfix `?`, which hands a failure up to the caller, and the warning TKO1151 for a Result nobody looked at:
 
 ```freebasic
-Parse( s )                          ' return value dropped, silently
+dim as int64 port = ParsePort( s )?     ' a failure returns from this function
+Parse( s )                              ' warning TKO1151: discarded
+discard Parse( s )                      ' dropped on purpose
 ```
-
-A must-use diagnostic needs a compiler change and is not part of this. What the type buys is that the failure has a name and a type -- not that you are forced to look at it. That is the honest limit of a library-only version.
 
 ## Ownership AND Copying
 
-Copy and assignment are DEEP, because both slots are stored by value and tiko's value semantics do the work. The two Results are independent afterwards in BOTH directions, in either state.
+Copy and assignment are DEEP, because the live payload is stored by value and tiko's value semantics do the work. The two Results are independent afterwards in BOTH directions, in either state.
 
 A Result( of T ptr, ... ) copies the POINTER. There are no smart pointers.
 

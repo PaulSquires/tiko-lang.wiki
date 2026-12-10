@@ -6,7 +6,7 @@ An **Optional** is a box that either holds one value or is empty. It is how a fu
 
 Think of a parcel locker: when you open it there is either a parcel inside or there is not, and you can tell which before you reach in. An empty locker is never mistaken for a parcel.
 
-You make a full one with `Some( value )` and an empty one with `None( of T )( )`. Whoever receives it asks `HasValue( )` before taking the value out with `Value( )`, or uses `ValueOr( fallback )`, which gives back the value if there is one and the fallback if not. Because being empty is part of the type, a real value of 0 or -1 can never be confused with "no answer" -- see [Zero Is A Value](#zero-is-a-value).
+You make a full one with `Some( value )` and an empty one with `None`. Whoever receives it asks `HasValue( )` before taking the value out with `Value( )`, or uses `ValueOr( fallback )`, which gives back the value if there is one and the fallback if not. Because being empty is part of the type, a real value of 0 or -1 can never be confused with "no answer" -- see [Zero Is A Value](#zero-is-a-value).
 
 Use an Optional for a result that may simply be missing: a lookup that finds nothing, a setting that was never given. When the caller also needs to know *why* there is no value, use a [Result](Category-Result) instead.
 
@@ -20,7 +20,7 @@ function Lookup( byref key as ustring ) as Optional( of int32 )
     if( key = "ada" ) then
         return Some( 1815L )
     end if
-    return None( of int32 )( )
+    return None                      ' T comes from the result type
 end function
 
 dim r as Optional( of int32 ) = Lookup( "ada" )
@@ -56,12 +56,15 @@ ValueOr( byref dflt as T ) byref as T     O(1)   never raises
 Clear( )                                  O(1)   becomes empty
 ```
 
-and two FREE PROCEDURES, not constructors:
+and two FREE PROCEDURES, not constructors -- the variants of the [sum type](Category-Sum-Types)
+Optional is:
 
 ```freebasic
-Some( v ) as Optional( of T )             T inferred from v
-None( of T )( ) as Optional( of T )       T must be written out
+Some( v ) as Optional( of T )             T from the target, else inferred from v
+None as Optional( of T )                  T from the target, else written: None( of T )( )
 ```
+
+`match` takes one apart: `case Some( x )`, `case None`.
 
 There is deliberately no operator '=', no comparison, no ToString and no GetIterator. See WHY THERE ARE SO FEW MEMBERS below.
 
@@ -74,30 +77,35 @@ dim o as Optional( of int32 )         ' empty, not "uninitialised"
 There is no third state to get wrong. Construction by free procedure rather than by constructor is what lets T be inferred:
 
 ```freebasic
-dim o as Optional( of int32 ) = Some( 3L )        ' not Optional( of long )( 3 )
+dim o as Optional( of int32 ) = Some( 3 )         ' not Optional( of int32 )( 3 )
 ```
 
-None( ) exists so that returning nothing reads as a decision rather than as a forgotten assignment:
+None exists so that returning nothing reads as a decision rather than as a forgotten assignment:
 
 ```freebasic
-return None( of int32 )( )           ' deliberate
+return None                         ' deliberate
 return                              ' also empty, but says nothing
 ```
 
-T cannot be inferred for None( ) -- there is no argument to infer it from -- so it has to be written out.
+## Where T Comes From
 
-## Inference Never Converts
-
-Some( ) infers T from the ARGUMENT, and an untyped integer literal is an INTEGER:
+In a `return` and in a typed `dim`, T comes from the type the value is going to -- **target typing**:
 
 ```freebasic
-dim o as Optional( of int32 ) = Some( 3 )        ' Optional( of integer ):
-                                                ' type mismatch
-
-dim o as Optional( of int32 ) = Some( 3L )       ' correct
+function Name( ) as Optional( of ustring )
+    return Some( "ada" )            ' Some( of ustring ): "ada" alone would say string
+end function
+dim o as Optional( of int32 ) = None
 ```
 
-The same rule the containers already carry, for the same reason: inference reads parameter positions and does not coerce. Use a suffixed literal or a variable of the element type.
+Anywhere else -- an assignment, an argument -- Some( ) infers T from the ARGUMENT, and None needs
+it written: `o = None( of int32 )( )`. Inference reads parameter positions and does not coerce, and
+an untyped integer literal is an INTEGER:
+
+```freebasic
+o = Some( 3 )                       ' Some( of integer ): type mismatch
+o = Some( 3L )                      ' correct
+```
 
 ## Empty Access Raises
 
@@ -162,15 +170,17 @@ dim o as Optional( of Array( of int32 ) )        ' fine
 
 Anything needing more than that belongs in a free procedure, where the requirement lands on the call that actually needs it.
 
-## It Is NOT A Sum Type
+## It Is A Sum Type
 
-Optional is a T plus a boolean, not a tagged union. The stored T is always default-constructed, whether or not the Optional is engaged, so:
+Optional is a [sum type](Category-Sum-Types): a tag, and a T only while it holds one. An empty
+Optional constructs no T and destroys none, and
 
 ```freebasic
-sizeof( Optional( of T ) ) >= sizeof( T ) + sizeof( boolean )
+sizeof( Optional( of T ) ) = the tag, padded to T's alignment, + sizeof( T )
 ```
 
-and T's default constructor runs for an empty Optional. That is the price of not having sum types in the language; it also means T MUST be default-constructible:
+`Optional( of ustring )` is 32 bytes. T must still be default-constructible -- Assign( ) and
+Some( ) build a T and then copy the value in:
 
 ```freebasic
 type NoDefaultCtor
@@ -178,22 +188,18 @@ type NoDefaultCtor
     declare constructor( byval n as int32 )      ' suppresses the implicit one
 end type
 
-dim o as Optional( of NoDefaultCtor )           ' error 183: TYPE or CLASS
-                                                ' has no default constructor
+dim o as Optional( of NoDefaultCtor )           ' TKO0657: the type of 'value' has
+                                                ' no constructor that takes no argument
 ```
 
-## Library Only
+(Before sum types an Optional was a T plus a boolean: the T was always default-constructed, empty or
+not, and the toolchain's fb/optional.bi is still that.)
 
-No compiler change went into this, and several things were deliberately NOT done:
+## What Is Not There
 
-```freebasic
-no '?' operator                     ' propagating early-return
-no must-use diagnostic              ' ignoring an Optional stays a convention
-no sum type underneath              ' see above
-no implicit conversion to boolean   ' 'if( o ) then' does not compile
-```
+No implicit conversion to boolean: `if( o ) then` does not compile.
 
-What it buys is that the absence has a name and a type. Nothing more is claimed.
+The postfix `?` and the warning TKO1151 are the compiler's ([Error Propagation](Category-Error-Propagation)): `o?` is the value, or an early `return None` from a function that returns an Optional, and an Optional dropped on the floor is a warning unless the statement says `discard`.
 
 ## NOT Iterable
 
@@ -209,7 +215,7 @@ Write the branch.
 
 ## Ownership AND Copying
 
-Copy and assignment are DEEP, because the T is stored by value and tiko's value semantics do the work. 'dim b = a' copies the flag and the T; assignment overwrites both. The two are independent afterwards in BOTH directions.
+Copy and assignment are DEEP, because the T is stored by value and tiko's value semantics do the work. 'dim b = a' copies the tag and, when there is one, the T; assignment replaces both. The two are independent afterwards in BOTH directions.
 
 Clear( ) resets the slot rather than only clearing the flag, so a T holding a resource -- a string, a container -- releases it at the Clear( ) rather than at the Optional's own destruction.
 
