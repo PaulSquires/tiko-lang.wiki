@@ -786,7 +786,7 @@ Failures after code generation -- clang, the archiver, the linker, the resource 
 
 | Id | Severity | Message |
 | --- | --- | --- |
-| `TKO1274` | error | 'move( )' moves an object of a TYPE, and '‹arg1›' is not one |
+| `TKO1274` | error | 'move( )' moves an object of a TYPE or a var-length string, and '‹arg1›' is neither |
 | `TKO1275` | error | 'move( )' cannot move from '‹arg1›': it is const, and a move resets what it moves from |
 | `TKO1276` | warning | 'move( )' of a temporary does nothing: the value is moved already |
 | `TKO1277` | error | '‹arg1›' is nomove, so 'move( )' cannot relocate it; pass it byref or by pointer |

@@ -48,13 +48,26 @@ results.Push( move( work ) )   ' no copy
 work.Push( 1 )                 ' fine: work is an empty array again
 ```
 
+A var-length `string` or `ustring` moves the same way: its buffer goes with it and the
+variable is left `""`. Every place that takes a string -- a `dim`, an assignment, a `byval`
+argument, a `return`, a container's `Push` -- takes the buffer without copying it:
+
+```freebasic
+dim as Array( of string ) lines
+dim as string text = LoadFile( "notes.txt" )
+lines.Push( move( text ) )     ' no copy; text is "" again
+```
+
+A `string * N`, a `zstring` or a `wstring` holds its characters in place and cannot be
+moved.
+
 An explicit move skips the copy constructor **and** `operator let`: you asked for it.
 `move( x )` is not a reserved word. A procedure, method or field of your own called `move`
 keeps its meaning, and then `move( x )` is your procedure.
 
 | Diagnostic | When |
 | --- | --- |
-| TKO1274 | `x` is not an object of a type: a `long`, a `string` |
+| TKO1274 | `x` is neither an object of a type nor a var-length string: a `long`, a `string * N` |
 | TKO1275 | `x` is const -- a move writes to its source |
 | TKO1276 (warning) | `x` is a temporary, which is moved already |
 | TKO1277 | `x`'s type is `nomove` |

@@ -153,7 +153,7 @@ recs.Push( move( r ) )       '' no copy; r is left empty
 recs.Push( r )               '' copies r, which stays usable
 ```
 
-`move( )` works on a TYPE, so a string inside one moves with it; a bare `string` cannot be moved into an `Array( of string )` without a copy.
+`move( )` works on a var-length `string` too: `names.Push( move( s ) )` hands `s`'s buffer to the array and leaves `s` as `""`.
 
 To build an element where it sits, with no value made elsewhere and moved in, reserve the room, take the next slot in with [SetCount](Modern-Array-SetCount), and fill it through `[ ]`:
 
