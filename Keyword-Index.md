@@ -1010,6 +1010,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [MoneySetLocale](Modern-String-MoneySetLocale) | Switches money formatting to a named locale; returns false if it is unknown. | [String Library](Category-String-Library) |
 | [Month](Month) | Returns the month of a date serial, 1 to 12. | [Date and Time Functions](Category-Date-and-Time-Functions) |
 | [MonthName](Monthname) | Returns the name of a month number in the system's language, or its abbreviation. | [Date and Time Functions](Category-Date-and-Time-Functions) |
+| [move](Category-Move-Semantics#move-x-) | Moves out of a variable you are done with, without a copy, and resets it to its default state (an empty string or array). | [Move Semantics](Category-Move-Semantics) |
 | [MoveFile](Modern-Fs-MoveFile) | Moves or renames a file, even across volumes; refuses an existing destination by default. | [Filesystem](Category-Filesystem) |
 | [MoveNext](Modern-ForEach-MoveNext) |  | [For Each](Category-For-Each) |
 | [Mul](Modern-Math-Mul) | Multiplies two vectors component by component. | [Math Library](Category-Math-Library) |

@@ -2,6 +2,8 @@
 
 # __FB_PROFILE__
 
+> **In tiko:** `1` when the program is built with [`-profile`](Compiler-Option-Profile) (gprof), otherwise `0`. tiko has no `-profgen`, so `2` and `3` never occur.
+
 Intrinsic define set by the compiler
 
 ## Syntax

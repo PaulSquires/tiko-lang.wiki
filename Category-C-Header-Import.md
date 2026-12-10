@@ -81,7 +81,7 @@ tiko -cimport raylib.h -cimport raymath.h -cimport rlgl.h -cimport-out raylib.ti
 | `-cinclude <dir>` | A C include directory. Passed to Clang as `-I` |
 | `-cdefine <name>[=<value>]` | A C macro. Passed as `-D` |
 | `-csysroot <dir>` | The C sysroot |
-| `-copt <arg>` | Passed to Clang verbatim |
+| `-copt <arg>` | Passed to Clang verbatim when it reads a C header; it does not reach the program's own compile or link |
 | `-cnomacros` | Do not import object-like macros as constants |
 | `-cnoverify` | Skip the layout check |
 | `-cimport-manifest <f>` | Write the ABI manifest to a file |

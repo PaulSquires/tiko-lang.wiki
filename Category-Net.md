@@ -2,7 +2,7 @@
 
 # Net: Addresses, Sockets and URLs
 
-The `std/net` module parses and prints IP addresses, looks up host names, talks TCP and UDP, and takes URLs apart and puts them back together.
+The `std/net` module parses and prints IP addresses, looks up host names, talks TCP, UDP and Unix domain sockets, and takes URLs apart and puts them back together.
 
 ```freebasic
 #import "std/net"
@@ -117,6 +117,45 @@ end if
 | `LocalAddress( )`, `Close( )`, `IsOpen( )` | |
 
 A port another listener holds is `NET_ADDRESS_IN_USE`. On Windows a bound port cannot be taken over by another program; on Linux and macOS a restarted server can bind its port again at once, even while old connections are still closing.
+
+## Unix Domain Sockets
+
+A `UnixListener` and a `UnixStream` are a `TcpListener` and a `TcpStream` whose address is a path on the file system: a connection between two programs on the same machine, with no port open to the network. It is what a program behind nginx usually listens on (`proxy_pass http://unix:/run/myapp/app.sock;`).
+
+```freebasic
+#import "std/net"
+
+dim l as net.UnixListener
+dim r as net.NetResultBool = l.Bind( "/run/myapp/app.sock", 128, TRUE )
+if r.IsOk( ) = false then
+    print r.Failure( ).Message( )
+    end 1
+end if
+do
+    dim conn as net.UnixStream
+    if l.Accept( conn ).IsOk( ) then
+        discard conn.SetReadTimeout( 10000 )
+        ' ... read the request from conn and write the reply, as on a TcpStream
+    end if
+loop
+```
+
+| Call | Does |
+|---|---|
+| `UnixListener.Bind( path, backlog, replaceStale )` | creates the socket file and starts listening |
+| `UnixListener.Accept( conn, timeoutMs )` | waits for the next connection and opens `conn` on it; `NET_TIMED_OUT` when the timeout ends first |
+| `UnixListener.Close( )` | stops listening and removes the socket file |
+| `UnixStream.Connect( path, timeoutMs )` | connects to the program listening at `path` |
+| `LocalPath( )`, `PeerPath( )` | the path at this end or the other; a client's end has none, so an accepted connection's `PeerPath( )` is `""` |
+| `Shutdown`, `SetReadTimeout`, `SetWriteTimeout`, `Close`, `IsOpen` | as on a `TcpStream` |
+
+A `UnixStream` is an `fs.Stream`, so everything said about reading and writing a `TcpStream` holds for it, and a [`TlsStream`](Category-Http) can run over it.
+
+**The socket file.** `Bind` creates it and `Close` removes it. A server that stops without closing leaves it behind, and the next `Bind` to that path is `NET_ADDRESS_IN_USE`. With `replaceStale` set, `Bind` first removes a file at the path when it is a socket and nothing answers a connection to it; a regular file there, or a server still running, is never touched, and the `Bind` fails as it would without the flag. The file gets the program's default permissions for a new file: a server that nginx or another user's program connects to may have to change them after `Bind`.
+
+**The path** is UTF-8 and must fit the system's limit with its terminating zero: 107 bytes on Linux and Windows, 103 on macOS. A longer one is `NET_PATH_TOO_LONG`, and connecting to a path with nothing there is `NET_NOT_FOUND`. A relative path is relative to the program's current directory.
+
+Unix domain sockets work on Linux, macOS, Android and Windows 10 version 1803 or later; earlier Windows is `NET_NOT_SUPPORTED`. Only stream sockets are available: no datagrams, no Linux abstract names (a path beginning with a zero byte), and no way yet to ask the peer's user id. On WSL, a socket cannot be created on a Windows drive (`/mnt/c`); use a Linux directory such as `/tmp`.
 
 ## UDP
 
@@ -238,9 +277,10 @@ A `NetError` has `Code( )`, `OsCode( )` (the system's own number, or 0), `Operat
 | `NET_MESSAGE_TOO_LONG` | a datagram longer than the buffer, or than UDP carries |
 | `NET_NOT_CONNECTED`, `NET_CLOSED`, `NET_ALREADY_OPEN` | the socket is not connected, not open, or already open |
 | `NET_INVALID_ADDRESS`, `NET_INVALID_URL`, `NET_INVALID_ARGUMENT` | text that is not an address or a URL; a negative size or a null buffer |
+| `NET_PATH_TOO_LONG`, `NET_NOT_FOUND`, `NET_NOT_SUPPORTED` | a Unix socket path that is too long or has nothing there; no Unix sockets on this system |
 | `NET_UNKNOWN` | anything else; `OsCode( )` says what |
 
-Stream reads and writes on a `TcpStream` report `fs.FsError` codes: `FS_TIMED_OUT`, `FS_CONNECTION_RESET`, `FS_BROKEN_PIPE`, `FS_CLOSED`.
+Stream reads and writes on a `TcpStream` or a `UnixStream` report `fs.FsError` codes: `FS_TIMED_OUT`, `FS_CONNECTION_RESET`, `FS_BROKEN_PIPE`, `FS_CLOSED`.
 
 ## See Also
 

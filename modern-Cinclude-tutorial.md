@@ -558,7 +558,7 @@ The names stay bare (`Shape`, not `shapes.Shape`), because a C header's names do
 | `-cinclude <dir>` | a folder clang searches for headers (clang's `-I`) |
 | `-cdefine <name>[=<value>]` | defines a C macro (clang's `-D`) |
 | `-csysroot <dir>` | the C sysroot (clang's `--sysroot`) |
-| `-copt <arg>` | passes one argument to clang unchanged |
+| `-copt <arg>` | passes one argument to clang unchanged when it reads the header; the program's own compile and link never see it |
 | `-cnomacros` | does not import macros as constants |
 | `-cnoverify` | does not check struct layouts (section 10) |
 | `-cnocache` | neither reads nor writes the binding cache |

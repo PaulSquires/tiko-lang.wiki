@@ -6,7 +6,7 @@ The functions to look up hosts, connect over TCP and UDP, parse and build URLs, 
 
 - `std/<Name>`: `#import "std/<Name>"`, then `using <Name>` to call it by its bare name.
 
-Jump to: [Parse, print and classify IP addresses](#parse-print-and-classify-ip-addresses) · [Look up a host name](#look-up-a-host-name) · [Connect to a TCP server](#connect-to-a-tcp-server) · [Read and write a TCP connection](#read-and-write-a-tcp-connection) · [Accept TCP connections](#accept-tcp-connections) · [Send and receive UDP datagrams](#send-and-receive-udp-datagrams) · [Take a URL apart and build one](#take-a-url-apart-and-build-one) · [Read and build query strings](#read-and-build-query-strings) · [Find out why a network call failed](#find-out-why-a-network-call-failed) · [Fetch a web page or call a web API](#fetch-a-web-page-or-call-a-web-api) · [Read a large download as it arrives](#read-a-large-download-as-it-arrives) · [Encrypt a connection with TLS](#encrypt-a-connection-with-tls) · [Find out why an HTTP request or TLS handshake failed](#find-out-why-an-http-request-or-tls-handshake-failed)
+Jump to: [Parse, print and classify IP addresses](#parse-print-and-classify-ip-addresses) · [Look up a host name](#look-up-a-host-name) · [Connect to a TCP server](#connect-to-a-tcp-server) · [Read and write a TCP connection](#read-and-write-a-tcp-connection) · [Accept TCP connections](#accept-tcp-connections) · [Send and receive UDP datagrams](#send-and-receive-udp-datagrams) · [Talk to a program on this machine through a Unix socket](#talk-to-a-program-on-this-machine-through-a-unix-socket) · [Take a URL apart and build one](#take-a-url-apart-and-build-one) · [Read and build query strings](#read-and-build-query-strings) · [Find out why a network call failed](#find-out-why-a-network-call-failed) · [Fetch a web page or call a web API](#fetch-a-web-page-or-call-a-web-api) · [Read a large download as it arrives](#read-a-large-download-as-it-arrives) · [Encrypt a connection with TLS](#encrypt-a-connection-with-tls) · [Find out why an HTTP request or TLS handshake failed](#find-out-why-an-http-request-or-tls-handshake-failed)
 
 ## Parse, print and classify IP addresses
 
@@ -69,6 +69,18 @@ Jump to: [Parse, print and classify IP addresses](#parse-print-and-classify-ip-a
 | [UdpSocket.Connect / Send / Receive](Category-Net#udp) | Fixes the other end, then sends and receives without naming it. | `std/net` |
 | [UdpSocket.SetReadTimeout](Category-Net#udp) | Makes a receive that waits too long fail with a timeout. | `std/net` |
 | [UdpSocket.SetBroadcast / JoinMulticast](Category-Net#udp) | Allows broadcast sends, or receives a multicast group. | `std/net` |
+
+## Talk to a program on this machine through a Unix socket
+
+| Function | What it does | From |
+|---|---|---|
+| [UnixListener](Category-Net#unix-domain-sockets) | Holds a socket file that waits for connections from programs on this machine. | `std/net` |
+| [UnixListener.Bind](Category-Net#unix-domain-sockets) | Creates the socket file and listens; replaceStale clears one a stopped server left. | `std/net` |
+| [UnixListener.Accept](Category-Net#unix-domain-sockets) | Waits for the next connection and opens a UnixStream on it, with an optional timeout. | `std/net` |
+| [UnixListener.Close](Category-Net#unix-domain-sockets) | Stops listening and removes the socket file. | `std/net` |
+| [UnixStream](Category-Net#unix-domain-sockets) | Holds one connection through a socket file; it reads and writes like a TcpStream. | `std/net` |
+| [UnixStream.Connect](Category-Net#unix-domain-sockets) | Connects to the program listening at a path, with an optional timeout. | `std/net` |
+| [UnixStream.LocalPath / PeerPath](Category-Net#unix-domain-sockets) | Returns the socket path at this end or the other; a client's end has none. | `std/net` |
 
 ## Take a URL apart and build one
 

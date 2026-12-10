@@ -123,7 +123,7 @@ The file starts with a banner naming the headers, the target and the clang versi
 | `-cinclude <dir>` | a C include directory (clang's `-I`) |
 | `-cdefine <name>[=<value>]` | a C macro (clang's `-D`) |
 | `-csysroot <dir>` | the C sysroot (clang's `--sysroot`) |
-| `-copt <arg>` | an argument passed to clang verbatim |
+| `-copt <arg>` | an argument passed to clang verbatim when it reads a C header (`#cinclude`, `-cimport`); it does not reach the program's own compile or link |
 | `-cnomacros` | do not import object-like macros as constants |
 | `-cnoverify` | do not check the layout of imported records |
 | `-cnocache` | neither read nor write the binding cache |

@@ -139,8 +139,34 @@ A `string` or `ustring` shows as its three parts: `data`, the text; `len`, its l
 
 An instantiation of a generic type is named by an internal number rather than by its type arguments: `Box( of long )` appears as `box<6>`, and its method's frame as `box<6>.SetV`. Its fields, parameters and locals show with their types as usual.
 
+## Profiling on Linux
+
+On linux-x86_64 and linux-arm64, [`-profile`](Compiler-Option-Profile) builds the program for **gprof**. Run it once and it writes `gmon.out` into the folder it was started from; `gprof` reads that file beside the program:
+
+```
+tiko -profile -O2 prog.tiko -x prog
+./prog
+gprof -b ./prog gmon.out
+```
+
+```
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total
+ time   seconds   seconds    calls  ms/call  ms/call  name
+ 95.05      0.19     0.19        5    38.02    38.02  SUMTO
+  5.00      0.20     0.01       85     0.12     0.12  FIB
+  0.00      0.20     0.00        1     0.00   200.10  WORK
+```
+
+The **flat profile** is where the time went, sampled 100 times a second, with each procedure's call count. The **call graph** that follows says which procedure called which, how often, and how much of a caller's time its callees took; a recursive procedure's calls to itself are listed on their own line. Procedures are named as the compiler names them -- in capitals for one of the program's own.
+
+The counts are exact: under `-profile` no procedure is inlined into another, so each keeps its own entry. That makes small procedures a little slower than in a plain `-O2` build. tiko's runtime is not built for profiling, so its routines get their share of the samples but no call-graph lines.
+
 ## See also
 
+- [Compiler Option: -profile](Compiler-Option-Profile): gprof, on Linux
 - [Compiler Option: -g](Compiler-Option-G)
 - [Compiler Option: -fsanitize](Compiler-Option-Fsanitize): memory errors a debugger does not show
 - [Compiler Option: -etrace](Compiler-Option-Etrace): the calls that led to a runtime error, without a debugger
