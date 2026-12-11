@@ -50,8 +50,6 @@ Optional, also from Homebrew: `openssl@3` for [std/tls and std/http](Category-Ht
 
 ## Building for Android
 
-> **Experimental.** See [Android](Android) for what works and what may still change.
-
 The Windows toolchain also builds for Android phones (`-target android-arm64`) and the Android emulator (`-target android-x86_64`), on Android 10 or newer. `-app` packs an SDL3 or [tkControls](Category-tkControls) program as a signed APK. Besides clang it needs Android's NDK, SDK and a JDK, which Android Studio installs where tiko finds them: the [Android Setup Tutorial](Android-Setup-Tutorial) goes from a bare PC to an app on a phone.
 
 ## A first tour

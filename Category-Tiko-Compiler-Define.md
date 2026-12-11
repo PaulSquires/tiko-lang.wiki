@@ -43,7 +43,7 @@ tiko defines one `TIKO_OS_` name for the target being built, always `1`:
 | `linux-x86_64` | `TIKO_OS_LINUX` | `TIKO_OS_WINDOWS`, `TIKO_OS_MACOS`, `TIKO_OS_ANDROID` |
 | `linux-arm64` | `TIKO_OS_LINUX` | `TIKO_OS_WINDOWS`, `TIKO_OS_MACOS`, `TIKO_OS_ANDROID` |
 | `macos-arm64` | `TIKO_OS_MACOS` | `TIKO_OS_WINDOWS`, `TIKO_OS_LINUX`, `TIKO_OS_ANDROID` |
-| `android-x86_64`, `android-arm64` ([experimental](Android)) | `TIKO_OS_ANDROID` | `TIKO_OS_WINDOWS`, `TIKO_OS_LINUX`, `TIKO_OS_MACOS` |
+| `android-x86_64`, `android-arm64` ([Android](Android)) | `TIKO_OS_ANDROID` | `TIKO_OS_WINDOWS`, `TIKO_OS_LINUX`, `TIKO_OS_MACOS` |
 
 Android is not Linux to tiko: its C library is not glibc, so `TIKO_OS_LINUX` is not defined there. Code meant for any Linux kernel tests both names.
 

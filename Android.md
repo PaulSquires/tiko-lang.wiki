@@ -2,11 +2,6 @@
 
 # Android
 
-> **Experimental.** Android support is new and still settling. It builds and runs real apps, but
-> the `-app` options, the `[target.x.app]` table in `tiko.toml` and how tkControls behaves under a
-> finger may still change, and it has been tried on few devices. Report what you find on the
-> [issue tracker](https://github.com/PaulSquires/tiko-lang/issues).
-
 tiko builds programs and apps for Android phones, tablets and the Android emulator. You write
 tiko; tiko compiles it, links it with Android's C library and packs it into a signed APK. There is
 no Java, Kotlin or Gradle project to keep.

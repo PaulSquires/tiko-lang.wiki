@@ -2,9 +2,6 @@
 
 # Android App Tutorial: Fasting
 
-> **Experimental.** Android support is new and still settling: the `-app` options and how
-> tkControls behaves on a phone may still change. See [Android](Android) for what works today.
-
 This page follows a complete app from an empty folder to a signed release on a phone: **Fasting**,
 a tracker for intermittent fasting. It has six screens, keeps its data in SQLite on the phone,
 syncs with a web server over HTTPS, follows the phone's light or dark setting, and is built from

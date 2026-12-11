@@ -2,9 +2,6 @@
 
 # Android Setup Tutorial: Android Studio and your first app
 
-> **Experimental.** Android support is new and still settling: the `-app` options and how
-> tkControls behaves on a phone may still change. See [Android](Android) for what works today.
-
 This tutorial starts from a Windows PC with nothing Android on it and ends with your own app on
 the Android emulator or a phone: one button, and pressing it closes the app. Android Studio
 supplies Android's tools and the emulator. You will not write any Java or Kotlin, and you will not
