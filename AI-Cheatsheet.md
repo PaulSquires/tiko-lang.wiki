@@ -39,6 +39,12 @@ snippet's output matters it is shown in `'' →` comments.
 14. **A bare integer literal is `integer` (64-bit), not `int32`.** Generic calls that infer
     from it (`outcome.Some( 1 )`, `containers.IndexOf( xs, 3 )`) fail to match. Pass a typed
     variable or `cast( int32, 1 )`.
+15. **Don't drop a `Result` or `Optional`.** A call statement that ignores one is warning
+    `TKO1151` (an error in a `#strict` file). Check it, pass it up with a postfix `?`, or write
+    `discard f( … )`. A `.Value( )` that no `IsOk( )` / `HasValue( )` check covers is warning
+    `TKO1150`: check first, or use `.ValueOr( fallback )`.
+16. **`match` must handle every value.** Only an enum or a sum type can be covered without an
+    `else` arm. Numbers, strings and tuples of booleans need one (`TKO1250`).
 
 ## Files, build and run
 
@@ -54,6 +60,9 @@ snippet's output matters it is shown in `'' →` comments.
 | Name the output | `-o name` (exact, so `-o name.exe` on Windows) |
 | Define a symbol | `-d NAME=value` |
 | Machine-readable errors | `--diagnostics-file <path>` |
+| Silence one warning | `-Wno-TKO1151` (any id) |
+| Profile with gprof | `tiko -profile app.tiko` (Linux targets); the run writes `gmon.out` |
+| Android | `tiko -target android-arm64 -app app.tiko` → a signed `app.apk` of an SDL3 or tkControls program (Windows toolchain; `android-x86_64` for the emulator, `-appbundle` for Play). See [Android](Android) |
 | Every option | `tiko --help` |
 
 Build needs **clang 18+** (not bundled): `C:\Program Files\LLVM\bin\clang.exe`,
@@ -88,6 +97,7 @@ options  = ["-mt"]
 | `tiko clean` | removes what `tiko build` wrote |
 | `tiko test [dirs]` | builds the project's tests into one program and runs it |
 | `tiko doc [dirs]` | writes the modules' API pages into `out/doc/` |
+| `tiko metadata` | prints the project as JSON: targets, profiles, modules |
 
 Diagnostics look like `file.tiko(5,35): error TKO0698: message`, then a caret excerpt.
 Fix the first error first.
@@ -225,6 +235,64 @@ print
 `exit for` / `exit do` / `exit sub` / `exit function` leave; `continue for` / `continue do` skip.
 `for each byref x in xs` lets the loop change elements.
 
+## Match and sum types
+
+`match` is the checked `select case`: it can produce a value, take tuples, UDTs and sum types
+apart, and refuses to compile until every value is handled. A **sum type** is an `enum` whose
+members carry fields; a value holds exactly one variant.
+
+```freebasic
+enum Shape                                   '' a sum type: an enum whose members carry fields
+    Round( r as float64 )
+    Rect( w as float64, h as float64 )
+    Empty
+end enum
+
+function Area( byref s as Shape ) as float64
+    return match s                           '' no else: every variant is handled
+        Round( r )   => 3.14159 * r * r
+        Rect( w, h ) => w * h
+        Empty        => 0
+    end match
+end function
+
+dim as Shape a = Round( 1.0 ), b = Shape.Rect( 2, 3 ), e = Empty
+print Area( a ); Area( b ); Area( e ); " "; cbool( e = Empty )
+
+dim as int32 code = 404
+dim as ustring label = match code            '' a value: pattern => value
+    200        => "OK"
+    400 to 499 => "client error"
+    else       => "other"
+end match
+print label
+
+dim as ustring cmd = "load notes.txt"
+match cmd                                    '' a statement: case arms
+    case "quit", "exit"      : print "bye"
+    case starts "load " rest : print "loading "; rest
+    case else                : print "unknown"
+end match
+
+match ( code >= 400, len( cmd ) > 20 )       '' tuples, with any as a wildcard
+    case ( true, any )   : print "error"
+    case ( false, true ) : print "long"
+    case else            : print "fine"      '' a tuple of booleans still needs else
+end match
+'' →  3.14159 6 0 true
+'' → client error
+'' → loading notes.txt
+'' → error
+```
+
+- Patterns: a value, `a to b`, `is < v`, `p1, p2` (top level), `any`, `( p1, p2 )`, `Point( x, y )`
+  (a UDT field by field), `Variant( x )`, `c as Circle` (a `Shape ptr` that points at a `Circle`),
+  and `starts "pre" rest`. A guard follows the pattern: `case Point( x, y ) if x = y`.
+- At the top level a bare name compares; inside a tuple or UDT pattern it binds.
+- Only `match` reaches a variant's fields. A variant is built as `Round( 1.0 )` or
+  `Shape.Round( 1.0 )`, and `e = Empty` tests which variant a value holds.
+- See [Match](Category-Match) and [Sum Types](Category-Sum-Types).
+
 ## Procedures
 
 ```freebasic
@@ -309,6 +377,43 @@ print calls; add( 1 )
 '' →  2 6
 ```
 
+**Delegates and typed variadics.** A capturing lambda can't be returned or stored, and a
+procedure pointer carries no state. A `delegate` type holds either one, or a method bound to its
+object (`@obj.Method`), so it can be returned, stored in a field or kept in an array.
+
+```freebasic
+type IntOp as delegate function( byval x as int32 ) as int32   '' any procedure, lambda or bound method
+
+function MakeAdder( byval n as int32 ) as IntOp
+    return function[ byval n ]( byval x as int32 ) as int32    '' the closure outlives MakeAdder
+        return x + n
+    end function
+end function
+
+function Twice( byval x as int32 ) as int32
+    return x * 2
+end function
+
+'' Typed variadics: any number of arguments, each converted, received as an array.
+function Sum( nums( ) as const int32 ... ) as int64
+    dim as int64 t = 0
+    for each n in nums
+        t += n
+    next
+    return t
+end function
+
+dim as IntOp ops( 0 to 1 )
+ops( 0 ) = MakeAdder( 5 )
+ops( 1 ) = @Twice
+print ops( 0 )( 10 ); ops( 1 )( 10 ); Sum( ); Sum( 1, 2, 3 )
+'' →  15 20 0 6
+```
+
+A plain `function( … ) as T` type stays a C procedure pointer: a delegate does not convert to
+one. The `...` parameter is the last one, takes no default, and also accepts an array itself
+(`Sum( xs( ) )`, no copy).
+
 ## Arrays
 
 ```freebasic
@@ -346,6 +451,31 @@ print sq( 4 ); ubound( sq )
 '' →  60 1 3 3
 '' →  16 4
 ```
+
+**Spans.** `a( lo to hi )` is part of a one-dimensional array where it already is: no copy.
+A span counts from 0, writes go through to the array, and it passes wherever an array
+parameter is wanted.
+
+```freebasic
+sub DoubleAll( b( ) as int32 )
+    for i as int32 = lbound( b ) to ubound( b )
+        b( i ) *= 2
+    next
+end sub
+
+dim as int32 a( 1 to 6 ) = { 10, 20, 30, 40, 50, 60 }
+dim as span( of int32 ) v = a( 2 to 4 )      '' elements 2 to 4, no copy
+print len( v ); v( 0 )                       '' a span counts from 0
+v( 1 ) = 99                                  '' writes a( 3 )
+DoubleAll( a( 5 to 6 ) )                     '' a span where an array is wanted
+print a( 3 ); a( 5 ); a( 6 )
+'' →  3 20
+'' →  99 100 120
+```
+
+Arrays slice with `( lo to hi )` and strings with `[lo to hi]`. The compiler refuses a span
+in use while its array could be freed or resized, and `-exx` checks what it can't see.
+`span( of T )( p, n )` views `n` elements at a `T ptr`.
 
 For a growable list, prefer `containers.Array( of T )` (see [Containers](#containers)).
 
@@ -468,6 +598,47 @@ end scope                                 '' destructors run here, in reverse or
   type, `v.VisitList( "name", x.f )` for a `containers.Array`. One `Visit` overload per field
   type (a `byref` takes no widening); `VisitList( of U )` is the visitor's one generic and loops
   `visitvalue( "", a[ i ], this )`.
+- `partial type Point … end type` may be written in several blocks (or files of one module),
+  which the compiler pools into one type: the Form Designer's half and yours.
+- `type ParseError mustuse` makes every dropped result of that type warning `TKO1151`, as for
+  `Result`.
+- **`for each` over your own type:** give it `GetIterator( )`, returning an iterator type
+  with `IsValid( ) as boolean`, `Value( )` (the element, `byref` to let the loop write) and
+  `sub MoveNext( )`. A fresh iterator is already on the first element. See
+  [Iterators](Category-Iterators).
+
+```freebasic
+type Countdown                               '' the iterator
+    n as int32
+    declare function IsValid( ) as boolean
+    declare function Value( ) as int32
+    declare sub MoveNext( )
+end type
+function Countdown.IsValid( ) as boolean
+    return n > 0
+end function
+function Countdown.Value( ) as int32
+    return n
+end function
+sub Countdown.MoveNext( )
+    n -= 1
+end sub
+
+type Launch                                  '' iterable: GetIterator( ) hands out a Countdown
+    from_ as int32
+    declare function GetIterator( ) as Countdown
+end type
+function Launch.GetIterator( ) as Countdown
+    return type( from_ )
+end function
+
+dim as Launch l = ( 3 )
+for each i in l
+    print i;
+next
+print
+'' →  3 2 1
+```
 
 **Inheritance and interfaces.**
 
@@ -588,9 +759,56 @@ if t.IsOk( ) = false then print "read failed: "; cbool( len( t.Failure( ).Messag
 '' → read failed: true
 ```
 
-Pass a failure up by returning a new `Fail` built from `inner.Failure( )`. There are no
-exceptions. `assert( cond )` stops the program when built with `-g`, and `-exx` adds bounds
-and null checks.
+**Pass a failure up with a postfix `?`.** `x?` is the value inside `x`. When `x` holds none, the
+enclosing function returns at once with `x`'s failure (or `None`), running its `defer`s and
+destructors on the way out.
+
+```freebasic
+#import "std/outcome"
+using outcome
+
+function ParsePort( byref text as ustring ) as Result( of int32, ustring )
+    var p = valint( text )
+    if str( p ) <> text orelse p < 1 orelse p > 65535 then
+        return Fail( of int32, ustring )( "bad port '" & text & "'" )
+    end if
+    return Ok( of int32, ustring )( cast( int32, p ) )
+end function
+
+function NextPort( byref text as ustring ) as Result( of int32, ustring )
+    dim as int32 p = ParsePort( text )?      '' a failure returns from NextPort here
+    return Ok( of int32, ustring )( p + 1 )
+end function
+
+print NextPort( "8080" ).Value( ); " "; NextPort( "80x" ).Failure( )
+discard ParsePort( "1" )                     '' dropped on purpose: no TKO1151 warning
+'' →  8081 bad port '80x'
+```
+
+- `?` needs a function that returns the same kind (`Result` or `Optional`): not a `sub`, not
+  module-level code (`TKO1331`). An `Optional` can't pass up through a `Result` (`TKO1332`).
+  A different failure type is converted when the function's failure type has a constructor
+  taking it.
+- At the **start** of a statement `?` is still `print`.
+- There are no exceptions. `assert( cond )` stops the program when built with `-g`, and `-exx`
+  adds bounds and null checks.
+
+**Strict files.** `#strict` on its own line makes its file refuse silent lossy conversions and
+turns on the runtime checks in every build: bounds (error 6), null pointers (7), signed overflow
+(20), the procedure's name in the message, and cleanup when a runtime error leaves a procedure.
+It also makes `TKO1151` an error and requires `override` on every overriding method.
+
+```freebasic
+#strict
+dim as int32 total = 7
+dim as int32 half = total \ 2                '' not total / 2: that is a float64 (TKO1340)
+dim as boolean nonzero = total <> 0          '' not total (TKO1341)
+print half; " "; nonzero
+'' →  3 true
+```
+
+A number into an enum needs `cast( Level, n )` (`TKO1342`). Files without `#strict` compile
+as before, and the two mix in one program. See [Strict Files](Category-Strict).
 
 ## Memory and resources
 
@@ -635,6 +853,11 @@ s.Reset( )
 
 `@x` takes an address, `*p` dereferences, `p->field` reaches a field, and `cptr( T ptr, p )`
 casts. Test pointers against `nullptr`.
+
+**Moves.** Returning a local, or passing a temporary `byval`, moves it: the caller gets the
+buffers, nothing is copied. `move( x )` asks for it explicitly and leaves `x` empty but usable:
+`names.Push( move( s ) )` hands over a string's buffer and leaves `s` as `""`. Assigning one
+variable to another still copies. See [Move Semantics](Category-Move-Semantics).
 
 ## Modules and packages
 
@@ -698,9 +921,11 @@ Import with `#import "std/<name>"` and call as `<name>.Function( )`.
 | `std/config` | `LoadToml`, INI files |
 | `std/codec`, `std/hash`, `std/uuids` | base64, hex and URL encoding; checksums and hashes; UUIDs |
 | `std/logs` | `Logger`, sinks, levels, structured fields |
-| `std/net`, `std/http`, `std/tls` | TCP and UDP, `http.Fetch`, TLS |
+| `std/net`, `std/http`, `std/tls` | TCP and UDP, Unix domain sockets (`UnixListener`, `UnixStream`), `http.Fetch`, TLS |
+| `std/hardware` | `GetSystem`, `GetFirmware`, `GetCpu`, `GetDisks`, `GetSmbios` |
 | `std/tui` | terminal UI toolkit |
-| `vendor/sqlite3`, `vendor/cJSON`, `vendor/pcre2`, `vendor/mxml`, `vendor/libpq`, `vendor/mariadb`, `vendor/miniaudio`, `vendor/pl_mpeg`, `vendor/libssh2`, `vendor/libcurl` | C libraries shipped with the toolchain, used through their C API |
+| `vendor/compression/codecs` | `CompressBytes`, `DecompressBytes` (zlib, gzip, deflate, zstd, xz, brotli, lz4, bzip2), `ZipReader`, `ZipWriter` |
+| `vendor/sqlite3`, `vendor/cJSON`, `vendor/pcre2`, `vendor/mxml`, `vendor/libpq`, `vendor/mariadb`, `vendor/miniaudio`, `vendor/pl_mpeg`, `vendor/libssh2`, `vendor/libcurl`, `vendor/zint` | C libraries shipped with the toolchain, used through their C API |
 | `vendor/tkControls`, `vendor/SDL3`, `vendor/raylib6` | cross-platform GUI and graphics |
 | `sys/win` | the Windows API |
 
@@ -747,6 +972,9 @@ print seen.Count( ); " "; seen.Contains( "y" )
 '' → a 1b 2
 '' →  2 true
 ```
+
+`with xs.Emplace( ) … end with` appends a default element and fills it in place; the reference
+is valid until the array next grows. `Push( move( x ) )` adds without a copy.
 
 `Map` and `Set` iterate in no particular order. Use `OrderedMap` / `OrderedSet`, or sort
 `m.Keys( )` / `s.Items( )`. A `Map` key type of your own needs a `derive equal, hash` line, or must extend
@@ -799,17 +1027,17 @@ end select
 
 dim as ustring dir_ = fs.CreateTempDir( "demo" ).Value( )
 dim as ustring p = fs.PathJoin( dir_, "notes.txt" )
-fs.WriteAllText( p, "one" & chr( 10 ) & "two" & chr( 10 ) )
-fs.AppendAllText( p, "three" & chr( 10 ) )
+discard fs.WriteAllText( p, "one" & chr( 10 ) & "two" & chr( 10 ) )   '' a Result: discard says "on purpose"
+discard fs.AppendAllText( p, "three" & chr( 10 ) )
 
 dim lines as containers.Array( of ustring )
 print fs.ReadAllLines( p, lines ).Value( ); " lines"
 for each ln in fs.ReadLines( p )                 '' streaming; each item is a Result
-    print ln.Value( );
+    print ln.ValueOr( "" );
 next
 print
 print fs.PathFileName( p ); " "; fs.PathExtension( p ); " "; fs.Exists( p )
-fs.RemoveDirAll( dir_ )
+discard fs.RemoveDirAll( dir_ )
 
 print os.GetEnv( "SURELY_UNSET_VAR" ).ValueOr( "default" )
 print cbool( os.Args( ).Count( ) >= 1 ); " "; cbool( len( command( 0 ) ) > 0 )   '' argv[0] is the program
@@ -884,6 +1112,11 @@ print cbool( len( PLATFORM ) > 0 ); EDITION; " "; cbool( __LINE__ > 0 )
 ```
 
 - `#cmdline "-mt -d X=1"` puts compiler options in the source.
+- `#embed Notes "notes.txt"` puts a file's bytes in the program as a read-only `ubyte`
+  array, `0 to size - 1`, with a NUL after the last byte, so text reads as
+  `*cast( zstring ptr, @Notes( 0 ) )`. The path is searched like an `#include`; module level
+  only; `public #embed` exports it.
+- `TIKO_OS_ANDROID` is defined for the two Android targets.
 - `#error "msg"`, `#assert`, `TIKO_ARCH_X86_64`, `TIKO_ARCH_ARM64`, `__FB_64BIT__`, `__FB_DEBUG__`
   and `__FB_MT__` are available too.
 - Test the platform with tiko's names, `TIKO_OS_WINDOWS`, `TIKO_OS_LINUX` and `TIKO_OS_MACOS` —
@@ -941,7 +1174,9 @@ tiko accepts older BASIC code, but new code should use the modern forms:
 | `long`, `integer` for counts | `int32`, `int64` |
 | `while … wend` | `do while … loop` |
 | `+` to join strings | `&` |
-| `goto` / `gosub` / `on error` | structured flow, `Result`, `defer` |
+| `goto` / `gosub` / `on error` | structured flow, `Result` with `?`, `defer` |
+| `select case` that must cover an enum | `match` (checked for every value) |
+| an enum tag beside a field for each case | a sum type (`enum` with fields) |
 | `n%`, `s$` suffixes, undeclared variables | `dim as int32 n`, `dim as ustring s` |
 | `#lang "qb"` / `"fblite"` | not supported; the `fb` dialect is the only one |
 
