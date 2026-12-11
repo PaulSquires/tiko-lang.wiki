@@ -34,11 +34,14 @@ Each target has its own triple:
 
 tiko runs whatever `TIKO_CLANG` names. Without it, tiko runs `C:\Program Files\LLVM\bin\clang.exe` on Windows, `/usr/bin/clang` on Linux and Homebrew's `/opt/homebrew/opt/llvm/bin/clang` on macOS, and searches `PATH` only when that file is absent. It takes `llvm-ar` and `llvm-rc` from the same directory. The link uses lld; on Linux it falls back to the system `ld` when there is no `ld.lld` beside clang or in `/usr/bin`. On macOS the link uses Apple's linker and the macOS SDK from Xcode's Command Line Tools, and it searches Homebrew's `/opt/homebrew/lib` after your own library paths.
 
-If clang is not there, tiko says so and stops:
+If clang is not there, tiko says so before it starts. The build still checks the program and reports its errors, as `tiko check` does, then stops:
 
 ```
+tiko-lang: warning TKO0124: LLVM is not installed: no clang was found, so this build cannot produce code -- install LLVM 18 or newer, or set TIKO_CLANG; 'tiko check' needs neither
 tiko-lang: error TKO0111: no usable toolchain: clang not found at 'C:/nope/clang.exe' -- set TIKO_CLANG to the clang to use
 ```
+
+`tiko check` (or `--frontend-only`) checks a program without clang and does not report TKO0111.
 
 ## Inline ASM
 
