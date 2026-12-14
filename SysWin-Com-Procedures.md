@@ -139,11 +139,6 @@ The forms by name and by CLSID create **in-process servers only** (DLLs): an app
 such as `Excel.Application` is not started; use [GetCom](#getcom) to attach to one that is
 running.
 
-Two overloads take two strings, so a call with two string literals is ambiguous. To pass a
-licence key, put it in a `wstring` variable. The CLSID-and-IID text form converts the IID with
-`CLSIDFromProgID`, which does not accept an interface ID, so it returns `NULL`; convert both
-with [GetGuid](#getguid) and use the CLSID-and-IID form instead.
-
 | Parameter | Meaning |
 | --- | --- |
 | `wszProgID` | A ProgID, or a CLSID as text. |
