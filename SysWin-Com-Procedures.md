@@ -129,7 +129,7 @@ reference.
 - **By CLSID**, optionally with an IID: the result is `IUnknown`, or the interface `riid`.
 - **From a DLL file** (`wszLibName`, the full path): the DLL is loaded if it is not already, and
   the object is created through its exported `DllGetClassObject`, **without the class being
-  registered**. With a licence key the class object is requested as `IClassFactory` and its
+  registered**. With a licence key the class object is requested as `IClassFactory2` and its
   `IClassFactory2::CreateInstanceLic` is called. This suits plain in-process servers; it does
   not suit system components (XML, ADO, DirectX …), parts of applications such as Office,
   add-ins and snap-ins, or visual ActiveX controls, which need their container. Do not free the
