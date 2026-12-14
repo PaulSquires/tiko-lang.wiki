@@ -19,11 +19,6 @@ The model to keep in mind:
 - **It initialises COM.** Every constructor calls `CoInitialize( NULL )` and the destructor
   calls `CoUninitialize()` to match, so a program that only uses `CDispInvoke` needs neither.
   One that calls `CoInitialize` itself must destroy its `CDispInvoke`s before `CoUninitialize`.
-- **Creating an object from a ProgID** (`"Scripting.Dictionary"`) keeps the pointer the object
-  returns for `IUnknown` and does not ask it for `IDispatch`. For most scripting objects the two
-  are the same; for some, `WScript.Shell` among them, they are not, and the first call crashes.
-  Create those from their CLSID instead, which asks for `IDispatch`: see
-  [Constructor](#constructor).
 - **Errors are reported, not raised.** Each call stores its `HRESULT`;
   [GetLastResult](#getlastresult-setresult) returns it and [GetErrorInfo](#geterrorinfo)
   describes it. A failed call returns an empty `DVARIANT`.
