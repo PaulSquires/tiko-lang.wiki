@@ -144,21 +144,13 @@ Every form first initialises COM on the thread.
   reference. Any other type gives an empty `CDispInvoke`. This is how an object returned by
   [Get](#get) or [Invoke](#invoke) becomes callable.
 - **A ProgID or CLSID string**, such as `"Scripting.Dictionary"` or a CLSID in braces
-  (`"{…}"`), with an optional licence key: creates an in-process object. The pointer kept is the
-  object's `IUnknown`, not asked for `IDispatch`; see the introduction.
-- **A CLSID string and an IID string**: has the same parameter types as the form above. With two
-  string literals the build stops with an internal compiler error; with two `wstring` variables
-  it compiles, but did not create `Scripting.Dictionary` from its CLSID and the IID of
-  `IDictionary` in a test. Use the `CLSID` and `IID` form instead.
+  (`"{…}"`), with an optional licence key: creates an in-process object.
 - **A `CLSID`**, optionally with an `IID`: creates an in-process object and asks it for
   `IDispatch`. If the object has none, the pointer it returned is kept anyway, and calls on it
   are not safe.
 - **A DLL path, a CLSID and an IID** (as GUIDs or strings), with an optional licence key: loads
   the DLL itself and creates the object from its class factory, without the registry. Ask for
-  `IID_IDispatch` or a dual interface. This suits only in-process components that are not part
-  of Windows or of an application and do not need a container. Do not pass a licence key to
-  these forms: with one they ask the DLL for `IClassFactory` and then call it as an
-  `IClassFactory2`.
+  `IID_IDispatch` or a dual interface.
 
 | Parameter | Meaning |
 | --- | --- |
