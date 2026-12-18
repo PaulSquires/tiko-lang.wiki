@@ -36,7 +36,7 @@ What it does depends on the type of `k`:
 | `boolean` | 1 for true, 0 for false |
 | an enum | its value, as a 32-bit integer |
 | `single`, `double` | from the value's bits; `-0.0` hashes like `0.0`, because they compare equal |
-| `string` | its characters, **up to the first NUL** |
+| `string` | all of its `Len` bytes, `Chr( 0 )` included |
 | `ustring` | all of its code units |
 | `zstring ptr`, `wstring ptr`, `zstring * N`, `wstring * N` | the characters, up to the terminating NUL |
 | any other pointer or procedure pointer | the address, mixed through `containers.HashInt` |
@@ -59,7 +59,7 @@ error TKO1266: hashvalue( ) cannot hash 'cell': it is not a built-in type, has n
 
 The values are the ones `containers.HashOf` gives for the same value, and they are the same on every target, except that a `wstring` is 4 bytes on Linux and 2 on Windows.
 
-A `string` stops at its first NUL, so `chr( 0 ) & "x"` hashes like `""`. That is a collision only: `=` still tells them apart, so a Map keeps both. A `ustring` hashes all of its code units.
+A `string` hashes every byte, an embedded `Chr( 0 )` included, as `=` compares them, so `chr( 0 ) & "x"` and `""` hash differently. A `ustring` hashes all of its code units. A `zstring ptr` or a literal stops at its terminating NUL, as its `Len` does.
 
 ## Examples
 
@@ -90,7 +90,7 @@ print cbool( hashvalue( s ) = hashvalue( "abc" ) )            '' ...so a literal
 print cbool( hashvalue( 0.0 ) = hashvalue( -0.0 ) )           '' equal floats, equal hashes
 print cbool( hashvalue( p ) = hashvalue( q ) )                '' derive hash: from the fields
 print cbool( hashvalue( t ) = t.HashOf( ) )                   '' a Hashable: its HashOf( )
-print cbool( hashvalue( chr( 0 ) & "x" ) = hashvalue( "" ) )  '' a string stops at its first NUL
+print cbool( hashvalue( chr( 0 ) & "x" ) <> hashvalue( "" ) ) '' a string hashes every byte
 ```
 
 ```

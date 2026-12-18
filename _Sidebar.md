@@ -74,10 +74,12 @@
 - [tkControls](Category-tkControls)
 - [sys/win](Category-Sys-Win)
 - [Goroutines and Channels](Category-Goroutines-and-Channels)
+- [Async and Await](Category-Async-Await)
 - [LLVM Backend](Category-LLVM-Backend)
 - [tiko build](Category-Tiko-Build)
 - [tiko test](Category-Tiko-Test)
 - [tiko doc](Category-Tiko-Doc)
+- [Packages from the index](Category-Tiko-Packages)
 - [__TIKO_COMPILER__](Category-Tiko-Compiler-Define)
 
 ### FreeBASIC manual

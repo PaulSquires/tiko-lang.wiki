@@ -9,6 +9,7 @@ Looking for a function by what it does? The [Function Finder](Function-Finder) g
 ## The tiko language
 
 - [Generics](Category-Generics) — 1 pages
+- [Compile-Time Execution](Category-Compile-Time-Execution) — 1 pages
 - [Interfaces](Category-Interfaces) — 5 pages
 - [For Each](Category-For-Each) — 5 pages
 - [Iterators](Category-Iterators) — 1 pages
@@ -53,11 +54,13 @@ Looking for a function by what it does? The [Function Finder](Function-Finder) g
 - [BitSet](Category-BitSet) — 1 pages
 - [Optional](Category-Optional) — 7 pages
 - [OS](Category-OS) — 1 pages
+- [CLI](Category-CLI) — 1 pages
 - [Hardware](Category-Hardware) — 1 pages
 - [Process](Category-Process) — 1 pages
 - [Net](Category-Net) — 1 pages
-- [HTTP and TLS](Category-Http) — 1 pages
+- [HTTP and TLS](Category-Http) — 13 pages
 - [Config](Category-Config) — 1 pages
+- [JSON](Category-JSON) — 1 pages
 - [Result](Category-Result) — 10 pages
 - [Smart Pointers](Category-Smart-Pointers) — 12 pages
 - [Date and Time (Chrono)](Category-Date-and-Time-Chrono) — 191 pages
@@ -71,10 +74,13 @@ Looking for a function by what it does? The [Function Finder](Function-Finder) g
 - [tkControls](Category-tkControls) — 38 pages
 - [sys/win](Category-Sys-Win) — 111 pages
 - [Goroutines and Channels](Category-Goroutines-and-Channels) — 13 pages
+- [Async and Await](Category-Async-Await) — 63 pages
+- [Atomics](Category-Atomics) — 1 pages
 - [LLVM Backend](Category-LLVM-Backend) — 1 pages
 - [tiko build](Category-Tiko-Build) — 1 pages
 - [tiko test](Category-Tiko-Test) — 1 pages
 - [tiko doc](Category-Tiko-Doc) — 1 pages
+- [Packages from the index](Category-Tiko-Packages) — 1 pages
 - [__TIKO_COMPILER__](Category-Tiko-Compiler-Define) — 1 pages
 
 ## Compatibility reference (the FreeBASIC manual)

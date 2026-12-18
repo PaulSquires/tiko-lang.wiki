@@ -4,7 +4,7 @@
 
 > 📘 **Start with:** [Vendor Packages](Vendor-Packages), what a vendor package is and how `link static` and `link dynamic` work.
 >
-> 📖 **In the book:** [Chapter 25, Files over the network](https://tiko-lang.net/book/ch25-files-processes.html#files-over-the-network-ftp-and-sftp). Measured with libcurl 8.23.0 and tiko, against vsftpd 3.0 and OpenSSH 8.9 servers, on Windows, Linux (x86-64 and arm64) and macOS.
+> 📖 **In the book:** [Chapter 26, Files over the network](https://tiko-lang.net/book/ch26-files-processes.html#files-over-the-network-ftp-and-sftp). Measured with libcurl 8.23.0 and tiko, against vsftpd 3.0 and OpenSSH 8.9 servers, on Windows, Linux (x86-64 and arm64) and macOS.
 
 Files move between computers over **FTP** (plain, and encrypted as **FTPS**) and over SSH as **SFTP** and **SCP**. **libcurl** speaks all four behind one interface: a URL says where, a handful of options say how, and `curl_easy_perform` does it.
 

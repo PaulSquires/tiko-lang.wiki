@@ -4,7 +4,7 @@
 
 > 📘 **Start with:** [Vendor Packages](Vendor-Packages), what a vendor package is and how `link static` and `link dynamic` work.
 >
-> 📖 **In the book:** [Chapter 28, Sound and video](https://tiko-lang.net/book/ch28-logging-tui-sqlite.html#sound-and-video). Measured with pl_mpeg (c871f2b) and tiko on Windows, Linux and macOS.
+> 📖 **In the book:** [Chapter 29, Sound and video](https://tiko-lang.net/book/ch29-logging-tui-sqlite.html#sound-and-video). Measured with pl_mpeg (c871f2b) and tiko on Windows, Linux and macOS.
 
 [pl_mpeg](https://github.com/phoboslab/pl_mpeg) is a video decoder in one C file: MPEG-1 video, MP2 audio, and the MPEG program stream (`.mpg`) that carries them. It decodes fast, needs nothing else, and hands over plain YCbCr planes and float samples -- the right size of tool for a game's cutscene, an intro, or a video in a kiosk, where the file is yours to prepare.
 

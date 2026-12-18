@@ -134,6 +134,8 @@ See Runtime Error Codes for a listing of runtime error numbers and their associa
 
  No user error code range is defined. If [`Error`](Error) is used to set an error code it is wise to use high values to avoid collisions with the list of built-in error codes. (This built-in list may be expanded later.)
 
+ A tiko program compiled without `-O` already stops on an array index out of bounds (error 6) and a null pointer (error 7) in its own `.tiko` files: see [`-fno-checks`](Compiler-Option-Fno-Checks).
+
  tiko adds one code to the list: **20**, *integer overflow*, raised by programs built with [`-eoverflow`](Compiler-Option-Eoverflow). With [`-etrace`](Compiler-Option-Etrace), an error no handler takes is followed by the chain of procedure calls that led to it. With [`-fcleanup-on-error`](Compiler-Option-Fcleanup-On-Error), the destructors and `defer`s of the procedures an error leaves run before its handler, or before the abort. New code reports failures with [Result and `?`](Category-Error-Propagation) instead.
 
 'On \[Local\] Error Goto' statement use

@@ -333,7 +333,7 @@ TryReceive rather than Receive is the whole point of that loop: the UI thread dr
 - **Cheap goroutines.** Thousands, not millions -- see [What A Goroutine Is](#what-a-goroutine-is----read-this-once).
 - **Send/Sync markers, or any data-race detection.** They need a type system tiko does not have, and a marker the compiler cannot enforce is documentation in a costume.
 - **Forced cancellation.** Argued above.
-- **A value returned from a goroutine.** Go has none either; the channel is the return path.
+- **A value returned from a goroutine to a goroutine.** Go has none either; the channel is the return path. An async task can wait for one: `await spawn`, in [Async and Await](Category-Async-Await#goroutines-and-channels).
 - **WithDeadline.** WithTimeout covers it without dragging std/chrono into every program that wants cancellation.
 - **sync.Once, RWMutex, a scoped lock guard.** Worth having, orthogonal to this, and MutexCreate/MutexLock already exist.
 - **Broadcast channels, priorities, peek.** A channel is a FIFO queue, and each item goes to exactly one receiver.

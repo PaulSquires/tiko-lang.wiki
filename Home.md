@@ -22,6 +22,7 @@ tiko is a compiled, statically typed programming language for building fast, sel
 | | |
 |---|---|
 | [Goroutines Tutorial](Modern-Goroutines-Tutorial) | Concurrency from the first `spawn` to cancellation |
+| [Async and Await Tutorial](Modern-Async-Await-Tutorial) | Tasks on one thread: `async`, `await`, cancellation, `WhenAll` |
 | [Reflection Tutorial](Reflection-Tutorial) | Let the compiler write a type's `=`, `<`, hash and `ToText( )` with `derive`; hash any key with `hashvalue`; print, walk and parse enums with `enumname`, `enumcount` and `enumvalue`; serialise a type with `visitfields` |
 | [Interfaces Tutorial](Interfaces-Tutorial) | One program written twice, with an abstract base type and with interfaces and classes; then properties, generic interfaces and constraints |
 | [PCRE2 Tutorial](PCRE2-Tutorial) | Regular expressions from `vendor/pcre2`: find matches and groups, replace, keep a pattern from outside the program in bounds, and ship the program |
@@ -33,7 +34,7 @@ tiko is a compiled, statically typed programming language for building fast, sel
 | [Compression Tutorial](Compression-Tutorial) | gzip, zip, zstd, xz, brotli, lz4 and bzip2 from `vendor/compression`: the tiko layer `codecs` (bytes, streams, files, .zip, the format detected), then each library's own C API; choose a format, notice damage, and ship the program |
 | [SSH Tutorial](SSH-Tutorial) | An SSH server from `vendor/libssh2`: connect and check the host key, log in with a key, files over SFTP, run a command, and ship the program |
 | [FTP, FTPS and SFTP Tutorial](FTP-Tutorial) | Files over FTP, FTPS, SFTP and SCP from `vendor/libcurl`: upload, list, download, the typed option setters, encryption, host keys, progress and resume, and ship the program |
-| [Packages and Modules Tutorial](Packages-and-Modules-Tutorial) | `#import` the standard library, a C library from `vendor` with `link static` or `link dynamic`, and modules of your own |
+| [Packages and Modules Tutorial](Packages-and-Modules-Tutorial) | `#import` the standard library, a C library from `vendor` with `link static` or `link dynamic`, modules of your own, and packages from the index with `tiko add` |
 | [tiko c2t Tutorial](C2t-Tutorial) | Translate a C library's header with `tiko c2t`, then use it with `#include` and `#foreignlib` |
 | [Notepad Tutorial](Notepad2-Tutorial) | A text editor from tkControls and tkApp, built from one source for Windows, Linux and macOS: menus, status bar, Find, unsaved-changes prompt, and a self-test that drives the window |
 | [Android Setup Tutorial](Android-Setup-Tutorial) | Set up a Windows PC with Android Studio, then build, install and run a tkControls app on the emulator or a phone |
@@ -64,7 +65,7 @@ Every listing in the book is a real program, compiled and run on Windows, Linux 
 
 ## The language
 
-[Generics](Category-Generics) · [Interfaces](Category-Interfaces) · [Iterator Protocol](Category-Iterators) · [For Each](Category-For-Each) · [Tuples](Category-Tuples) · [Array Results](Category-Array-Results) · [Collection Initializers](Category-Collection-Initializers) · [Defer](Category-Defer) · [Match](Category-Match) · [Lambdas](Category-Lambdas) · [Delegates](Category-Delegates) · [Error Propagation](Category-Error-Propagation) · [Strict Files](Category-Strict) · [Block Strings](Category-Block-Strings) · [String Interpolation](Category-String-Interpolation) · [Partial Types](Category-Partial-Types) · [Embed](Category-Embed) · [Typed Variadics](Category-Typed-Variadics) · [UString](Category-UString) · [Fixed-Width Types](Category-Fixed-Width-Types) · [Nullptr](Category-Nullptr) · [Goroutines and Channels](Category-Goroutines-and-Channels)
+[Generics](Category-Generics) · [Interfaces](Category-Interfaces) · [Iterator Protocol](Category-Iterators) · [For Each](Category-For-Each) · [Tuples](Category-Tuples) · [Array Results](Category-Array-Results) · [Collection Initializers](Category-Collection-Initializers) · [Defer](Category-Defer) · [Match](Category-Match) · [Lambdas](Category-Lambdas) · [Delegates](Category-Delegates) · [Error Propagation](Category-Error-Propagation) · [Strict Files](Category-Strict) · [Block Strings](Category-Block-Strings) · [String Interpolation](Category-String-Interpolation) · [Partial Types](Category-Partial-Types) · [Embed](Category-Embed) · [Typed Variadics](Category-Typed-Variadics) · [UString](Category-UString) · [Fixed-Width Types](Category-Fixed-Width-Types) · [Nullptr](Category-Nullptr) · [Goroutines and Channels](Category-Goroutines-and-Channels) · [Async and Await](Category-Async-Await)
 
 ## The standard library
 
@@ -72,11 +73,11 @@ Every listing in the book is a real program, compiled and run on Windows, Linux 
 
 **Values and text:** [Optional](Category-Optional) · [Result](Category-Result) · [SharedPtr and WeakPtr](Category-Smart-Pointers) · [String Library](Category-String-Library) · [Format](Category-Format) · [Codec](Category-Codec) · [Hash](Category-Hash) · [UUID](Category-UUID)
 
-**System and numbers:** [Chrono Date and Time](Category-Date-and-Time-Chrono) · [Time Zones](Category-Time-Zones) · [Filesystem Library](Category-Filesystem) · [File Streams](Category-File-Streams) · [OS](Category-OS) · [Hardware](Category-Hardware) · [Process](Category-Process) · [Net](Category-Net) · [HTTP and TLS](Category-Http) · [Config](Category-Config) · [Math Library](Category-Math-Library) · [Finance](Category-Finance) · [Logging](Category-Logging) · [Terminal TUI Library](Category-Terminal-TUI-Library)
+**System and numbers:** [Chrono Date and Time](Category-Date-and-Time-Chrono) · [Time Zones](Category-Time-Zones) · [Filesystem Library](Category-Filesystem) · [File Streams](Category-File-Streams) · [OS](Category-OS) · [CLI](Category-CLI) · [Hardware](Category-Hardware) · [Process](Category-Process) · [Net](Category-Net) · [HTTP and TLS](Category-Http) · [Config](Category-Config) · [JSON](Category-JSON) · [Math Library](Category-Math-Library) · [Finance](Category-Finance) · [Logging](Category-Logging) · [Terminal TUI Library](Category-Terminal-TUI-Library)
 
 ## The toolchain
 
-[tiko build](Category-Tiko-Build) · [tiko test](Category-Tiko-Test) · [tiko doc](Category-Tiko-Doc) · [C Header Import](Category-C-Header-Import) · [Foreign Library Linking](Category-Foreign-Library-Linking) · [LLVM Backend](Category-LLVM-Backend) · [__TIKO_COMPILER__](Category-Tiko-Compiler-Define)
+[tiko build](Category-Tiko-Build) · [tiko test](Category-Tiko-Test) · [tiko doc](Category-Tiko-Doc) · [Packages from the index](Category-Tiko-Packages) · [C Header Import](Category-C-Header-Import) · [Foreign Library Linking](Category-Foreign-Library-Linking) · [LLVM Backend](Category-LLVM-Backend) · [__TIKO_COMPILER__](Category-Tiko-Compiler-Define)
 
 ---
 

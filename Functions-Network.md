@@ -2,11 +2,11 @@
 
 # Networking
 
-The functions to look up hosts, connect over TCP and UDP, parse and build URLs, fetch web pages over HTTP and HTTPS, grouped by what you want to do. The **From** column says what a program needs before it can call one:
+The functions to look up hosts, connect over TCP and UDP, parse and build URLs, fetch and serve web pages over HTTP and HTTPS, grouped by what you want to do. The **From** column says what a program needs before it can call one:
 
 - `std/<Name>`: `#import "std/<Name>"`, then `using <Name>` to call it by its bare name.
 
-Jump to: [Parse, print and classify IP addresses](#parse-print-and-classify-ip-addresses) · [Look up a host name](#look-up-a-host-name) · [Connect to a TCP server](#connect-to-a-tcp-server) · [Read and write a TCP connection](#read-and-write-a-tcp-connection) · [Accept TCP connections](#accept-tcp-connections) · [Send and receive UDP datagrams](#send-and-receive-udp-datagrams) · [Talk to a program on this machine through a Unix socket](#talk-to-a-program-on-this-machine-through-a-unix-socket) · [Take a URL apart and build one](#take-a-url-apart-and-build-one) · [Read and build query strings](#read-and-build-query-strings) · [Find out why a network call failed](#find-out-why-a-network-call-failed) · [Fetch a web page or call a web API](#fetch-a-web-page-or-call-a-web-api) · [Read a large download as it arrives](#read-a-large-download-as-it-arrives) · [Encrypt a connection with TLS](#encrypt-a-connection-with-tls) · [Find out why an HTTP request or TLS handshake failed](#find-out-why-an-http-request-or-tls-handshake-failed)
+Jump to: [Parse, print and classify IP addresses](#parse-print-and-classify-ip-addresses) · [Look up a host name](#look-up-a-host-name) · [Connect to a TCP server](#connect-to-a-tcp-server) · [Read and write a TCP connection](#read-and-write-a-tcp-connection) · [Accept TCP connections](#accept-tcp-connections) · [Send and receive UDP datagrams](#send-and-receive-udp-datagrams) · [Talk to a program on this machine through a Unix socket](#talk-to-a-program-on-this-machine-through-a-unix-socket) · [Take a URL apart and build one](#take-a-url-apart-and-build-one) · [Read and build query strings](#read-and-build-query-strings) · [Find out why a network call failed](#find-out-why-a-network-call-failed) · [Connect, accept, read and write TCP from async code](#connect-accept-read-and-write-tcp-from-async-code) · [Send and receive UDP datagrams from async code](#send-and-receive-udp-datagrams-from-async-code) · [Encrypt an async connection with TLS](#encrypt-an-async-connection-with-tls) · [Fetch a web page or call a web API](#fetch-a-web-page-or-call-a-web-api) · [Read a large download as it arrives](#read-a-large-download-as-it-arrives) · [Fetch a web page from async code](#fetch-a-web-page-from-async-code) · [Serve HTTP from async code](#serve-http-from-async-code) · [Encrypt a connection with TLS](#encrypt-a-connection-with-tls) · [Find out why an HTTP request or TLS handshake failed](#find-out-why-an-http-request-or-tls-handshake-failed)
 
 ## Parse, print and classify IP addresses
 
@@ -110,6 +110,41 @@ Jump to: [Parse, print and classify IP addresses](#parse-print-and-classify-ip-a
 | [NetError](Category-Net#errors) | Holds why a network call failed: a code, the system's number and a message. | `std/net` |
 | [NetErrorMessage](Category-Net#errors) | Returns the fixed English text for a NetErrorCode. | `std/net` |
 
+## Connect, accept, read and write TCP from async code
+
+| Function | What it does | From |
+|---|---|---|
+| [Connect](Modern-Aio-Connect) (aio) | Returns an awaitable that opens a TCP connection to an address, giving a StreamResult. | `std/aio` |
+| [ConnectHost](Modern-Aio-ConnectHost) (aio) | Returns a task that looks up a host name and connects to the first address that answers. | `std/aio` |
+| [TcpListener](Modern-Aio-TcpListener) (aio) | Holds a listening TCP socket whose Accept is awaited, for a server on the async loop. | `std/aio` |
+| [TcpListener.Bind](Modern-Aio-TcpListener-Bind) (aio) | Binds a listener to an address and starts listening; port 0 lets the system pick one. | `std/aio` |
+| [TcpListener.Accept](Modern-Aio-TcpListener-Accept) (aio) | Returns an awaitable that waits for the next connection and gives it as a StreamResult. | `std/aio` |
+| [TcpStream](Modern-Aio-TcpStream) (aio) | Holds a TCP connection whose reads and writes are awaited, with owned buffers. | `std/aio` |
+| [TcpStream.Read](Modern-Aio-TcpStream-Read) (aio) | Returns an awaitable that reads into an owned buffer; 0 bytes back means the peer closed. | `std/aio` |
+| [TcpStream.WriteAll](Modern-Aio-TcpStream-WriteAll) (aio) | Returns an awaitable that sends every byte of an owned buffer, then gives the buffer back. | `std/aio` |
+| [TcpStream.Close](Modern-Aio-TcpStream-Close) (aio) | Lets this handle go; the connection closes when its last handle does. | `std/aio` |
+| [ReadLines](Modern-Aio-ReadLines) (aio) | Returns an async stream of a connection's text, a line at a time, for for each await. | `std/aio` |
+
+## Send and receive UDP datagrams from async code
+
+| Function | What it does | From |
+|---|---|---|
+| [UdpSocket](Modern-Aio-UdpSocket) (aio) | Holds a UDP socket whose sends and receives are awaited, with owned buffers. | `std/aio` |
+| [UdpSocket.SendTo](Modern-Aio-UdpSocket-SendTo) (aio) | Returns an awaitable that sends a buffer as one datagram to an address. | `std/aio` |
+| [UdpSocket.ReceiveFrom](Modern-Aio-UdpSocket-ReceiveFrom) (aio) | Returns an awaitable that waits for the next datagram and gives its bytes and its sender. | `std/aio` |
+
+## Encrypt an async connection with TLS
+
+| Function | What it does | From |
+|---|---|---|
+| [TlsStream](Modern-Aio-TlsStream) (aio) | Holds a TLS connection over an aio.TcpStream; the handshake, reads and writes are awaited. | `std/aio` |
+| [TlsStream.Connect](Modern-Aio-TlsStream-Connect) (aio) | Returns a task that shakes hands as a TLS client over a connected aio.TcpStream. | `std/aio` |
+| [TlsStream.Accept](Modern-Aio-TlsStream-Accept) (aio) | Returns a task that shakes hands as a TLS server over an accepted aio.TcpStream. | `std/aio` |
+| [TlsStream.Read](Modern-Aio-TlsStream-Read) (aio) | Returns a task that reads decrypted bytes into an owned buffer; 0 bytes is the end. | `std/aio` |
+| [TlsStream.WriteAll](Modern-Aio-TlsStream-WriteAll) (aio) | Returns a task that encrypts and sends every byte of an owned buffer, then gives it back. | `std/aio` |
+| [TlsStream.Close](Modern-Aio-TlsStream-Close) (aio) | Returns a task that sends close_notify, then lets the TCP handle go. | `std/aio` |
+| [ReadLines](Modern-Aio-ReadLines) (aio) | Returns an async stream of a connection's text, a line at a time, for for each await. | `std/aio` |
+
 ## Fetch a web page or call a web API
 
 | Function | What it does | From |
@@ -134,6 +169,28 @@ Jump to: [Parse, print and classify IP addresses](#parse-print-and-classify-ip-a
 |---|---|---|
 | [Client.Open](Category-Http#reading-a-body-as-it-arrives) | Sends a request and hands the body over as a stream to read at your own pace. | `std/http` |
 | [ResponseStream](Category-Http#reading-a-body-as-it-arrives) | Reads a response body as a stream and gives the connection back when closed. | `std/http` |
+
+## Fetch a web page from async code
+
+| Function | What it does | From |
+|---|---|---|
+| [AsyncClient](Modern-Http-AsyncClient) | Holds HTTP request settings and reused connections, with every request awaited. | `std/http` |
+| [AsyncClient.Send](Modern-Http-AsyncClient-Send) | Returns a task that sends a Request, follows redirects and reads the whole reply. | `std/http` |
+| [AsyncClient.Fetch](Modern-Http-AsyncClient-Fetch) | Returns a task that GETs a URL, following redirects, and reads the whole reply. | `std/http` |
+| [AsyncClient.Open](Modern-Http-AsyncClient-Open) | Returns a task that sends a request and stops after the head, leaving the body to walk. | `std/http` |
+| [FetchAsync](Modern-Http-FetchAsync) | Returns a task that GETs a URL on a fresh AsyncClient with the defaults. | `std/http` |
+| [PostAsync](Modern-Http-PostAsync) | Returns a task that POSTs a text body to a URL on a fresh AsyncClient. | `std/http` |
+| [AsyncResponse](Modern-Http-AsyncResponse) | Holds a reply's status and headers, with its body left to read as an async stream. | `std/http` |
+| [AsyncResponse.Body](Modern-Http-AsyncResponse-Body) | Returns the body as an async stream of byte chunks, read as they arrive. | `std/http` |
+
+## Serve HTTP from async code
+
+| Function | What it does | From |
+|---|---|---|
+| [Server](Modern-Http-Server) | Holds an HTTP/1.1 server on the async loop: a handler task answers each request. | `std/http` |
+| [Server.Listen](Modern-Http-Server-Listen) | Binds the server to an "ip:port" address; port 0 picks a free one, which Port( ) gives. | `std/http` |
+| [Server.Serve](Modern-Http-Server-Serve) | Returns a task that accepts and serves connections until Close is called. | `std/http` |
+| [Server.Close](Modern-Http-Server-Close) | Stops accepting and cancels every connection, a handler in flight included. | `std/http` |
 
 ## Encrypt a connection with TLS
 

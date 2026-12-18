@@ -4,7 +4,7 @@
 
 > 📘 **Start with:** [Vendor Packages](Vendor-Packages), what a vendor package is and how `link static` and `link dynamic` work.
 >
-> 📖 **In the book:** [Chapter 28, Sound and video](https://tiko-lang.net/book/ch28-logging-tui-sqlite.html#sound-and-video). Measured with miniaudio 0.11.26 and tiko on Windows, Linux and macOS.
+> 📖 **In the book:** [Chapter 29, Sound and video](https://tiko-lang.net/book/ch29-logging-tui-sqlite.html#sound-and-video). Measured with miniaudio 0.11.26 and tiko on Windows, Linux and macOS.
 
 [miniaudio](https://miniaud.io) is an audio library in one C file: it plays and records through the system's own audio (WASAPI, DirectSound, WinMM; PulseAudio, ALSA, JACK; Core Audio), decodes WAV, FLAC, MP3 and Ogg Vorbis, and mixes sounds with a high-level engine -- volume, panning, fades, groups, 3D positions, streaming.
 

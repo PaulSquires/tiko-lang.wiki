@@ -53,6 +53,7 @@ Each of these is a diagnostic, not a silent difference:
 | Program | fbc 1.20 | tiko |
 | --- | --- | --- |
 | `#define run 5` -- a name fbc's runtime predeclares | `error 4: Duplicated definition` | accepted: `print run` prints 5 |
+| `type Box` and `type Box( of T )`, or `type Box( of T )` and `type Box( of T, U )`, in one scope | `error 4: Duplicated definition, Box` | accepted: one type per number of type parameters, and a reference takes the one whose count it writes (see [Generics](Category-Generics#one-name-several-counts)) |
 | `F( 5 )` where `F` is overloaded, one overload takes `byref w as const W`, and `W` has `constructor( byval n as long )` | `error 99: No matching overloaded function` | accepted: the constructor builds a temporary `W` and that overload runs |
 | `declare function F( byval x as long ) as long` then `declare function F overload( byref s as string ) as string` -- `OVERLOAD` on a later declaration only | `error 4: Duplicated definition` | accepted: both are one overload set, and each call picks by signature |
 | the same with `function F overload( ... )`, a definition, after the plain `declare` -- or after `windows.bi`'s `GetWindowText`, `GetWindowRect` | `error 40: Return type here does not match DECLARE prototype` | accepted, as above |

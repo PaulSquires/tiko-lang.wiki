@@ -4,7 +4,7 @@
 
 > 📘 **Step by step, one library each:** [SQLite](SQLite-Tutorial) · [PCRE2](PCRE2-Tutorial) · [Mini-XML](MXML-Tutorial) · [PostgreSQL](PostgreSQL-Tutorial) · [MySQL](MySQL-Tutorial) · [Compression](Compression-Tutorial) · [SSH](SSH-Tutorial) · [FTP and SFTP](FTP-Tutorial) · [miniaudio](Miniaudio-Tutorial) · [pl_mpeg](PL-MPEG-Tutorial) · [raylib](Raylib-Tutorial) · [GLFW](GLFW-Tutorial) · [SDL3](SDL3-Tutorial)
 >
-> 📖 **In the book:** [Chapter 30, Using C Libraries](https://tiko-lang.net/book/ch30-c-libraries.html) covers the same ground in one chapter. Every program on these pages is one of its listings, compiled and run on Windows and Linux with tiko.
+> 📖 **In the book:** [Chapter 31, Using C Libraries](https://tiko-lang.net/book/ch31-c-libraries.html) covers the same ground in one chapter. Every program on these pages is one of its listings, compiled and run on Windows and Linux with tiko.
 
 Most of the code a program might want already exists as a C library: databases, graphics, sound, compression, networking. tiko uses a C library directly. [`#cinclude`](modern-Cinclude) reads the library's own header, so you write no declarations, and [`#foreignlib`](Category-Foreign-Library-Linking) links the library's file. This page covers what is the same for every library. The four tutorials above then take one library each from its download page to a running program.
 
@@ -200,7 +200,7 @@ public #cinclude once "../../vendor/raylib/raylib.h"
 #endif
 ```
 
-A program then needs one line, `#import "raylib"`. Install the module for every program by putting its folder in a directory named in **`TIKO_PATH`** (`;`-separated on Windows, `:` on Linux and macOS). A module may not use `#cmdline`, so a library whose headers need `-cinclude` (SDL3's do) is still best kept as a binding header. The book's [chapter 30](https://tiko-lang.net/book/ch30-c-libraries.html#a-binding-module) has the whole project, and every [vendor package](Vendor-Packages) is one.
+A program then needs one line, `#import "raylib"`. Install the module for every program by putting its folder in a directory named in **`TIKO_PATH`** (`;`-separated on Windows, `:` on Linux and macOS). A module may not use `#cmdline`, so a library whose headers need `-cinclude` (SDL3's do) is still best kept as a binding header. The book's [chapter 31](https://tiko-lang.net/book/ch31-c-libraries.html#a-binding-module) has the whole project, and every [vendor package](Vendor-Packages) is one.
 
 ## 6. When it goes wrong
 
@@ -224,7 +224,7 @@ A program then needs one line, `#import "raylib"`. Install the module for every 
 - [#cinclude](modern-Cinclude) and the [#cinclude Tutorial](modern-Cinclude-tutorial)
 - [Foreign Library Linking](Category-Foreign-Library-Linking) and the [#foreignlib Tutorial](modern-Foreignlib-tutorial)
 - [tiko build](Category-Tiko-Build), for `tiko.toml`
-- [Chapter 29, Interfacing with C](https://tiko-lang.net/book/ch29-interfacing-c.html): types, strings and callbacks across the boundary
+- [Chapter 30, Interfacing with C](https://tiko-lang.net/book/ch30-interfacing-c.html): types, strings and callbacks across the boundary
 
 ---
 

@@ -70,6 +70,11 @@ dim as Shape s3 = Empty                    ' a variant without fields, without p
 dim as Shape s4                            ' the FIRST variant, with default fields
 ```
 
+**Payloads are built in place**, each field copy-constructed from the value given, never
+default-built and then assigned. So a field's type needs no default constructor -- except in the
+first variant, which is the sum's default value and is built from nothing: there a field whose type
+has no default constructor is TKO0657, with a note saying why. Put a variant without fields first.
+
 `enum Shape explicit` makes the variants qualified-only, as it does for an ordinary enum. A variant
 whose name is a keyword or a built-in (`Circle`, `Line`) is qualified-only too.
 
@@ -85,9 +90,18 @@ end function
 dim as Result( of int64, ustring ) r = Ok( 5 )     ' Ok( of int64, ustring )
 ```
 
-This applies to a `return` value and to a typed `dim`'s initialiser, when the whole expression is
-the constructor call. An assignment (`x = None`) and an argument are not target-typed: write the
-type arguments there.
+This applies, when the whole expression is the constructor call, to a `return` value, a typed
+`dim`'s initialiser, the right side of an assignment (`x = None`, `r.opt = Some( 3 )`,
+`a( i ) = None`, `function = None`), and an argument to a callee that is one procedure -- not
+overloaded, not generic -- whose parameter is the target (`Save( path, None )`). An argument to an
+overloaded callee is not: no one parameter is the target until an overload is picked, so it is
+TKO0809, and the fix is to write the type arguments (`None( of int32 )( )`).
+A variant written qualified is target-typed the same way: `Optional.None`, `outcome.None( )` and
+`ns.Maybe.Just( 5 )` are the bare `None`, `None( )` and `Just( 5 )` of the `Optional` or `Maybe` that
+is wanted. With no target, `m = Maybe.Nothing` is still the tag test.
+Written through the instance, as `Maybe( of int32 ).Nothing` or `Maybe( of int32 ).Just( 5 )`, a
+variant needs no target: the type arguments are on the sum, so `var m = Maybe( of int32 ).Just( 5 )`
+is a `Maybe( of int32 )`.
 
 ## Taking One Apart
 
@@ -163,12 +177,16 @@ is handled. Their members (`HasValue`, `Value`, `IsOk`, `Failure`, ...) are unch
 | TKO1323 | a bare variant name inside a pattern, which would bind |
 | TKO1250 | a variant not handled |
 | TKO1251 | an arm that can never run (warning) |
+| TKO0657 | a field of the first variant whose type has no default constructor (the first variant is the default value) |
+| TKO0809 | a generic constructor whose type arguments nothing gives: no arguments, no target (an overloaded callee's argument) |
 
 ## Known Limits
 
 - A variant without fields inside a pattern needs `( )` (TKO1323).
-- Target typing covers `return` and a typed `dim`, not assignments or arguments.
-- No debugger description of the variants yet: a debugger shows the tag and the raw payload union.
+- Target typing does not reach an argument of an overloaded or generic callee (TKO0809).
+- Under `-g` a sum carries a DWARF variant part beside its plain members. gdb prints the live variant
+  by name after the tag and the union: `{__tko_tag = 2, __tko_sv = {...}, __tko_tag = 2, Rect = {w =
+  3, h = 4}}`. lldb prints the tag and the union only; given the variant part alone it printed `{}`.
 - The members the compiler generates (`__tko_is_*`, `__tko_pos*`, the tag and the payload union)
   are reserved names; the storage is private.
 
@@ -178,12 +196,18 @@ is handled. Their members (`HasValue`, `Value`, `IsOk`, `Failure`, ...) are unch
 into a UDT: a private tag, a private union of one type per variant with fields, structors that
 construct and destroy the live variant, and `__tko_is_<variant>` / `__tko_pos<k>_<variant>` members
 for `match`, whose rewrite (`src/parser/match.tiko`) stays type-blind. `src/symbols/semmatch.tiko`
-reads a sum back from that UDT for the exhaustiveness check. Target typing is
-`src/symbols/genericinfer.tiko`.
+reads a sum back from that UDT for the exhaustiveness check; `src/symbols/sumshape.ti` says which
+UDT is a sum and which type is which variant's payload. Target typing is
+`src/symbols/genericinfer.tiko`. The DWARF variant part is `src/codegen/llvmdbgtype.tiko`. The
+editor scan (`src/driver/scan.tiko`, contract v7) reports the sum as `TKP_KIND_SUM`, each variant as
+`TKP_KIND_VARIANT` at its name, its payload's fields as children; a host built for v6 or older gets
+`TYPE` and `FUNCTION` for them.
 
 ## Tests
 
-`tests/mir/sumtype-run`, `tests/modules/std-outcome-sum`, `tests/diagnostics/sumtype-refusals`.
+`tests/mir/sumtype-run`, `tests/mir/sumplace-run`, `tests/modules/std-outcome-sum`,
+`tests/diagnostics/sumtype-refusals`, `tests/diagnostics/sumplace-refusals`,
+`tests/codegen/debug-sum-variants`, `tests/api/scan-sum`, `tests/api/scan-sem-match`.
 
 ---
 

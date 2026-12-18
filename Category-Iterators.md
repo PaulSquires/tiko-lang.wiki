@@ -211,6 +211,64 @@ behaves as it would without the protocol; the only consequence is that it
 may also be walkable.
 ```
 
+## Generators
+
+A `generator function` writes an iterator as straight-line code. Each `yield` hands one element to the loop; the body stops there and carries on from the same place when the loop asks for the next one. The function's `as T` is the element type, and a call returns a `containers.Generator( of T )`, which `for each` walks like any other iterable. It needs `#import "std/containers"` (TKO1402).
+
+```freebasic
+#import "std/containers"
+
+generator function Countdown( byval n as int32 ) as int32
+    for i as int32 = n to 1 step -1
+        yield i
+    next
+end function
+
+generator function Lines( byval path as ustring ) as ustring
+    print "open "; path
+    defer print "close "; path
+    yield "first"
+    yield "second"
+    yield "third"
+end function
+
+for each k as int32 in Countdown( 3 )
+    print k;
+next
+print
+
+for each s as ustring in Lines( "notes.txt" )
+    print s
+    if s = "second" then exit for
+next
+
+for each sq as int32 in containers.MapIter( Countdown( 4 ), function( byref x as int32 ) as int32 : return x * x : end function )
+    print sq;
+next
+print
+```
+
+Output:
+
+```text
+ 3 2 1
+open notes.txt
+first
+second
+close notes.txt
+ 16 9 4 1
+```
+
+- A CALL RUNS NOTHING. The body starts when the walk does, and runs only as far as the walk asks: an endless generator is fine under `containers.TakeIter`.
+- LEAVING EARLY RUNS THE CLEANUP. `exit for` destroys the body where it is stopped, and every live local's destructor and every `defer` it has passed run, as a `return` from that `yield` would. Above, `close` is printed although the third line was never read. A generator dropped before it was walked runs nothing but its parameters' cleanup.
+- ONE SHOT. A `Generator` is a handle: copies share one body, and a second `for each` over the same one goes on from the element the first stopped at. Call the function again for a fresh walk.
+- THE ELEMENT is the loop's until the next step, which destroys it. `for each v as T` copies it.
+- The body ends at `end function` or a bare `return`; `return x` is an error (TKO1404). Only a `function` can be a generator (TKO1403), its parameters are `byval` (TKO1407, the generator may outlive what a reference points to), and inside its body `yield` is a keyword (TKO1405). `yield` cannot be used in a `defer` or a `select channel` (TKO1406), the body cannot use `on error` (TKO1396), and a generator cannot be called while compiling (TKO1408).
+- A METHOD, a GENERIC and a LAMBDA can each be a generator: `declare generator function Items( ) as T` in a TYPE, `generator function Repeat( of T )( ... ) as T`, `generator function[ byval k ]( ... ) as T`. A lambda's captures are copied (TKO1400 for `byref`).
+- A generator is not thread-safe. An `async generator function` is one that also awaits: `for each await` walks it, in an async procedure ([async streams](Category-Async-Await#async-streams)).
+
+It is the same coroutine an [async function](Category-Async-Await) is, driven by the loop instead of an event loop: no thread, one heap frame per call.
+
 ## Conformance Suite
 
 tests/generics/iterator-protocol.bas exercises every shape above: the hand-written linked-list iterator, the generic one, byref and by-value Value, a const GetIterator reached from const and non-const collections, an empty collection, two independent iterators over one collection, element types that are UDTs and generic instantiations, an iterator with a destructor (asserting constructed == destroyed), and one type carrying both protocols at once.

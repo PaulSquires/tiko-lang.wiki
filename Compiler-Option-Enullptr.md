@@ -16,6 +16,8 @@ The `-enullptr` compiler option enables null-pointer error checking in run-time 
 
  [`__FB_ERR__`](Fb-Err) can be used to determine in user source code if the `-enullptr` option was specified or implied on the command line.
 
+ **In tiko:** an unoptimised compile of a `.tiko` or `.ti` file of the program's own package checks null pointers already, without `-enullptr`; [`-fno-checks`](Compiler-Option-Fno-Checks) turns that off. [`__FB_ERR__`](Fb-Err) does not count it.
+
 Version
 
 

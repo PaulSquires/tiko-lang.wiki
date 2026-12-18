@@ -61,6 +61,14 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Assert](Assert) | Debugging macro that halts program execution if an expression is evaluated to 0 (false). | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
 | [AssertWarn](Assertwarn) | Debugging macro that prints a warning if an expression evaluates to 0. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
 | [Assignment Operators](Assignment-Operators) | Operators that assign values to operands. | [Operators](Category-Operators) |
+| [AsyncClient](Modern-Http-AsyncClient) | Holds HTTP request settings and reused connections, with every request awaited. | [HTTP and TLS](Category-Http) |
+| [AsyncClient.Fetch](Modern-Http-AsyncClient-Fetch) | Returns a task that GETs a URL, following redirects, and reads the whole reply. | [HTTP and TLS](Category-Http) |
+| [AsyncClient.Open](Modern-Http-AsyncClient-Open) | Returns a task that sends a request and stops after the head, leaving the body to walk. | [HTTP and TLS](Category-Http) |
+| [AsyncClient.Send](Modern-Http-AsyncClient-Send) | Returns a task that sends a Request, follows redirects and reads the whole reply. | [HTTP and TLS](Category-Http) |
+| [AsyncResponse](Modern-Http-AsyncResponse) | Holds a reply's status and headers, with its body left to read as an async stream. | [HTTP and TLS](Category-Http) |
+| [AsyncResponse.Body](Modern-Http-AsyncResponse-Body) | Returns the body as an async stream of byte chunks, read as they arrive. | [HTTP and TLS](Category-Http) |
+| [AsyncStream](Modern-Async-AsyncStream) | Holds an async generator's elements, produced one at a time as for each await asks. | [Async and Await](Category-Async-Await) |
+| [AsyncStream.GetAsyncIterator](Modern-Async-AsyncStream-GetAsyncIterator) | Returns the walk over a stream: await MoveNextAsync for each element, then read Value. | [Async and Await](Category-Async-Await) |
 | [At](Modern-Array-At) | Returns a reference to the element at a position, like a[ i ]. | [Array](Category-Array) |
 | [Atan2](Atan2) | Returns the angle in radians, from -pi to pi, of the point at x, y. | [Mathematical Functions](Category-Mathematical-Functions) |
 | [Atanh](Modern-Math-Atanh) | Returns the inverse hyperbolic tangent of a number between -1 and 1. | [Math Library](Category-Math-Library) |
@@ -239,6 +247,8 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Compiler Option: -eoverflow](Compiler-Option-Eoverflow) | Stop on signed integer overflow. | Using the tiko compiler |
 | [Compiler Option: -etrace](Compiler-Option-Etrace) | Print the call chain under a runtime error. | Using the tiko compiler |
 | [Compiler Option: -fcleanup-on-error](Compiler-Option-Fcleanup-On-Error) | Run destructors and defers on the way to a runtime error's handler. | Using the tiko compiler |
+| [Compiler Option: -fno-checks](Compiler-Option-Fno-Checks) | Turn off the default bounds and null checks of an unoptimised build. | Using the tiko compiler |
+| [Compiler Option: -fstrict](Compiler-Option-Fstrict) | Make every file of the program's own package strict. | Using the tiko compiler |
 | [Compiler Option: -nodeflibs](Compiler-Option-Nodeflibs) | Do not include the default libraries. | Using the FreeBASIC compiler |
 | [Compiler Option: -noerrline](Compiler-Option-Noerrline) | Do not show source line where error occurred. | Using the FreeBASIC compiler |
 | [Compiler Option: -nolib](Compiler-Option-Nolib) | Do not include specific library(s). | Using the FreeBASIC compiler |
@@ -284,6 +294,8 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [CondWait](Condwait) | Unlocks the mutex and waits for a signal, then locks the mutex again. | [Threading Support Functions](Category-Threading-Support-Functions) |
 | [COne](Modern-Math-COne) | Returns the complex number 1. | [Math Library](Category-Math-Library) |
 | [Conjugate](Modern-Math-Conjugate) | Returns the conjugate of a quaternion, the reverse rotation when it is normalised. | [Math Library](Category-Math-Library) |
+| [Connect](Modern-Aio-Connect) | Returns an awaitable that opens a TCP connection to an address, giving a StreamResult. | [Async and Await](Category-Async-Await) |
+| [ConnectHost](Modern-Aio-ConnectHost) | Returns a task that looks up a host name and connects to the first address that answers. | [Async and Await](Category-Async-Await) |
 | [Console Functions](Console-Functions) | Procedures that work with the console. | [Console Functions](Category-Console-Functions) |
 | [ConsoleSink](Modern-Log-LogEvent-ConsoleSink) | Holds a sink that writes to stderr or stdout, in colour only on a terminal. | [Logging](Category-Logging) |
 | [Const](Const) | Non-modifiable variable declaration. | [Variable Declarations](Category-Variable-Declarations) |
@@ -368,6 +380,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [CurrencyParse](Modern-Finance-CurrencyParse) | Parses text into a Currency exactly; returns empty on bad input or over four places. | [Finance](Category-Finance) |
 | [CurrentDir](Modern-Fs-FileInfo-CurrentDir) | Returns the program's current folder. | [Filesystem](Category-Filesystem) |
 | [CurrentLocaleFormat](Modern-Math-CurrentLocaleFormat) | Returns a NumFormat holding this machine's decimal and thousands separators. | [Math Library](Category-Math-Library) |
+| [CurrentLoop](Modern-Async-CurrentLoop) | Returns the loop running on this thread, or 0 when there is none. | [Async and Await](Category-Async-Await) |
 | [CUShort](Cushort) | Converts a number or string to a UShort, rounding to the nearest; no overflow check. | [Converting Data Types](Category-Converting-Data-Types) |
 | [Custom](Custom) | Calls your own function for each pixel to combine source and destination in Put. | [2D Drawing Functions](Category-2D-Drawing-Functions) |
 | [Cva_Arg](Cva-Arg) | Macro to obtain the next argument from a variadic argument list object. | [Procedures](Category-Procedures) |
@@ -495,6 +508,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Defer](Category-Defer) |  | [Defer](Category-Defer) |
 | [defined](Defined) | Preprocessor function to test if a symbol has been defined. | [Preprocessor](Category-Preprocessor) |
 | [DegToRad](Modern-Math-DegToRad) | Converts an angle from degrees to radians. | [Math Library](Category-Math-Library) |
+| [Delay](Modern-Async-Delay) | Returns a timer to await: the task waits ms milliseconds while the loop runs others. | [Async and Await](Category-Async-Await) |
 | [DeleteAt](Modern-String-DeleteAt) | Deletes a number of characters at a position. | [String Library](Category-String-Library) |
 | [Derive](Derive) | Has the compiler write a type's comparisons, hash and `ToText( )` from its fields. | [User Defined Types](Category-User-Defined-Types) |
 | [Destructor](Destructor) | Called automatically when a class or user defined type goes out of scope or is destroyed. | [User Defined Types](Category-User-Defined-Types) |
@@ -605,6 +619,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [fb_MemCopyClear](Fb-Memcopyclear) | Copies the first bytes of one area into another and sets the rest to zero. | [Memory Functions](Category-Memory-Functions) |
 | [Fb_Memmove](Fb-Memmove) | Copies a number of bytes between two memory areas, even when they overlap. | [Memory Functions](Category-Memory-Functions) |
 | [Fbarray (Array Descriptor Structure And Access)](Fbarray-Array-Descriptor-Structure-and-Access) | Holds an array's descriptor: its bounds, sizes and data pointers. | [Array Functions](Category-Array-Functions) |
+| [FetchAsync](Modern-Http-FetchAsync) | Returns a task that GETs a URL on a fresh AsyncClient with the defaults. | [HTTP and TLS](Category-Http) |
 | [Field](Field) | Specifies field alignment. | [User Defined Types](Category-User-Defined-Types) |
 | [File I/O Functions](File-I-O-Functions) | Statements and procedures for working with files and devices. | [File I/O Functions](Category-File-I-O-Functions) |
 | [FileAttr](Fileattr) | Returns an open file number's mode, system handle or encoding. | [Operating System Functions](Category-Operating-System-Functions) |
@@ -719,6 +734,9 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Hex](Hex) | Returns a number as hexadecimal text. | [String Functions](Category-String-Functions) |
 | [HiByte](Hibyte) | Returns the second byte of a number, bits 8 to 15. | [Bit Manipulation](Category-Bit-Manipulation) |
 | [HiWord](Hiword) | Returns bits 16 to 31 of a number. | [Bit Manipulation](Category-Bit-Manipulation) |
+| [HostClose](Modern-Async-HostClose) | Ends a hosted loop, cancelling every task still pending so that its cleanup runs. | [Async and Await](Category-Async-Await) |
+| [HostDrain](Modern-Async-HostDrain) | Runs what a hosted loop has ready and returns the milliseconds to its next timer. | [Async and Await](Category-Async-Await) |
+| [HostOpen](Modern-Async-HostOpen) | Makes a loop on this thread that a UI's own event pump drives, and returns it. | [Async and Await](Category-Async-Await) |
 | [Hour](Hour) | Returns the hour of a date serial, 0 to 23. | [Date and Time Functions](Category-Date-and-Time-Functions) |
 | [Hypot](Modern-Math-Hypot) | Returns the square root of x*x + y*y without overflowing for large values. | [Math Library](Category-Math-Library) |
 
@@ -791,6 +809,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Is](Is) | Clause in the Select Case statement block. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
 | [IsBlank](Modern-String-IsBlank) | Returns true if the string is empty or holds only whitespace. | [String Library](Category-String-Library) |
 | [IsCancelled](Modern-Chan-IsCancelled) | Returns true once the context is cancelled or its deadline has passed. | [Goroutines and Channels](Category-Goroutines-and-Channels) |
+| [IsCancelled](Modern-Async-IsCancelled) | Returns true inside a running task that has been asked to stop. | [Async and Await](Category-Async-Await) |
 | [IsDate](Isdate) | Returns true if the text can be read as a date in the system's date format. | [Date and Time Functions](Category-Date-and-Time-Functions) |
 | [IsDir](Modern-Fs-IsDir) | Returns true if the path is a folder, following links; false if it cannot tell. | [Filesystem](Category-Filesystem) |
 | [IsEmpty](Modern-Array-IsEmpty) | Returns true if the array has no elements. | [Array](Category-Array) |
@@ -943,6 +962,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Long](Long) | Standard data type: 32-bit signed integer. | [Standard Data Types](Category-Standard-Data-Types) |
 | [LongInt](Longint) | Standard data type: 64 bit signed. | [Standard Data Types](Category-Standard-Data-Types) |
 | [Loop](Loop) | Control flow statement for looping. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
+| [LoopCount](Modern-Async-LoopCount) | Returns how many loops RunLoops( 0, ... ) runs: one per hardware thread. | [Async and Await](Category-Async-Await) |
 | [LoWord](Loword) | Returns the lowest 16 bits of a number. | [Bit Manipulation](Category-Bit-Manipulation) |
 | [LPos](Lpos) | Returns the number of characters sent to the printer port in the last LPrint statement. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
 | [LPrint](Lprint) | Writes text to the default printer. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
@@ -1065,6 +1085,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 |---|---|---|
 | [Object](Object) | Built-in type providing run-time type information. | [Standard Data Types](Category-Standard-Data-Types) |
 | [Oct](Oct) | Returns a number as octal text. | [String Functions](Category-String-Functions) |
+| [Offload](Modern-Async-Offload) | Runs a blocking function on the goroutine pool and gives its result to the awaiting task. | [Async and Await](Category-Async-Await) |
 | [OffsetOf](Offsetof) | Returns the offset of a field within a type. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
 | [Ok](Modern-Result-Ok) | Returns a successful Result holding the value; both types must be written out. | [Result](Category-Result) |
 | [On Error](On-Error) | Sets a label to jump to when a runtime error happens; On Error Goto 0 turns it off. | [Error Handling Functions](Category-Error-Handling-Functions) |
@@ -1197,6 +1218,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [OrderedSet.UnionWith](Modern-OrderedSet-UnionWith) | Adds every value of another set to this one; the other set is unchanged. | [OrderedSet](Category-OrderedSet) |
 | [OrderedSetIterator](Modern-OrderedSet-OrderedSetIterator) | Holds a position in an OrderedSet, stepping in ascending order. | [OrderedSet](Category-OrderedSet) |
 | [Out](Out) | Outputs a value to a hardware port. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
+| [Outcome](Modern-Async-Outcome) | Returns an awaitable that gives a task's value as an Optional, None if it was cancelled. | [Async and Await](Category-Async-Await) |
 | [Output](Output) | Opens a text file for writing with Open, creating it or emptying it first. | [File I/O Functions](Category-File-I-O-Functions) |
 | [Overload](Overload) | Specifies that a procedure name can be overloaded. | [Procedures](Category-Procedures) |
 | [Override](Override) | Method attribute; specifies that a method must override a virtual. | [User Defined Types](Category-User-Defined-Types) |
@@ -1255,6 +1277,8 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [PopCount](Modern-Math-PopCount) | Counts the bits that are set. | [Math Library](Category-Math-Library) |
 | [PopFront](Modern-LinkedList-PopFront) | Removes and returns the front value, or a default value if the list is empty. | [LinkedList](Category-LinkedList) |
 | [Pos](Pos) | Returns the column the cursor is in, counting from 1 at the left. | [Console Functions](Category-Console-Functions) |
+| [Post](Modern-Async-Post) | Runs a sub on a given loop's thread at its next turn, from any thread. | [Async and Await](Category-Async-Await) |
+| [PostAsync](Modern-Http-PostAsync) | Returns a task that POSTs a text body to a URL on a fresh AsyncClient. | [HTTP and TLS](Category-Http) |
 | [Pow](Modern-Math-Pow) | Returns one floating-point number raised to the power of another. | [Math Library](Category-Math-Library) |
 | [Preprocessor](Preprocessor) | Commands that control the preprocessor. | [Preprocessor](Category-Preprocessor) |
 | [Preprocessor Operators](Preprocessor-Operators) | Operators that are executed by the preprocessor. | [Operators](Category-Operators) |
@@ -1292,9 +1316,12 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Read (File Access)](Read-File-Access) | Opens a Binary or Random file for reading only, in an Access clause. | [File I/O Functions](Category-File-I-O-Functions) |
 | [Read Write (File Access)](Read-Write-File-Access) | Opens a Binary or Random file for both reading and writing, the default. | [File I/O Functions](Category-File-I-O-Functions) |
 | [ReadAllBytes](Modern-Fs-ReadAllBytes) | Reads a whole file into an Array of bytes; returns the number read. | [Filesystem](Category-Filesystem) |
+| [ReadAllBytes](Modern-Aio-ReadAllBytes) | Returns a task that reads a whole file's bytes on the goroutine pool, as a FileResult. | [Async and Await](Category-Async-Await) |
 | [ReadAllLines](Modern-Fs-ReadAllLines) | Reads a file's lines into an Array, without their line endings; returns the count. | [Filesystem](Category-Filesystem) |
 | [ReadAllText](Modern-Fs-ReadAllText) | Reads a whole file as UTF-8 text into a string, or fails if it cannot be read. | [Filesystem](Category-Filesystem) |
+| [ReadAllText](Modern-Aio-ReadAllText) | Returns a task that reads a whole UTF-8 text file on the goroutine pool. | [Async and Await](Category-Async-Await) |
 | [ReadDir](Modern-Fs-ReadDir) | Lists the entries of one folder for a for each loop; each entry may be a failure to check. | [Filesystem](Category-Filesystem) |
+| [ReadLines](Modern-Aio-ReadLines) | Returns an async stream of a connection's text, a line at a time, for for each await. | [Async and Await](Category-Async-Await) |
 | [ReadLink](Modern-Fs-ReadLink) | Returns the target a symbolic link points to, as stored; fails if it is not a link. | [Filesystem](Category-Filesystem) |
 | [Reallocate](Reallocate) | Resizes a block, keeping its contents, and returns the new pointer, or 0 on failure. | [Memory Functions](Category-Memory-Functions) |
 | [ReDim](Redim) | Creates or resizes a variable-length array; elements are reset unless Preserve is used. | [Array Functions](Category-Array-Functions) |
@@ -1328,6 +1355,10 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Restore](Restore) | Changes the next read location for values stored with the Data statement. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
 | [Result](Category-Result) |  | [Result](Category-Result) |
 | [Result](Modern-Result-Result) | Holds either a value or the reason it could not be made; a new one counts as failed. | [Result](Category-Result) |
+| [Resumer](Modern-Async-Resumer) | Holds the handle an awaiter keeps to put its suspended task back on the loop. | [Async and Await](Category-Async-Await) |
+| [Resumer.Hold](Modern-Async-Resumer-Hold) | Marks the task as waiting for a Resume from another thread or from I/O. | [Async and Await](Category-Async-Await) |
+| [Resumer.Resume](Modern-Async-Resumer-Resume) | Puts the suspended task back on its loop's ready queue; called once per suspension. | [Async and Await](Category-Async-Await) |
+| [Resumer.Unhold](Modern-Async-Resumer-Unhold) | Ends a hold with no Resume, when the wake will not come; on the loop's thread. | [Async and Await](Category-Async-Await) |
 | [RetainChars](Modern-String-RetainChars) | Keeps only the characters that belong to a set. | [String Library](Category-String-Library) |
 | [Return (From Gosub)](Return-From-Gosub) | Control flow statement to return from a procedure or GoSub. | [Control Flow Statements](Category-Control-Flow-Statements) |
 | [Return (From Procedure)](Return-From-Procedure) | Control flow statement to return from a procedure or GoSub. | [Control Flow Statements](Category-Control-Flow-Statements) |
@@ -1346,6 +1377,9 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [RSet](Rset) | Copies a string into another, right-justified and padded with spaces. | [String Functions](Category-String-Functions) |
 | [RTrim](Rtrim) | Removes spaces, or the given characters, from the end. | [String Functions](Category-String-Functions) |
 | [Run](Run) | Hands control to another program and ends this one; returns -1 if it cannot start. | [Operating System Functions](Category-Operating-System-Functions) |
+| [Run](Modern-Async-Run) | Runs a loop on this thread until a task is done, then returns the task's value. | [Async and Await](Category-Async-Await) |
+| [RunLoops](Modern-Async-RunLoops) | Runs n loops, one per thread, each with its own first task; returns when all have ended. | [Async and Await](Category-Async-Await) |
+| [RunSub](Modern-Async-RunSub) | Runs a loop on this thread until an async sub's task is done. | [Async and Await](Category-Async-Await) |
 
 ## S
 
@@ -1374,6 +1408,10 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Seek (Function)](Seek-Function) | Returns the 1-based position of the next read or write: bytes, or records for Random. | [File I/O Functions](Category-File-I-O-Functions) |
 | [Seek (Statement)](Seek-Statement) | Sets the 1-based position of the next read or write: bytes, or records for Random. | [File I/O Functions](Category-File-I-O-Functions) |
 | [Select Case](procedures-Select-Case) | Conditional statement block. | [Control Flow Statements](Category-Control-Flow-Statements) |
+| [Server](Modern-Http-Server) | Holds an HTTP/1.1 server on the async loop: a handler task answers each request. | [HTTP and TLS](Category-Http) |
+| [Server.Close](Modern-Http-Server-Close) | Stops accepting and cancels every connection, a handler in flight included. | [HTTP and TLS](Category-Http) |
+| [Server.Listen](Modern-Http-Server-Listen) | Binds the server to an "ip:port" address; port 0 picks a free one, which Port( ) gives. | [HTTP and TLS](Category-Http) |
+| [Server.Serve](Modern-Http-Server-Serve) | Returns a task that accepts and serves connections until Close is called. | [HTTP and TLS](Category-Http) |
 | [Set](Category-Set) |  | [Set](Category-Set) |
 | [Set](Modern-Set-Set) | Holds each value at most once, in no particular order. | [Set](Category-Set) |
 | [SetCurrentDir](Modern-Fs-FileInfo-SetCurrentDir) | Changes the program's current folder, for every thread at once. | [Filesystem](Category-Filesystem) |
@@ -1439,6 +1477,8 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [StableSortBy](Modern-Sorting-StableSortBy) | Sorts an Array by your comparer, keeping equal elements in their original order. | [Sorting](Category-Sorting) |
 | [Standard Data Type Limits](Standard-Data-Type-Limits) | Standard variable types and limits. | Language Documentation |
 | [Standard Data Types](Standard-Data-Types) | Built-in data types. | [Standard Data Types](Category-Standard-Data-Types) |
+| [Start](Modern-Async-Start) | Schedules a task on the current loop and returns it; it runs from the loop's next turn. | [Async and Await](Category-Async-Await) |
+| [StartSub](Modern-Async-StartSub) | Schedules an async sub's task on the current loop and returns it. | [Async and Await](Category-Async-Await) |
 | [StartsWith](Modern-String-StartsWith) | Returns true if the string begins with the given text. | [String Library](Category-String-Library) |
 | [Stat](Modern-Fs-Stat) | Returns a path's FileInfo, following symbolic links; fails if the path is missing. | [Filesystem](Category-Filesystem) |
 | [Static](procedures-Static) | Defines variables, objects and arrays having static storage. | [Variable Declarations](Category-Variable-Declarations) |
@@ -1489,6 +1529,24 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [TallyChars](Modern-String-TallyChars) | Counts the characters that belong to a set. | [String Library](Category-String-Library) |
 | [Tan](Tan) | Returns the tangent of an angle in radians. | [Mathematical Functions](Category-Mathematical-Functions) |
 | [Tanh](Modern-Math-Tanh) | Returns the hyperbolic tangent of a number, which lies between -1 and 1. | [Math Library](Category-Math-Library) |
+| [Task](Modern-Async-Task) | Holds an async procedure's work, started or not; await it for its value or its end. | [Async and Await](Category-Async-Await) |
+| [Task.Cancel](Modern-Async-Task-Cancel) | Cancels a task: it is destroyed where it waits, running its destructors and defers. | [Async and Await](Category-Async-Await) |
+| [Task.IsCancelled](Modern-Async-Task-IsCancelled) | Returns true once a task has been cancelled and destroyed. | [Async and Await](Category-Async-Await) |
+| [Task.IsDone](Modern-Async-Task-IsDone) | Returns true once a task has finished with a value; false while pending or if cancelled. | [Async and Await](Category-Async-Await) |
+| [Task.Result](Modern-Async-Task-Result) | Returns the value of a task that is done; runtime error 1 if it is not. | [Async and Await](Category-Async-Await) |
+| [TaskGroup](Modern-Async-TaskGroup) | Holds child tasks started together and joined explicitly; dropped, it cancels the rest. | [Async and Await](Category-Async-Await) |
+| [TaskGroup.Count](Modern-Async-TaskGroup-Count) | Returns how many children have been started into the group, done or not. | [Async and Await](Category-Async-Await) |
+| [TaskGroup.GetAsyncIterator](Modern-Async-TaskGroup-GetAsyncIterator) | Returns the walk that for each await uses to give each child as it settles. | [Async and Await](Category-Async-Await) |
+| [TaskGroup.Item](Modern-Async-TaskGroup-Item) | Returns a handle to the child at an index, counting from 0 in the order started. | [Async and Await](Category-Async-Await) |
+| [TaskGroup.JoinAll](Modern-Async-TaskGroup-JoinAll) | Returns a task that waits for every child, in the order started. | [Async and Await](Category-Async-Await) |
+| [TaskGroup.Start](Modern-Async-TaskGroup-Start) | Starts a task on the current loop and adds it to the group. | [Async and Await](Category-Async-Await) |
+| [TcpListener](Modern-Aio-TcpListener) | Holds a listening TCP socket whose Accept is awaited, for a server on the async loop. | [Async and Await](Category-Async-Await) |
+| [TcpListener.Accept](Modern-Aio-TcpListener-Accept) | Returns an awaitable that waits for the next connection and gives it as a StreamResult. | [Async and Await](Category-Async-Await) |
+| [TcpListener.Bind](Modern-Aio-TcpListener-Bind) | Binds a listener to an address and starts listening; port 0 lets the system pick one. | [Async and Await](Category-Async-Await) |
+| [TcpStream](Modern-Aio-TcpStream) | Holds a TCP connection whose reads and writes are awaited, with owned buffers. | [Async and Await](Category-Async-Await) |
+| [TcpStream.Close](Modern-Aio-TcpStream-Close) | Lets this handle go; the connection closes when its last handle does. | [Async and Await](Category-Async-Await) |
+| [TcpStream.Read](Modern-Aio-TcpStream-Read) | Returns an awaitable that reads into an owned buffer; 0 bytes back means the peer closed. | [Async and Await](Category-Async-Await) |
+| [TcpStream.WriteAll](Modern-Aio-TcpStream-WriteAll) | Returns an awaitable that sends every byte of an owned buffer, then gives the buffer back. | [Async and Await](Category-Async-Await) |
 | [TempDir](Modern-Fs-TempDir) | Returns the system's temporary folder; creates nothing. | [Filesystem](Category-Filesystem) |
 | [TestFpException](Modern-Math-TestFpException) | Returns true if a floating-point exception flag has been raised since it was cleared. | [Math Library](Category-Math-Library) |
 | [TextRenderer.Render](Modern-Log-LogEvent-Render) | Appends a record as one line of text to a buffer, without clearing it first. | [Logging](Category-Logging) |
@@ -1550,6 +1608,12 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [TimeZoneInfo.LocalOffsetAt](Modern-Chrono-TimeZoneInfo-LocalOffsetAt) | Returns the local zone's UTC offset in minutes at a given moment, DST included. | [Date and Time (Chrono)](Category-Date-and-Time-Chrono) |
 | [TimeZoneInfo.StandardName](Modern-Chrono-TimeZoneInfo-StandardName) | Returns the OS's name for the local zone's standard time. | [Date and Time (Chrono)](Category-Date-and-Time-Chrono) |
 | [TimeZoneInfo.SupportsDaylightSavingTime](Modern-Chrono-TimeZoneInfo-SupportsDaylightSavingTime) | Returns true if the local zone observes daylight saving time at all. | [Date and Time (Chrono)](Category-Date-and-Time-Chrono) |
+| [TlsStream](Modern-Aio-TlsStream) | Holds a TLS connection over an aio.TcpStream; the handshake, reads and writes are awaited. | [Async and Await](Category-Async-Await) |
+| [TlsStream.Accept](Modern-Aio-TlsStream-Accept) | Returns a task that shakes hands as a TLS server over an accepted aio.TcpStream. | [Async and Await](Category-Async-Await) |
+| [TlsStream.Close](Modern-Aio-TlsStream-Close) | Returns a task that sends close_notify, then lets the TCP handle go. | [Async and Await](Category-Async-Await) |
+| [TlsStream.Connect](Modern-Aio-TlsStream-Connect) | Returns a task that shakes hands as a TLS client over a connected aio.TcpStream. | [Async and Await](Category-Async-Await) |
+| [TlsStream.Read](Modern-Aio-TlsStream-Read) | Returns a task that reads decrypted bytes into an owned buffer; 0 bytes is the end. | [Async and Await](Category-Async-Await) |
+| [TlsStream.WriteAll](Modern-Aio-TlsStream-WriteAll) | Returns a task that encrypts and sends every byte of an owned buffer, then gives it back. | [Async and Await](Category-Async-Await) |
 | [To](To) | Statement modifier to specify a range. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
 | [ToDouble](Modern-Finance-ToDouble) | Returns the amount as a double, which loses precision above about 900 billion. | [Finance](Category-Finance) |
 | [ToMatrix](Modern-Math-ToMatrix) | Converts a quaternion into the matching rotation matrix. | [Math Library](Category-Math-Library) |
@@ -1591,6 +1655,9 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [UBound](Ubound) | Returns the highest valid index of an array dimension, or -1 if there is none. | [Array Functions](Category-Array-Functions) |
 | [UByte](Ubyte) | Standard data type: 8 bit unsigned. Equivalent to Unsigned Byte. | [Standard Data Types](Category-Standard-Data-Types) |
 | [UCase](Ucase) | Returns an upper-case copy of the string. | [String Functions](Category-String-Functions) |
+| [UdpSocket](Modern-Aio-UdpSocket) | Holds a UDP socket whose sends and receives are awaited, with owned buffers. | [Async and Await](Category-Async-Await) |
+| [UdpSocket.ReceiveFrom](Modern-Aio-UdpSocket-ReceiveFrom) | Returns an awaitable that waits for the next datagram and gives its bytes and its sender. | [Async and Await](Category-Async-Await) |
+| [UdpSocket.SendTo](Modern-Aio-UdpSocket-SendTo) | Returns an awaitable that sends a buffer as one datagram to an address. | [Async and Await](Category-Async-Await) |
 | [UInt128](Category-Fixed-Width-Types#128-bit-integers) |  | [Fixed-Width Types](Category-Fixed-Width-Types) |
 | [UInt16](Category-Fixed-Width-Types) |  | [Fixed-Width Types](Category-Fixed-Width-Types) |
 | [UInt32](Category-Fixed-Width-Types) |  | [Fixed-Width Types](Category-Fixed-Width-Types) |
@@ -1677,6 +1744,8 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Weekday](Weekday) | Returns the day of the week, 1 to 7, counting from Sunday unless told otherwise. | [Date and Time Functions](Category-Date-and-Time-Functions) |
 | [WeekdayName](Weekdayname) | Returns the name of a weekday number in the system's language, or its abbreviation. | [Date and Time Functions](Category-Date-and-Time-Functions) |
 | [Wend (Or 'End While')](Wend-or-End-While) | Control flow statement. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
+| [WhenAll](Modern-Async-WhenAll) | Starts two or three tasks together and gives all their values as a tuple. | [Async and Await](Category-Async-Await) |
+| [WhenAny](Modern-Async-WhenAny) | Starts two or three tasks and gives the index and value of the first to finish. | [Async and Await](Category-Async-Await) |
 | [WHex](Whex) | Returns a number as hexadecimal wide-string text. | [String Functions](Category-String-Functions) |
 | [While](While) | Control flow statement. | [Miscellaneous Keywords](Category-Miscellaneous-Keywords) |
 | [While...Wend (Or 'While...End While')](While-Wend-or-While-End-While) | Control flow statement for looping. | [Control Flow Statements](Category-Control-Flow-Statements) |
@@ -1689,6 +1758,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [WithField](Modern-Log-WithField) | Returns a child logger that adds one field to every record it makes. | [Logging](Category-Logging) |
 | [WithName](Modern-Log-WithName) | Returns a child logger with its own component name and the parent's sinks. | [Logging](Category-Logging) |
 | [WithTimeout](Modern-Chan-WithTimeout) | Returns a child context that cancels itself after the given milliseconds. | [Goroutines and Channels](Category-Goroutines-and-Channels) |
+| [WithTimeout](Modern-Async-WithTimeout) | Gives a task's value as an Optional, or None and the task cancelled if it takes too long. | [Async and Await](Category-Async-Await) |
 | [WOct](Woct) | Returns a number as octal wide-string text. | [String Functions](Category-String-Functions) |
 | [WorkerCount](Modern-Chan-WorkerCount) | Returns how many OS threads the scheduler is running goroutines on. | [Goroutines and Channels](Category-Goroutines-and-Channels) |
 | [Wrap](Modern-String-Wrap) | Surrounds the string with quotes or a given pair of delimiters. | [String Library](Category-String-Library) |
@@ -1696,7 +1766,9 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | [Write #](procedures-Write) | Writes values to a file as comma-separated text, strings in quotes, for Input # to read. | [File I/O Functions](Category-File-I-O-Functions) |
 | [Write (File Access)](Write-File-Access) | Opens a Binary or Random file for writing only; an existing file is emptied first. | [File I/O Functions](Category-File-I-O-Functions) |
 | [WriteAllBytes](Modern-Fs-WriteAllBytes) | Writes an Array of bytes to a file, creating the file or replacing it. | [Filesystem](Category-Filesystem) |
+| [WriteAllBytes](Modern-Aio-WriteAllBytes) | Returns a task that writes a buffer's bytes to a file on the goroutine pool, replacing it. | [Async and Await](Category-Async-Await) |
 | [WriteAllText](Modern-Fs-WriteAllText) | Writes a string to a file as UTF-8, creating the file or replacing it. | [Filesystem](Category-Filesystem) |
+| [WriteAllText](Modern-Aio-WriteAllText) | Returns a task that writes text to a file as UTF-8 on the goroutine pool, replacing it. | [Async and Await](Category-Async-Await) |
 | [WriteAtomic](Modern-Fs-WriteAtomic) | Replaces a file so a reader sees the old or the new contents, never a half-written file. | [Filesystem](Category-Filesystem) |
 | [WSpace](Wspace) | Returns a wide string of n spaces. | [String Functions](Category-String-Functions) |
 | [WStr](Wstr) | Returns a number as a wide string. | [Converting Data Types](Category-Converting-Data-Types) |
@@ -1714,6 +1786,7 @@ Every page in this wiki, A–Z. marks an tiko-lang addition.
 | Name | What it does | Category |
 |---|---|---|
 | [Year](Year) | Returns the year of a date serial. | [Date and Time Functions](Category-Date-and-Time-Functions) |
+| [Yield](Modern-Async-Yield) | Returns an awaitable that gives up one turn: every task already ready runs first. | [Async and Await](Category-Async-Await) |
 
 ## Z
 

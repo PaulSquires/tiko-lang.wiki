@@ -89,18 +89,22 @@ return                              ' also empty, but says nothing
 
 ## Where T Comes From
 
-In a `return` and in a typed `dim`, T comes from the type the value is going to -- **target typing**:
+In a `return`, a typed `dim`, an assignment and an argument to a procedure that is not overloaded,
+T comes from the type the value is going to -- **target typing**:
 
 ```freebasic
 function Name( ) as Optional( of ustring )
     return Some( "ada" )            ' Some( of ustring ): "ada" alone would say string
 end function
 dim o as Optional( of int32 ) = None
+o = None                            ' None( of int32 ): the left side's type
+Save( "x.txt", None )               ' the parameter's type, Save being one procedure
 ```
 
-Anywhere else -- an assignment, an argument -- Some( ) infers T from the ARGUMENT, and None needs
-it written: `o = None( of int32 )( )`. Inference reads parameter positions and does not coerce, and
-an untyped integer literal is an INTEGER:
+Anywhere else -- an argument to an OVERLOADED procedure, an expression that is more than the
+constructor call -- Some( ) infers T from the ARGUMENT, and None needs it written:
+`Show( None( of int32 )( ) )` (without it, TKO0809). Inference reads parameter positions and does not
+coerce, and an untyped integer literal is an INTEGER:
 
 ```freebasic
 o = Some( 3 )                       ' Some( of integer ): type mismatch
@@ -179,8 +183,8 @@ Optional constructs no T and destroys none, and
 sizeof( Optional( of T ) ) = the tag, padded to T's alignment, + sizeof( T )
 ```
 
-`Optional( of ustring )` is 32 bytes. T must still be default-constructible -- Assign( ) and
-Some( ) build a T and then copy the value in:
+`Optional( of ustring )` is 32 bytes. T needs no default constructor: Some( ) and Assign( ) build
+the T from the value given, in place, and an empty Optional builds none:
 
 ```freebasic
 type NoDefaultCtor
@@ -188,9 +192,14 @@ type NoDefaultCtor
     declare constructor( byval n as int32 )      ' suppresses the implicit one
 end type
 
-dim o as Optional( of NoDefaultCtor )           ' TKO0657: the type of 'value' has
-                                                ' no constructor that takes no argument
+dim o as Optional( of NoDefaultCtor )           ' empty
+o.Assign( NoDefaultCtor( 4 ) )
+print o.Value( ).a                              ' 4
 ```
+
+Value( ) on an empty Optional raises its error; if an `on error` handler resumes, the Optional
+becomes Some( a default T ) so the reference has something to refer to -- and where T has no
+default constructor there is none to give, so the program ends there (exit code 1).
 
 (Before sum types an Optional was a T plus a boolean: the T was always default-constructed, empty or
 not, and the toolchain's fb/optional.bi is still that.)
@@ -237,7 +246,7 @@ src/tests/generics/container-optional.bas is exhaustive: every member, both stat
 
 src/tests/generics/optional-empty-value.bas is a COMPILE_AND_RUN_FAIL test pinning that Value( ) on an empty Optional aborts. It is a separate module because the raise ends the process.
 
-src/tests/generics/fail-optional-nodefaultctor.bas pins the diagnostic for a T with no default constructor.
+src/tests/generics/fail-optional-nodefaultctor.bas, despite its name, now pins that an Optional of a T with no default constructor compiles and runs: it was TKO0657 until a sum's payloads were built in place (HIGH-0.2.1 H3).
 
 <!-- finder:start -->
 

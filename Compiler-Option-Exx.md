@@ -14,6 +14,8 @@ The `-exx` compiler option adds error checking with array bounds and dimensions,
 
  Use of the `-exx` option automatically implies `-e`, `-ex`, `-earray`, `-earraydims`, `-elocation`, and `-enullptr`, error checking and code generation options.
 
+ **In tiko:** an unoptimised compile of a `.tiko` or `.ti` file of the program's own package has `-exx`'s array bounds, null pointer and location checks already ([`-fno-checks`](Compiler-Option-Fno-Checks) turns that off); `-exx` adds the rest.
+
 Version
 
 
@@ -29,6 +31,7 @@ See also
 - [Compiler Option: -fsanitize](Compiler-Option-Fsanitize)
 - [Compiler Option: -eoverflow](Compiler-Option-Eoverflow)
 - [Compiler Option: -etrace](Compiler-Option-Etrace)
+- [Compiler Option: -fno-checks](Compiler-Option-Fno-Checks)
 - [Error Handling](Error-Handling)
 - [Using the Command Line](Quick-Start#compile-a-program)
 

@@ -208,3 +208,4 @@ A public header is read twice: once in the module, and again in every program th
 - [SSH Tutorial](SSH-Tutorial)
 - [FTP, FTPS and SFTP Tutorial](FTP-Tutorial)
 - [tkControls](Category-tkControls)
+- [Packages from the index](Category-Tiko-Packages) — published packages, including ones that ship their own prebuilt C libraries; not the same thing as this page's toolchain `vendor` package, nor as a project's `vendor/` from `tiko vendor`

@@ -19,6 +19,8 @@ print os.OS_NAME, os.CpuCount( ), os.Hostname( ).ValueOr( "?" )
 
 On Windows the command line is split by the standard Windows rules: double quotes group words, `\"` is a literal quote, and backslashes are literal everywhere else.
 
+To give the arguments meaning — flags, typed options, commands and a generated `--help` — use [CLI](Category-CLI) (`std/cli`).
+
 ## Environment
 
 ```freebasic
@@ -139,6 +141,7 @@ It calls `os.CatchInterrupt( )` for you and returns the same context every time.
 
 ## See Also
 
+- [CLI](Category-CLI) — parsing the arguments: flags, options, commands, `--help`
 - [Process](Category-Process) — starting other programs, and sending a child Ctrl-Break
 - [Hardware](Category-Hardware) — the machine's maker, model and serial number, its firmware, CPU and disks
 - [Filesystem Library](Category-Filesystem) — home and config folders, the executable's path

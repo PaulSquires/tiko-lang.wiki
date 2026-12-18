@@ -4,7 +4,7 @@
 
 `tiko build`, `tiko run`, `tiko check`, `tiko clean` and `tiko metadata` build a project the way an editor, a terminal and a CI job all can: from a `tiko.toml` (or `project.toml`), with every compiled file cached, the misses compiled in parallel, and a line-per-event JSON stream for tools. They are subcommands of the one `tiko` executable. Everything else on a `tiko` command line is the compiler driver: `tiko main.tiko util.tiko -o app.exe` compiles every file every time.
 
-The book's [Building and Shipping](https://tiko-lang.net/book/ch31-building-shipping.html) chapter teaches this with a worked project; this page is the reference, and its [JSON stream](#the-json-event-stream) and [metadata](#tiko-metadata) sections are the contract editors code against.
+The book's [Building and Shipping](https://tiko-lang.net/book/ch32-building-shipping.html) chapter teaches this with a worked project; this page is the reference, and its [JSON stream](#the-json-event-stream) and [metadata](#tiko-metadata) sections are the contract editors code against.
 
 ## The commands
 
@@ -17,6 +17,7 @@ The book's [Building and Shipping](https://tiko-lang.net/book/ch31-building-ship
 | `tiko metadata` | prints the project as one JSON object: targets, profiles, modules, search paths; compiles nothing |
 | `tiko test [dirs]` | builds the project's tests into one program and runs them -- see [tiko test](Category-Tiko-Test) |
 | `tiko doc [dirs]` | writes the API documentation of the project's modules into `out/doc/` -- see [tiko doc](Category-Tiko-Doc) |
+| `tiko add`, `remove`, `update`, `fetch`, `tree`, `search`, `vendor`, `new`, `publish` | packages from the index, `tiko.lock` and the package store -- see [Packages from the index](Category-Tiko-Packages) |
 
 ```
 tiko build    [<target>...] [--profile <p>] [-j <n>] [--options "<flags>"] [--manifest <path>]
@@ -66,6 +67,9 @@ name = "notepad"
 [dependencies]
 ui = { path = "../ui" }
 
+[lang]
+strict = true                  # every file of the package is strict
+
 [defines]                      # the package's modules see these
 LOG_MIN_LEVEL = "2"
 
@@ -86,6 +90,14 @@ options  = ["-mt"]
 ```
 
 **`[vendor.<module>]`** belongs to the package rather than to a build: `links` names the link modes a C library module ships, and `runtime` the files a module needs beside the program at run time -- fonts, a library it loads itself -- relative to the module's directory, copied beside every program that imports the module and, with it, into each `copy_to` directory. See [Vendor Packages](Vendor-Packages#files-a-module-needs-at-run-time).
+
+### `[lang]`
+
+| Key | Type | Means |
+|---|---|---|
+| `strict` | boolean | every file of the package is a [strict file](Category-Strict#a-strict-project), as if each began with `#strict`; `#strict off` keeps one out |
+
+It belongs to the package, not to a build: the same in every profile, and read by the compiler itself, so a plain `tiko src/main.tiko` in the package is as strict as `tiko build`. A dependency's own `[lang]` decides for that dependency. Any other key is an error.
 
 ### `[target.<name>]`
 
@@ -138,10 +150,10 @@ A profile is a named set of compiler options, and part of every cache key.
 
 | Profile | Options |
 |---|---|
-| `debug` | `-g -exx -O0 -eoverflow -etrace`, the default: [overflow checks](Compiler-Option-Eoverflow) and [stack traces](Compiler-Option-Etrace) on top of `-exx` |
+| `debug` | `-g -exx -O0 -eoverflow -etrace -fcleanup-on-error`, the default: [overflow checks](Compiler-Option-Eoverflow), [stack traces](Compiler-Option-Etrace) and [cleanup on a runtime error](Compiler-Option-Fcleanup-On-Error) on top of `-exx` |
 | `release` | `-O2` |
-| `asan` | `-g -exx -O1 -fsanitize=address -eoverflow -etrace`: [AddressSanitizer](Compiler-Option-Fsanitize) on top of the debug checks |
-| `none` | nothing: `--options` alone says how the build is made (what tkEdit builds with). Accepted, not listed by `tiko metadata` |
+| `asan` | `-g -exx -O1 -fsanitize=address -eoverflow -etrace -fcleanup-on-error`: [AddressSanitizer](Compiler-Option-Fsanitize) on top of the debug checks |
+| `none` | nothing: `--options` alone says how the build is made (what tkEdit builds with). Without `-O` in them, the package's `.tiko` files get the [default checks](Compiler-Option-Fno-Checks). Accepted, not listed by `tiko metadata` |
 
 `[profile.<name>]` changes a built-in or declares another:
 
@@ -153,6 +165,7 @@ A profile is a named set of compiler options, and part of every cache key.
 | `debug` | boolean | whether `-g` is given |
 | `overflow` | boolean | whether [`-eoverflow`](Compiler-Option-Eoverflow) is given |
 | `trace` | boolean | whether [`-etrace`](Compiler-Option-Etrace) is given |
+| `cleanup` | boolean | whether [`-fcleanup-on-error`](Compiler-Option-Fcleanup-On-Error) is given |
 | `options` | array | further flags, after the above |
 
 An unknown profile is `TKO0163`. Each profile writes to its own `out/<profile>/`, so a debug and a release build of one project sit side by side.
@@ -234,12 +247,12 @@ end	<errors>	<warnings>	<exitcode>
 ```json
 {"format":1,
  "package":{"name":"greeter","manifest":"tiko.toml","root":"."},
- "profiles":[{"name":"debug","flags":["-g","-exx","-O0","-eoverflow","-etrace"]},
+ "profiles":[{"name":"debug","flags":["-g","-exx","-O0","-eoverflow","-etrace","-fcleanup-on-error"]},
              {"name":"release","flags":["-O2"]},
-             {"name":"asan","flags":["-g","-exx","-O1","-fsanitize=address","-eoverflow","-etrace"]}],
+             {"name":"asan","flags":["-g","-exx","-O1","-fsanitize=address","-eoverflow","-etrace","-fcleanup-on-error"]}],
  "targets":[{"name":"greeter","kind":"exe","implicit":false,"main":"main.tiko",
              "roots":["main.tiko"],"resources":[],"defines":["TIMES=2"],
-             "flags":["-g","-exx","-O0","-eoverflow","-etrace"],
+             "flags":["-g","-exx","-O0","-eoverflow","-etrace","-fcleanup-on-error"],
              "outputs":{"debug":"out/debug/greeter.exe","release":"out/release/greeter.exe",
                         "asan":"out/asan/greeter.exe"}}],
  "modules":[{"chain":"greeter.text","package":"greeter","dir":"text",

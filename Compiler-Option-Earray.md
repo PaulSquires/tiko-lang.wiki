@@ -16,6 +16,8 @@ Add array bounds error checking in generated run-time code. A run-time error is 
 
  [`__FB_ERR__`](Fb-Err) can be used to determine in user source code if the `-earray` option was specified or implied on the command line.
 
+ **In tiko:** an unoptimised compile of a `.tiko` or `.ti` file of the program's own package checks array bounds already, without `-earray`; [`-fno-checks`](Compiler-Option-Fno-Checks) turns that off. [`__FB_ERR__`](Fb-Err) does not count it.
+
 Version
 
 

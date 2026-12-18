@@ -10,7 +10,7 @@
 
 ## Description
 
-In FreeBASIC a runtime error leaves every procedure between the error and its handler without running anything: an object's destructor and a [`defer`](Category-Defer) run on every other way out, but not this one. A file stays unflushed, a lock stays taken, a COM reference leaks. That is tiko's default too.
+In FreeBASIC a runtime error leaves every procedure between the error and its handler without running anything: an object's destructor and a [`defer`](Category-Defer) run on every other way out, but not this one. A file stays unflushed, a lock stays taken, a COM reference leaks. That is tiko's default too, for a plain compile and for `tiko build`'s `release` profile; its `debug` and `asan` profiles give this option, and `cleanup = false` in a `[profile.<name>]` table takes it away (see [tiko build](Category-Tiko-Build#profiles)).
 
 With `-fcleanup-on-error`, they run, newest first, before the handler:
 

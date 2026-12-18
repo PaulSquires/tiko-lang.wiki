@@ -29,6 +29,7 @@ was compiled and run on windows-x86_64, and the output shown is the real output.
 | 9 | [A module around a C library](#9-a-module-around-a-c-library) | Keeping SQLite in one place |
 | 10 | [Growing into a package](#10-growing-into-a-package) | `tiko.toml` and dependencies |
 | 11 | [Seeing what the compiler did](#11-seeing-what-the-compiler-did) | `--print-graph`, `-v`, the build cache |
+| 12 | [Packages from the index](#12-packages-from-the-index) | `tiko add`, `tiko.lock`, prebuilt C libraries |
 | — | [Cheat sheet](#cheat-sheet) | Every form of `#import` on one page |
 | — | [Messages](#messages) | The errors this tutorial shows, and what they mean |
 
@@ -198,8 +199,10 @@ Every module below is imported as `#import "std/<name>"` and used as `<name>.Som
 | `std/uuids` | UUIDs: random and time-ordered | [UUID](Category-UUID) |
 | `std/hash` | Checksums, SHA-2, HMAC | [Hash](Category-Hash) |
 | `std/os` | Arguments, environment, host facts, Ctrl-C | [OS](Category-OS) |
+| `std/cli` | Command-line parsing: flags, options, commands, generated `--help` | [CLI](Category-CLI) |
 | `std/process` | Running other programs, pipes, exit codes | [Process](Category-Process) |
 | `std/config` | INI and TOML files: read, query, write | [Config](Category-Config) |
+| `std/json` | JSON: read, query, write; types to JSON and back | [JSON](Category-JSON) |
 | `std/net` | IP addresses, host lookup, TCP and UDP sockets, URLs and query strings | [Net](Category-Net) |
 | `std/tls` | TLS client and server streams over any connected stream | [HTTP and TLS](Category-Http) |
 | `std/http` | an HTTP/1.1 client: `http` and `https`, redirects, connection reuse | [HTTP and TLS](Category-Http) |
@@ -734,6 +737,110 @@ but the time to compile again.
 
 ---
 
+## 12. Packages from the index
+
+`wordkit` lived beside `app` on your disk. A package someone else wrote and published comes from the
+**index**, the public list at [index.tiko-lang.net](https://index.tiko-lang.net/). Search it:
+
+```
+tiko search toml
+```
+
+```
+paulsquires/toml  1.0.0  TOML 1.0 documents: parse a string or a file, read values by dotted path (tomlc17, prebuilt)
+```
+
+Start a project with a one-line `tiko.toml`, then add the package:
+
+```toml
+[package]
+name = "app"
+```
+
+```
+tiko add paulsquires/toml
+```
+
+```
+note: paulsquires/toml 1.0.0 ships prebuilt native libraries (linux-x86_64, macos-arm64, windows-x86_64; licences: MIT): tiko fetches the build target's and checks its hash, but cannot check what it does
+added toml = { pkg = "paulsquires/toml", version = "1.0" }
+```
+
+`tiko add` wrote one line into `tiko.toml`:
+
+```toml
+[dependencies]
+toml = { pkg = "paulsquires/toml", version = "1.0" }
+```
+
+`version = "1.0"` means 1.0.0 or anything newer below 2.0.0. The name on the left, `toml`, is what you
+import, exactly like `wordkit` in section 10:
+
+```freebasic
+#import "toml/toml"
+
+dim as ustring text = "title = ""demo""" & chr( 10 ) & "[server]" & chr( 10 ) & "port = 8080"
+dim as toml.Doc d
+if toml.Parse( text, d ) then
+    dim as ustring title
+    dim as int64 port
+    toml.GetString( d, "title", title )
+    toml.GetInt64( d, "server.port", port )
+    print title; " on port"; port
+else
+    print "bad TOML: " & d.errmsg
+end if
+toml.Free( d )
+```
+
+```
+tiko run main.tiko
+```
+
+```
+demo on port 8080
+```
+
+Three things happened that you did not ask for:
+
+- **tiko fetched the package** into the **package store**, one directory shared by every project on
+  your machine (`%LOCALAPPDATA%\tiko\pkg` on Windows, `~/.cache/tiko/pkg` on Linux and macOS), and
+  checked its content hash against the index before using it.
+- **It fetched a C library.** `paulsquires/toml` wraps tomlc17, a C library, and ships it built for
+  each platform; tiko fetched only Windows', checked its hash too, and copied `toml.dll` beside
+  `main.exe`, as it does for `vendor/sqlite3` in section 8. `#import "toml/toml" link static` builds
+  it into the program instead.
+- **It wrote `tiko.lock`**, the exact version and hash of every package the program uses. **Commit
+  it** with your project: everyone who builds it gets the same bytes, and the next version of `toml`
+  reaches you only when you ask for it.
+
+`tiko tree` shows what the lock holds:
+
+```
+tiko tree
+```
+
+```
+app
+    toml  paulsquires/toml 1.0.0  [native: linux-x86_64, macos-arm64, windows-x86_64]
+```
+
+The commands you will use most:
+
+| Command | What it does |
+|---|---|
+| `tiko add owner/name` | add a package from the index |
+| `tiko remove name` | remove one |
+| `tiko update` | move every package to its newest version below the next major (`tiko update toml` moves one) |
+| `tiko tree` | what the program uses; `--why owner/name` shows what pulls one in |
+| `tiko vendor` | copy every package into the project's `vendor/`, so it builds with no network |
+| `tiko build --offline --locked` | build without the network and without changing `tiko.lock`: what a build server runs |
+
+Publishing a package of your own — `tiko new --lib`, a git tag, `tiko publish --check --open-pr` —
+and everything else about the index is on [Packages from the index](Category-Tiko-Packages).
+
+---
+
 ## Cheat sheet
 
 ```freebasic
@@ -747,6 +854,7 @@ using strings                              '' then: Replace( … ) with no prefi
 
 #import "./textstats"                      '' your module, relative to this file
 #import "wordkit/textstats"                '' a module of a package named in tiko.toml
+#import "toml/toml"                        '' a package from the index: tiko add paulsquires/toml
 #import "./textstats" public               '' (inside a module) pass the import on to importers
 ```
 
@@ -774,6 +882,9 @@ private function Secret_( … ) as …         '' private: this module's own obj
 | `TKO0743` is not declared | A module's name used without its module | Qualify it, or add `using` |
 | `TKO0860` is not public | A module-private name used from outside | Mark it `public`, or use the public API |
 | `TKO0919` is ambiguous | Two `using`s supply the same name | Qualify it |
+| `TKO1361` not in the package store and --offline was given | A package `tiko.lock` names was never fetched | `tiko fetch`, then build `--offline` |
+| `TKO1362` tiko.lock is out of date | `tiko.toml` changed and `--locked` was given | Build once without `--locked`, and commit `tiko.lock` |
+| `TKO1376` has no prebuilt library for | The package ships no C library for your target | Build for a target it lists |
 
 ---
 
@@ -782,6 +893,7 @@ private function Secret_( … ) as …         '' private: this module's own obj
 - [Chapter 15 of the book: Modules and Packages](https://tiko-lang.net/book/ch15-modules-packages.html) — every rule, in depth
 - [Vendor Packages](Vendor-Packages) — the C libraries the toolchain ships, and how a vendor package is made
 - [tiko c2t Tutorial](C2t-Tutorial) — translating a C header of your own
+- [Packages from the index](Category-Tiko-Packages) — `tiko add`, `tiko.lock`, the store, vendoring and publishing
 - [tiko build](Category-Tiko-Build) — building a project from its `tiko.toml`
 - [Goroutines Tutorial](Modern-Goroutines-Tutorial) — `std/tasks` in depth
 

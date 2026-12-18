@@ -4,7 +4,7 @@
 
 > 📘 **Start with:** [Vendor Packages](Vendor-Packages), what a vendor package is and how `link dynamic` works.
 >
-> 📖 **In the book:** [Chapter 28, Database servers](https://tiko-lang.net/book/ch28-logging-tui-sqlite.html#database-servers-postgresql-and-mysql). Measured with MariaDB Connector/C 3.4.11 and tiko, against a MySQL 8.0 server, on Windows, Linux (x86-64 and arm64) and macOS.
+> 📖 **In the book:** [Chapter 29, Database servers](https://tiko-lang.net/book/ch29-logging-tui-sqlite.html#database-servers-postgresql-and-mysql). Measured with MariaDB Connector/C 3.4.11 and tiko, against a MySQL 8.0 server, on Windows, Linux (x86-64 and arm64) and macOS.
 
 [MySQL](https://www.mysql.com) and [MariaDB](https://mariadb.org) are SQL database servers that speak the same protocol. A program talks to either through the **`mysql.h` client API**: `mysql_init`, `mysql_real_connect`, `mysql_query`, the `mysql_stmt_*` prepared statements.
 

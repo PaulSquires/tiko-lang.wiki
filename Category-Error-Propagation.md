@@ -36,7 +36,7 @@ end function
 
 **What runs on the way out.** The early return is an ordinary `return`: every [`defer`](Category-Defer) and every destructor of the scopes it leaves runs, and the temporaries the statement had already built are released. In a call's argument list it leaves in place, so arguments evaluated before it have run and the ones after have not -- and arguments are evaluated **right to left**, as in FreeBASIC.
 
-**The failure type.** In a function returning `Result( of T2, E2 )`, `x?` over a `Result( of T, E )` needs `E` to be `E2`, or `E2` to have a constructor taking an `E`:
+**The failure type.** In a function returning `Result( of T2, E2 )`, `x?` over a `Result( of T, E )` needs `E` to be `E2`, `E2` to have a constructor taking an `E`, or `E` to have an [`operator cast`](Operator-Cast) to `E2`. The constructor is asked first, as an initialiser asks it:
 
 ```freebasic
 type AppError
@@ -60,7 +60,37 @@ end function
 | TKO1330 | the operand is not a `std/outcome` `Optional` or `Result` |
 | TKO1331 | the enclosing procedure cannot return the failure: a `sub`, a constructor or destructor, module-level code, a function with a byref result or one returning another type |
 | TKO1332 | an `Optional` inside a function returning a `Result`, or the reverse: the failure cannot change kind. Test it with [`match`](Category-Match) |
-| TKO1333 | no constructor of the function's failure type takes the operand's failure type |
+| TKO1333 | no constructor of the function's failure type takes the operand's failure type, and the operand's failure type has no cast to it |
+
+## One Failure Type: `IError` and `AnyError`
+
+Each `std` module has its own error type (`fs.FsError`, `json.JsonError`, `net.NetError`, ...), and every one of them implements the interface `outcome.IError`:
+
+| Member | Returns |
+|---|---|
+| `Domain( )` | the module's name: `"fs"`, `"json"`, `"net"`, ... |
+| `Code( )` | the module's own error code, as an `int32`; it means something together with `Domain( )` |
+| `OsCode( )` | the operating system's or library's code, `0` when there is none |
+| `Message( )` | the module's own message |
+
+`outcome.AnyError` has a constructor taking any `IError`, so `?` carries every `std` error into one failure type:
+
+```freebasic
+#import "std/outcome"
+#import "std/fs"
+#import "std/json"
+using outcome
+
+function LoadConfig( byref path as const ustring ) as Result( of json.JsonValue, AnyError )
+    dim as ustring text = fs.ReadAllText( path )?      ' an FsError becomes an AnyError
+    dim as json.JsonValue doc = json.Parse( text )?    ' and so does a JsonError
+    return Ok( of json.JsonValue, AnyError )( doc )
+end function
+```
+
+An `AnyError` copies the four answers: an `IError` value is only a reference to an error that is gone once its `Result` is, so `AnyError` can be stored and returned like any value, and the original type is not recoverable from it. It implements `IError` itself, and `AnyError( domain, code, osCode, message )` builds one directly.
+
+An application's error type joins in by implementing `IError`, its methods saying which member they provide (`declare const function Message( ) as ustring implements IError.Message`). A sum type can too: an `implements IError` line in its body passes through to the type the sum becomes.
 
 ## Must-Use: TKO1151
 

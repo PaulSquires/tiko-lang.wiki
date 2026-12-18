@@ -111,6 +111,25 @@ print Apply( 4, function( byval v as int32 ) as ustring : return "[" & v & "]" :
 
 The lambda's types win over the other arguments, which then convert: above, the literal `4` alone would have made T `integer`. This is matching, not lambda type inference: the lambda's parameter and result types are written.
 
+A bound method and a delegate-typed argument answer the same way, from the method's declared parameters and result or from the delegate's signature:
+
+```freebasic
+type Scale
+    as int32 k
+    declare function Label( byref x as int32 ) as ustring
+end type
+function Scale.Label( byref x as int32 ) as ustring : return "n" & ( x * k ) : end function
+
+dim as Scale tens : tens.k = 10
+dim as containers.Array( of int32 ) xs = { 1, 2, 3 }
+var labels = containers.MapArray( xs, @tens.Label )     ' T = int32, U = ustring, from Label
+
+dim as delegate function( byref x as int32 ) as int32 twice = function( byref x as int32 ) as int32 : return x * 2 : end function
+var doubled = containers.MapArray( xs, twice )          ' T = int32, U = int32, from the delegate
+```
+
+An overloaded method answers nothing (which overload is meant is not known yet): write the type arguments, `MapArray( of int32, ustring )( xs, @tens.Label )`.
+
 ## In The Standard Library
 
 `std/containers` maps, filters and reduces an `Array` through a delegate:
@@ -124,18 +143,31 @@ var total  = containers.ReduceArray( orders, 0.0, function( byval acc as float64
 
 `Map` is the hash map's name, hence the `-Array` suffix. In a hot loop the generic `...By` forms (`SortBy`, `LowerBoundBy`) take any callable as a type parameter and allocate nothing.
 
+The `-Iter` forms are **lazy** and take any iterable — an `Array`, `Map`, `Set`, `LinkedList`, `Channel`, your own type with a `GetIterator( )`, or another adaptor. They build nothing: each returns a small value holding the source's iterator and the delegate, and the work happens as a `for each` or a terminal walks it.
+
+```freebasic
+var evens = containers.FilterIter( xs, function( byref x as int32 ) as boolean : return ( x and 1 ) = 0 : end function )
+var sq    = containers.MapIter( evens, function( byref x as int32 ) as int32 : return x * x : end function )
+for each v as int32 in containers.TakeIter( sq, 3 )    ' squares three numbers, and stops
+    print v;
+next
+print containers.ReduceIter( evens, 0, function( byval acc as int32, byref x as int32 ) as int32 : return acc + x : end function )
+```
+
+`MapIter`, `FilterIter`, `TakeIter`, `SkipIter`, `TakeWhileIter` and `SkipWhileIter` adapt; `ToArray`, `ReduceIter` and `CountIter` walk. A container must outlive an adaptor over it, as it must outlive any iterator. Built-in arrays, strings and spans have no `GetIterator( )` and are not sources. (`pkg/std/containers/lazy.tiko`)
+
 `std/events` keeps lists of handlers:
 
 ```freebasic
 #import "std/events"
-dim as events.Event1( of ustring ) saved
+dim as events.Event( of ustring ) saved
 dim as int32 token = saved.Add( sub( byref p as ustring ) : print "saved "; p : end sub )
 saved.Add( @auditLog.OnSaved )
 saved.Raise( "report.pdf" )      ' calls both, in the order added
 saved.Remove( token )            ' by the token Add returned: delegates have no equality
 ```
 
-`Event0`, `Event1( of A )` and `Event2( of A, B )` take handlers of no, one and two `byref` arguments. Raise calls a snapshot, so a handler may add or remove handlers while it runs.
+`Event`, `Event( of A )` and `Event( of A, B )` take handlers of no, one and two `byref` arguments. Raise calls a snapshot, so a handler may add or remove handlers while it runs.
 
 ## Diagnostics
 
@@ -156,7 +188,7 @@ A call loads the procedure and the environment and branches once: with no enviro
 
 ## Tests
 
-tiko's own suite: `tests/mir/delegate-run.test` (every conversion, calls, copies, move, the empty tests, bound and virtual methods, inference, the closure's destructor balance), `delegate-std-run.test` (std/containers and std/events), `delegate-mt-run.test` (one delegate copied from eight goroutines under `-mt`), `delegate-exx-run.test` (the empty call) and `tests/diagnostics/delegate-refusals.test`.
+tiko's own suite: `tests/mir/delegate-run.test` (every conversion, calls, copies, move, the empty tests, bound and virtual methods, inference, the closure's destructor balance), `delegate-std-run.test` (std/containers and std/events), `bound-method-generic-run.test` (a bound method into a generic's delegate parameter, written and inferred), `delegate-mt-run.test` (one delegate copied from eight goroutines under `-mt`), `delegate-exx-run.test` (the empty call) and `tests/diagnostics/delegate-refusals.test`.
 
 There is no fbc ground truth: fbc has no delegates. What must not change -- every vendored lambda test -- is the ground truth for the rest.
 

@@ -20,6 +20,8 @@ Declares non-modifiable constant data that can be integer or decimal (floating-p
 
  Constants follow visibility rules similar to those of variables for Namespace blocks, Type blocks, and compound block statements.
 
+ In tiko the value may call the program's own procedures, which the compiler runs while compiling: `const Fact20 = Factorial( 20 )`. See [Compile-Time Execution](Category-Compile-Time-Execution).
+
 ## Remarks
 
 ### Differences from QB
@@ -33,6 +35,7 @@ Declares non-modifiable constant data that can be integer or decimal (floating-p
 - [`Const (Member)`](Const-Member)
 - [`Enum`](Enum)
 - [`Var`](Var)
+- [Compile-Time Execution](Category-Compile-Time-Execution)
 
 ## Examples
 

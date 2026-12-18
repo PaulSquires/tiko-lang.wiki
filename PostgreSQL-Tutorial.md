@@ -4,7 +4,7 @@
 
 > 📘 **Start with:** [Vendor Packages](Vendor-Packages), what a vendor package is and how `link static` and `link dynamic` work.
 >
-> 📖 **In the book:** [Chapter 28, Database servers](https://tiko-lang.net/book/ch28-logging-tui-sqlite.html#database-servers-postgresql-and-mysql). Measured with libpq from PostgreSQL 19.0 and tiko, against a PostgreSQL 14 server, on Windows, Linux (x86-64 and arm64) and macOS.
+> 📖 **In the book:** [Chapter 29, Database servers](https://tiko-lang.net/book/ch29-logging-tui-sqlite.html#database-servers-postgresql-and-mysql). Measured with libpq from PostgreSQL 19.0 and tiko, against a PostgreSQL 14 server, on Windows, Linux (x86-64 and arm64) and macOS.
 
 [PostgreSQL](https://www.postgresql.org) is an SQL database server. A program talks to it over the network through **libpq**, PostgreSQL's own client library in C, which every other PostgreSQL driver is measured against.
 

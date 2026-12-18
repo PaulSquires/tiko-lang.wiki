@@ -18,6 +18,8 @@ The `-elocation` compiler option enables full location reporting in run-time cod
 
  *Note: the intent of this option is for a future compiler feature to optimize out some of the error tracking code associated with error location reporting. When implemented, only `-exx` or `-elocation` will enable the full error location reporting and will be optimized away otherwise.*
 
+ **In tiko:** an unoptimised compile of a `.tiko` or `.ti` file of the program's own package checks with full locations already, without `-elocation`; [`-fno-checks`](Compiler-Option-Fno-Checks) turns that off. [`__FB_ERR__`](Fb-Err) does not count it.
+
 Version
 
 

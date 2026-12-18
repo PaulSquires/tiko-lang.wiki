@@ -156,9 +156,10 @@ sizeof( Result( of T, E ) ) = the tag, padded, + the larger of sizeof( T ) and s
 
 `Result( of int64, ustring )` is 32 bytes (it was 40). Consequences:
 
-- BOTH T and E must still be default-constructible: an unset Result is `Fail` with a default E, and
-  Ok( ) / Fail( ) build their payload and then copy the value in. A T or an E with no default
-  constructor is refused (TKO0657).
+- E must be default-constructible: an unset Result is `Fail` with a default E, its first variant.
+  An E with no default constructor is refused (TKO0657, at the field, with a note saying why).
+- T need not be: Ok( ) builds its payload from the value given, in place, and nothing builds a T
+  from nothing. `Result( of NoDefaultCtor, fs.FsError )` is legal.
 - T and E may be the SAME type. `Result( of ustring, ustring )` -- a parsed word, or a message saying
   why not -- is legal and keeps the two apart.
 

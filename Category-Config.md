@@ -213,6 +213,7 @@ Files are read as UTF-8, a byte order mark skipped.
 
 ## See Also
 
+- [JSON](Category-JSON) — `std/json`, with the same `derive fields` mapping for JSON
 - [String Library](Category-String-Library) — `SplitCsv`, and `JoinCsvRow` / `CsvWriter` for writing CSV
 - [Date and Time](Category-Date-and-Time-Chrono) — the `chrono` values TOML dates become
 - [Optional](Category-Optional), [Result](Category-Result)

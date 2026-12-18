@@ -5,10 +5,9 @@
 The functions to read and write files, build paths, list and walk directories, grouped by what you want to do. The **From** column says what a program needs before it can call one:
 
 - **built-in**: nothing; it is always available.
-- `std/config`: `#import "std/config"`, then `using config` to call it by its bare name.
-- `std/fs`: `#import "std/fs"`, then `using fs` to call it by its bare name.
+- `std/<Name>`: `#import "std/<Name>"`, then `using <Name>` to call it by its bare name.
 
-Jump to: [Read or write a whole file](#read-or-write-a-whole-file) · [Check that a file or folder exists](#check-that-a-file-or-folder-exists) · [Build and take apart paths](#build-and-take-apart-paths) · [Clean up, compare and resolve paths](#clean-up-compare-and-resolve-paths) · [List and walk folders](#list-and-walk-folders) · [Copy, move and delete files](#copy-move-and-delete-files) · [Create, copy and remove folders](#create-copy-and-remove-folders) · [Find standard folders and make temporary files](#find-standard-folders-and-make-temporary-files) · [FileInfo: size, kind, times and flags](#fileinfo-size-kind-times-and-flags) · [File numbers: open and close files](#file-numbers-open-and-close-files) · [File numbers: read, write and seek](#file-numbers-read-write-and-seek) · [Read and write text a line at a time](#read-and-write-text-a-line-at-a-time) · [File: open a file and work in place](#file-open-a-file-and-work-in-place) · [Read and write fixed-size records](#read-and-write-fixed-size-records) · [Streams: read and write bytes](#streams-read-and-write-bytes) · [Find files by pattern](#find-files-by-pattern) · [Control a folder walk](#control-a-folder-walk) · [FsError: find out why a call failed](#fserror-find-out-why-a-call-failed) · [Links, permissions and file identity](#links-permissions-and-file-identity) · [Disk space and volumes](#disk-space-and-volumes) · [Lock, map and watch files](#lock-map-and-watch-files) · [Open devices, pipes and the console](#open-devices-pipes-and-the-console) · [Read and write settings files: TOML and INI](#read-and-write-settings-files-toml-and-ini)
+Jump to: [Read or write a whole file](#read-or-write-a-whole-file) · [Read or write a whole file from async code](#read-or-write-a-whole-file-from-async-code) · [Check that a file or folder exists](#check-that-a-file-or-folder-exists) · [Build and take apart paths](#build-and-take-apart-paths) · [Clean up, compare and resolve paths](#clean-up-compare-and-resolve-paths) · [List and walk folders](#list-and-walk-folders) · [Copy, move and delete files](#copy-move-and-delete-files) · [Create, copy and remove folders](#create-copy-and-remove-folders) · [Find standard folders and make temporary files](#find-standard-folders-and-make-temporary-files) · [FileInfo: size, kind, times and flags](#fileinfo-size-kind-times-and-flags) · [File numbers: open and close files](#file-numbers-open-and-close-files) · [File numbers: read, write and seek](#file-numbers-read-write-and-seek) · [Read and write text a line at a time](#read-and-write-text-a-line-at-a-time) · [File: open a file and work in place](#file-open-a-file-and-work-in-place) · [Read and write fixed-size records](#read-and-write-fixed-size-records) · [Streams: read and write bytes](#streams-read-and-write-bytes) · [Find files by pattern](#find-files-by-pattern) · [Control a folder walk](#control-a-folder-walk) · [FsError: find out why a call failed](#fserror-find-out-why-a-call-failed) · [Links, permissions and file identity](#links-permissions-and-file-identity) · [Disk space and volumes](#disk-space-and-volumes) · [Lock, map and watch files](#lock-map-and-watch-files) · [Open devices, pipes and the console](#open-devices-pipes-and-the-console) · [Read and write settings files: TOML and INI](#read-and-write-settings-files-toml-and-ini)
 
 ## Read or write a whole file
 
@@ -22,6 +21,15 @@ Jump to: [Read or write a whole file](#read-or-write-a-whole-file) · [Check tha
 | [AppendAllText](Modern-Fs-AppendAllText) | Adds text to the end of a file, creating the file if it is not there. | `std/fs` |
 | [AppendAllBytes](Modern-Fs-AppendAllBytes) | Adds an Array of bytes to the end of a file, creating the file if it is not there. | `std/fs` |
 | [WriteAtomic](Modern-Fs-WriteAtomic) | Replaces a file so a reader sees the old or the new contents, never a half-written file. | `std/fs` |
+
+## Read or write a whole file from async code
+
+| Function | What it does | From |
+|---|---|---|
+| [ReadAllText](Modern-Aio-ReadAllText) (aio) | Returns a task that reads a whole UTF-8 text file on the goroutine pool. | `std/aio` |
+| [ReadAllBytes](Modern-Aio-ReadAllBytes) (aio) | Returns a task that reads a whole file's bytes on the goroutine pool, as a FileResult. | `std/aio` |
+| [WriteAllText](Modern-Aio-WriteAllText) (aio) | Returns a task that writes text to a file as UTF-8 on the goroutine pool, replacing it. | `std/aio` |
+| [WriteAllBytes](Modern-Aio-WriteAllBytes) (aio) | Returns a task that writes a buffer's bytes to a file on the goroutine pool, replacing it. | `std/aio` |
 
 ## Check that a file or folder exists
 
