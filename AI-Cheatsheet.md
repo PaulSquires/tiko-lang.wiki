@@ -38,13 +38,16 @@ snippet's output matters it is shown in `'' →` comments.
     every `x`.
 14. **A bare integer literal is `integer` (64-bit), not `int32`.** Generic calls that infer
     from it (`outcome.Some( 1 )`, `containers.IndexOf( xs, 3 )`) fail to match. Pass a typed
-    variable or `cast( int32, 1 )`.
+    variable or `cast( int32, 1 )`. Likewise a bare `"x"` is `string`, not `ustring`.
 15. **Don't drop a `Result` or `Optional`.** A call statement that ignores one is warning
     `TKO1151` (an error in a `#strict` file). Check it, pass it up with a postfix `?`, or write
     `discard f( … )`. A `.Value( )` that no `IsOk( )` / `HasValue( )` check covers is warning
     `TKO1150`: check first, or use `.ValueOr( fallback )`.
 16. **`match` must handle every value.** Only an enum or a sum type can be covered without an
     `else` arm. Numbers, strings and tuples of booleans need one (`TKO1250`).
+17. **`async`, `await` and `for each await` need `#import "std/async"`** (`TKO1392`), and a
+    `generator function` needs `#import "std/containers"` (`TKO1402`). Every parameter of an
+    async procedure is `byval` (`TKO1399`): the task can outlive the call.
 
 ## Files, build and run
 
@@ -53,9 +56,11 @@ snippet's output matters it is shown in `'' →` comments.
 | Source files | `.tiko`; headers `.ti` (`.bas` / `.bi` are still accepted) |
 | One file | `tiko app.tiko` → `app.exe` (Windows) or `./app` |
 | Optimised | `tiko -O2 app.tiko` |
-| Debug + runtime checks | `tiko -g -exx app.tiko` (bounds, null pointers) |
+| Runtime checks | **on by default** without `-O`: array bounds and null pointers in your `.tiko` files, the procedure named in the message. `-fno-checks` turns them off; `-exx` keeps them in an `-O2` build. `-g` adds debug info |
 | Overflow + call trace | `tiko -eoverflow -etrace app.tiko` (signed overflow is runtime error 20; a runtime error prints the calls behind it); on in `tiko build`'s `debug` profile |
 | Memory errors | `tiko -g -fsanitize=address app.tiko`, or `tiko build --profile asan`: use-after-free, double free, overflow |
+| Every file strict | `-fstrict`, or `strict = true` under `[lang]` in `tiko.toml`; `#strict off` keeps one file out |
+| Format sources | `tiko fmt app.tiko` (in place; `--check`, `--stdout`, `--indent N`, `--tabs`) |
 | Thread-safe runtime | `tiko -mt app.tiko`, or `#cmdline "-mt"` in the source |
 | Name the output | `-o name` (exact, so `-o name.exe` on Windows) |
 | Define a symbol | `-d NAME=value` |
@@ -76,6 +81,10 @@ name = "app"
 
 [dependencies]
 units = { path = "../units" }     # a package of modules elsewhere on disk
+toml  = { pkg = "paulsquires/toml", version = "1.0" }   # from the index: tiko add paulsquires/toml
+
+[lang]
+strict = true                     # every file of this package is a #strict file
 
 [target.app]
 main = "main.tiko"                # an executable target
@@ -98,6 +107,14 @@ options  = ["-mt"]
 | `tiko test [dirs]` | builds the project's tests into one program and runs it |
 | `tiko doc [dirs]` | writes the modules' API pages into `out/doc/` |
 | `tiko metadata` | prints the project as JSON: targets, profiles, modules |
+| `tiko add owner/name[@version]` | adds a package from the index at [index.tiko-lang.net](https://index.tiko-lang.net/) (`--url`, `--git … --tag` for others); `tiko remove`, `tiko update` |
+| `tiko search <words>` | searches the index |
+| `tiko fetch`, `tiko tree`, `tiko vendor` | fill the package store from `tiko.lock`; show the locked packages; copy them into `vendor/` |
+| `tiko new --lib <name>`, `tiko publish` | start a package to publish; check and publish a tagged version |
+| `tiko fmt [files]` | formats sources in place |
+
+`tiko.lock` pins every package's version and content hash, so commit it. A build server runs
+`tiko build --offline --locked` after `tiko fetch`. See [Packages from the index](Category-Tiko-Packages).
 
 Diagnostics look like `file.tiko(5,35): error TKO0698: message`, then a caret excerpt.
 Fix the first error first.
@@ -414,6 +431,20 @@ A plain `function( … ) as T` type stays a C procedure pointer: a delegate does
 one. The `...` parameter is the last one, takes no default, and also accepts an array itself
 (`Sum( xs( ) )`, no copy).
 
+**Events.** `std/events` keeps a list of handlers: `Event`, `Event( of A )` and `Event( of A, B )`
+take handlers of no, one and two `byref` arguments.
+
+```freebasic
+#import "std/events"
+
+dim as events.Event( of ustring ) saved          '' Event, Event( of A ), Event( of A, B )
+dim as int32 token = saved.Add( sub( byref p as ustring ) : print "saved "; p : end sub )
+saved.Raise( "report.pdf" )
+saved.Remove( token )
+saved.Raise( "ignored.pdf" )
+'' → saved report.pdf
+```
+
 ## Arrays
 
 ```freebasic
@@ -640,6 +671,46 @@ print
 '' →  3 2 1
 ```
 
+**Generators** write an iterator as straight-line code: `yield` hands one element to the
+loop, and the body carries on from there when the loop asks for the next. A call returns a
+`containers.Generator( of T )`. `containers.MapIter`, `FilterIter`, `TakeIter`, `SkipIter`,
+`TakeWhileIter`, `SkipWhileIter`, `ToArray`, `ReduceIter` and `CountIter` work lazily over
+anything `for each` can walk.
+
+```freebasic
+#import "std/containers"
+
+generator function Evens( byval limit as int32 ) as int32
+    for i as int32 = 0 to limit step 2
+        yield i                                  '' hands one value to the loop, then waits
+    next
+end function
+
+generator function Words( ) as ustring
+    defer print "(cleanup)"                      '' also runs when the loop leaves early
+    yield "alpha" : yield "beta" : yield "gamma"
+end function
+
+for each n as int32 in Evens( 8 )
+    print n;
+next
+print
+for each w as ustring in Words( )
+    print w
+    if w = "beta" then exit for
+next
+var big = containers.FilterIter( Evens( 20 ), function( byref x as int32 ) as boolean : return x > 10 : end function )
+for each sq as int32 in containers.MapIter( big, function( byref x as int32 ) as int32 : return x \ 2 : end function )
+    print sq;
+next
+print
+'' →  0 2 4 6 8
+'' → alpha
+'' → beta
+'' → (cleanup)
+'' →  6 7 8 9 10
+```
+
 **Inheritance and interfaces.**
 
 ```freebasic
@@ -723,6 +794,67 @@ s.Push( "a" ) : s.Push( "b" )
 print s.Pop( ); s.Count; " "; Larger( 3, 9 ); " "; Larger( of float64 )( 2, 2.5 )
 '' → b 1  9  2.5
 ```
+
+A type name exists once per number of type arguments: `Box`, `Box( of T )` and
+`Box( of K, V )` may all be declared, and each use takes the one whose count it writes.
+
+## Compile-time execution and `when`
+
+A `const`, a `shared` or `static` initialiser, an array bound or an `#assert` may call your own
+procedures: the compiler runs them while it compiles, and a UDT or fixed array goes into the
+executable already filled. `when` picks a branch while compiling, once per instantiation of a
+generic, and only that branch is checked.
+
+```freebasic
+function Factorial( byval n as int32 ) as int64
+    dim as int64 r = 1
+    for i as int32 = 2 to n
+        r *= i
+    next
+    return r
+end function
+
+type Squares
+    v( 0 to 9 ) as int32
+end type
+
+function MakeSquares( ) as Squares
+    dim as Squares s
+    for i as int32 = 0 to 9
+        s.v( i ) = i * i
+    next
+    return s
+end function
+
+const Fact20 = Factorial( 20 )                   '' computed while compiling
+#assert Fact20 > 0                               '' the build stops if this is false
+dim shared as Squares sq = MakeSquares( )        '' in the executable already filled
+
+function Describe( of T )( byref v as T ) as ustring
+    when typeof( T ) = typeof( ustring )         '' chosen per instantiation, while compiling
+        return "text " & v
+    elsewhen T is Integral
+        return "integer of " & sizeof( T ) & " bytes"
+    else
+        static_fail "Describe: no case for this type"
+    end when
+end function
+
+dim as ustring word = "x"                        '' a bare "x" would make T string, not ustring
+dim as int16 small = 3
+print Fact20; sq.v( 9 ); " "; Describe( word ); " / "; Describe( small )
+'' →  2432902008176640000 81 text x / integer of 2 bytes
+```
+
+- A call that can't be computed is `TKO1386`, naming why: I/O, `str` of a float, `sin` and the
+  other transcendentals, reading a variable that isn't constant, an address, a loop past
+  10,000,000 steps.
+- A procedure of another module needs `#ctfe` to be called this way.
+- A `when` condition is a `typeof` comparison, `T is X` (a constraint such as `Integral`, an
+  interface or a base type), `sizeof`, or a constant. `static_fail "text"` stops the build
+  (`TKO1383`) only in the branch that is chosen.
+- See [Compile-Time Execution](Category-Compile-Time-Execution) and
+  [Generics](Category-Generics).
 
 ## Errors: Result and Optional
 
@@ -808,7 +940,8 @@ print half; " "; nonzero
 ```
 
 A number into an enum needs `cast( Level, n )` (`TKO1342`). Files without `#strict` compile
-as before, and the two mix in one program. See [Strict Files](Category-Strict).
+as before, and the two mix in one program. `strict = true` under `[lang]` in `tiko.toml` (or
+`-fstrict`) makes every file of the package strict, and `#strict off` keeps one out. See [Strict Files](Category-Strict).
 
 ## Memory and resources
 
@@ -907,13 +1040,19 @@ Import with `#import "std/<name>"` and call as `<name>.Function( )`.
 | Module | Main entry points |
 | --- | --- |
 | `std/strings` | `Format`, `Split`, `Join`, `Replace`, `StartsWith`, `Contains`, `PadLeft`, `Repeat`, … (see [Strings](#strings)) |
-| `std/containers` | `Array`, `Map`, `Set`, `OrderedMap`, `OrderedSet`, `LinkedList`, `Deque`, `PriorityQueue`, `BitSet`; `Sort`, `SortBy`, `StableSortBy`, `IsSorted`, `IndexOf`, `Contains`, `BinarySearch`, `LowerBound`, `UpperBound`; `Hashable`, `HashOf` |
+| `std/containers` | `Array`, `Map`, `Set`, `OrderedMap`, `OrderedSet`, `LinkedList`, `Deque`, `PriorityQueue`, `BitSet`, `Generator`; `MapIter`, `FilterIter`, `TakeIter`, `SkipIter`, `ToArray`, `ReduceIter`, `CountIter`; `Sort`, `StableSort`, `IsSorted` (with or without a comparer), `IndexOf`, `Contains`, `BinarySearch`, `LowerBound`, `UpperBound`; `Hashable`, `HashOf` |
 | `std/outcome` | `Result( of T, E )`, `Optional( of T )`, `Ok`, `Fail`, `Some`, `None` |
 | `std/memory` | `SharedPtr`, `WeakPtr`, `MakeShared` |
 | `std/fs` | `ReadAllText`, `WriteAllText`, `AppendAllText`, `ReadAllLines`, `ReadAllBytes`, `ReadLines`, `WriteAtomic`, `File`, `TextWriter`, `PathJoin`, `PathFileName`, `PathStem`, `PathExtension`, `PathParent`, `Exists`, `CreateDirAll`, `CreateTempDir`, `RemoveDirAll`, `WalkDir` |
 | `std/os` | `Args`, `GetEnv` (Optional), `SetEnv`, `UnsetEnv`, `ExpandEnv`, `OS_NAME`, `ARCH_NAME` |
 | `std/process` | running and talking to child processes |
 | `std/tasks` | `Channel`, `SendChan`, `RecvChan`, `WaitGroup`, cancellation (needs `-mt`) |
+| `std/async` | `Run`, `Start`, `Delay`, `Yield`, `WhenAll`, `WhenAny`, `WithTimeout`, `TaskGroup`, `Task( of T )`, `Offload` (see [Async and await](#async-and-await)) |
+| `std/aio` | TCP, UDP and TLS sockets and file reads and writes for async code |
+| `std/events` | `Event`, `Event( of A )`, `Event( of A, B )` |
+| `std/json` | `Parse`, `ParseFile`, `JsonValue`, JSON Pointer, `EncodeText` / `DecodeText` of `derive fields` types |
+| `std/cli` | `Parser`: flags, typed options, positionals, subcommands, generated `--help` |
+| `std/archive` | reading `.tar.gz` and gzip files |
 | `std/chrono` | `LocalDate`, `DateTime`, `Stopwatch`, durations, ISO 8601, formats |
 | `std/tz`, `std/tzdata` | named time zones, and the zone database built into the program |
 | `std/numeric` | math, statistics, vectors and matrices, seeded random |
@@ -921,7 +1060,7 @@ Import with `#import "std/<name>"` and call as `<name>.Function( )`.
 | `std/config` | `LoadToml`, INI files |
 | `std/codec`, `std/hash`, `std/uuids` | base64, hex and URL encoding; checksums and hashes; UUIDs |
 | `std/logs` | `Logger`, sinks, levels, structured fields |
-| `std/net`, `std/http`, `std/tls` | TCP and UDP, Unix domain sockets (`UnixListener`, `UnixStream`), `http.Fetch`, TLS |
+| `std/net`, `std/http`, `std/tls` | TCP and UDP, Unix domain sockets (`UnixListener`, `UnixStream`), `http.Fetch`, TLS; async `http.AsyncClient`, `FetchAsync`, `PostAsync` and a small `http.Server` |
 | `std/hardware` | `GetSystem`, `GetFirmware`, `GetCpu`, `GetDisks`, `GetSmbios` |
 | `std/tui` | terminal UI toolkit |
 | `vendor/compression/codecs` | `CompressBytes`, `DecompressBytes` (zlib, gzip, deflate, zstd, xz, brotli, lz4, bzip2), `ZipReader`, `ZipWriter` |
@@ -1018,6 +1157,62 @@ end select
 - `spawn` takes a `sub` call. A goroutine reports its results through a channel.
 - Low-level primitives (`threadcreate`, `mutexcreate`, `condcreate`) and atomics exist too.
 
+## Async and await
+
+An `async function` (or `async sub`) can stop at an `await` and carry on later, on the same
+thread, while other tasks run. It is for waiting: timers, sockets, files, UI events. For
+parallel CPU work use goroutines (above).
+
+```freebasic
+#import "std/async"
+
+async function Fetch( byval id as int32, byval ms as int32 ) as ustring
+    await async.Delay( ms )                      '' suspends: other tasks run meanwhile
+    return "item " & id
+end function
+
+async generator function Ticks( byval n as int32 ) as int32
+    for i as int32 = 1 to n
+        await async.Delay( 5 )
+        yield i
+    next
+end function
+
+async function Main( ) as int32
+    var ( a, b ) = await async.WhenAll( Fetch( 1, 30 ), Fetch( 2, 10 ) )   '' both run at once
+    print a; " / "; b
+    var ( i, v ) = await async.WhenAny( Fetch( 3, 40 ), Fetch( 4, 5 ) )    '' index from 0
+    print i; " "; v
+    var late = await async.WithTimeout( 20, Fetch( 5, 500 ) )              '' an Optional
+    print late.HasValue( )
+    for each await t in Ticks( 3 )               '' an async stream
+        print t;
+    next
+    print
+    return 7
+end function
+
+print async.Run( Main( ) )                       '' runs the loop until Main is done
+'' → item 1 / item 2
+'' →  1 item 4
+'' → false
+'' →  1 2 3
+'' →  7
+```
+
+- A call runs nothing: it returns a cold `async.Task( of T )` (`async.Task` for an `async sub`).
+  `await` runs it; `async.Start( t )` schedules it to run on its own.
+- `async.Run( t )` (`async.RunSub` for a sub) runs the event loop until `t` is done. No `-mt`
+  needed for the loop itself.
+- **Cancelling destroys a task where it is suspended**: `t.Cancel( )`, `WithTimeout` and a
+  `TaskGroup` going out of scope run its destructors and `defer`s. There are no exceptions.
+- `await` can't go in a `defer` (`TKO1395`). `on error` is refused in an async body: use `Result`
+  and `?` (`dim as int32 v = await Parse( s )?`).
+- An async lambda copies its captures; a `byref` capture is refused (`TKO1400`).
+- Channels have `ReceiveAsync` / `SendAsync`, and `for each await` walks a channel too.
+- `http.Server` answers HTTP/1.1 from an async handler, and `http.AsyncClient` fetches. See
+  [Async and Await](Category-Async-Await) and [HTTP](Category-Http).
+
 ## Files, environment, processes
 
 ```freebasic
@@ -1054,6 +1249,48 @@ print cbool( os.Args( ).Count( ) >= 1 ); " "; cbool( len( command( 0 ) ) > 0 )  
 - `exec( program, args )` returns the child's exit code, and `shell( cmdline )` runs through
   the system shell.
 - `open pipe cmd for input as #f` reads a command's output.
+
+## JSON and command lines
+
+```freebasic
+#import "std/json"
+#import "std/cli"
+#import "std/containers"
+
+type Server
+    derive fields
+    as ustring Host = "localhost"
+    as int32 Port = 8080
+end type
+
+dim r as json.JsonResult = json.Parse( "{""name"": ""tiko"", ""tags"": [""fast"", ""small""]}" )
+if r.IsOk( ) then
+    dim as json.JsonValue doc = r.Value( )
+    print doc.Member( "name" ).StringOr( "?" ); doc.Member( "tags" ).Count( ); " "; doc.AtPointer( "/tags/1" ).ValueOr( json.JsonValue( ) ).StringOr( "" )
+end if
+
+dim as Server s                                  '' derive fields: to JSON and back, no mapping code
+print json.EncodeText( s ).ValueOr( "" )
+if json.DecodeText( "{""Port"": 443}", s ).IsOk( ) then print s.Host; ":"; s.Port
+
+dim p as cli.Parser = cli.Parser( "pack", "Pack files." )
+p.AddFlag( "verbose", "v", "Print each file" ).AsCount( )
+p.AddOption( "level", "l", "N", "Compression level" ).AsInt( 6 ).Range( 0, 9 )
+p.AddPositional( "files", "Files to pack" ).Many( )
+dim as containers.Array( of ustring ) argv = { "-vv", "-l3", "a.txt", "b.txt" }
+var a = p.ParseArgs( argv )                      '' p.ParseOrExit( ) reads the real command line
+if a.IsOk( ) then print a.Value( ).GetInt( "level" ); a.Value( ).GetCount( "verbose" ); a.Value( ).GetList( "files" ).Count( )
+'' → tiko 2 small
+'' → {"Host":"localhost","Port":8080}
+'' → localhost: 443
+'' →  3 2 2
+```
+
+- `json.Parse` is strict: comments and trailing commas are errors unless a `ParseOptions` allows
+  them. Read with `Member( key )`, `[ i ]`, `StringOr`, `IntOr`, `AtPointer( "/a/0" )`; write with
+  `SetKey` and `ToJson( )`.
+- `p.ParseOrExit( )` handles `--help`, `--version` and mistakes (message, usage, exit code 2)
+  for the program's own arguments. See [JSON](Category-JSON) and [CLI](Category-CLI).
 
 ## Calling C
 
@@ -1178,6 +1415,9 @@ tiko accepts older BASIC code, but new code should use the modern forms:
 | `select case` that must cover an enum | `match` (checked for every value) |
 | an enum tag beside a field for each case | a sum type (`enum` with fields) |
 | `n%`, `s$` suffixes, undeclared variables | `dim as int32 n`, `dim as ustring s` |
+| a thread per job that mostly waits | `async` / `await` |
+| `vendor/cJSON` for JSON | `std/json` |
+| `events.Event0`, `Event1`, `Event2` | `events.Event`, `Event( of A )`, `Event( of A, B )` |
 | `#lang "qb"` / `"fblite"` | not supported; the `fb` dialect is the only one |
 
 See [Compatibility](Compatibility) for the full list.
@@ -1191,5 +1431,6 @@ See [Compatibility](Compatibility) for the full list.
   module.
 - [Packages and Modules Tutorial](Packages-and-Modules-Tutorial),
   [Interfaces Tutorial](Interfaces-Tutorial),
-  [Goroutines Tutorial](Modern-Goroutines-Tutorial).
+  [Goroutines Tutorial](Modern-Goroutines-Tutorial),
+  [Async and Await Tutorial](Modern-Async-Await-Tutorial).
 - [Compiler Error Messages](Compiler-Error-Messages): the `TKOnnnn` diagnostics.
