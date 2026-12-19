@@ -4,7 +4,7 @@
 
 > 📘 **Start with:** [Vendor Packages](Vendor-Packages), what a vendor package is and how `link static` and `link dynamic` work.
 >
-> 📖 **In the book:** [Chapter 29, Regular expressions](https://tiko-lang.net/book/ch29-logging-tui-sqlite.html#regular-expressions). Measured with PCRE2 10.49 and tiko, on Windows, Linux and macOS.
+> 📖 **In the book:** [Chapter 30, Regular expressions](https://tiko-lang.net/book/ch30-logging-tui-sqlite.html#regular-expressions). Measured with PCRE2 10.49 and tiko, on Windows, Linux and macOS.
 
 [PCRE2](https://www.pcre.org) is the Perl-compatible regular-expression library: the engine behind PHP's `preg_` functions, with named groups, lookaround, back references, Unicode properties, search and replace, and a just-in-time compiler.
 

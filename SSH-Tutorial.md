@@ -4,7 +4,7 @@
 
 > 📘 **Start with:** [Vendor Packages](Vendor-Packages), what a vendor package is and how `link static` and `link dynamic` work.
 >
-> 📖 **In the book:** [Chapter 26, Files over the network](https://tiko-lang.net/book/ch26-files-processes.html#files-over-the-network-ftp-and-sftp). Measured with libssh2 1.11.1 and tiko, against an OpenSSH 8.9 server, on Windows, Linux (x86-64 and arm64) and macOS.
+> 📖 **In the book:** [Chapter 27, Files over the network](https://tiko-lang.net/book/ch27-files-processes.html#files-over-the-network-ftp-and-sftp). Measured with libssh2 1.11.1 and tiko, against an OpenSSH 8.9 server, on Windows, Linux (x86-64 and arm64) and macOS.
 
 **SSH** is how a program logs in to another computer securely: to move files with **SFTP** or **SCP**, or to run a command there. A program speaks it through **libssh2**, a C library for the client side of SSH.
 

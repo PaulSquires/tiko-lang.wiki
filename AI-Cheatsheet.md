@@ -107,7 +107,7 @@ options  = ["-mt"]
 | `tiko test [dirs]` | builds the project's tests into one program and runs it |
 | `tiko doc [dirs]` | writes the modules' API pages into `out/doc/` |
 | `tiko metadata` | prints the project as JSON: targets, profiles, modules |
-| `tiko add owner/name[@version]` | adds a package from the index at [index.tiko-lang.net](https://index.tiko-lang.net/) (`--url`, `--git … --tag` for others); `tiko remove`, `tiko update` |
+| `tiko add owner/name[@version]` | adds a package from the index at [packages.tiko-lang.net](https://packages.tiko-lang.net/) (`--url`, `--git … --tag` for others); `tiko remove`, `tiko update` |
 | `tiko search <words>` | searches the index |
 | `tiko fetch`, `tiko tree`, `tiko vendor` | fill the package store from `tiko.lock`; show the locked packages; copy them into `vendor/` |
 | `tiko new --lib <name>`, `tiko publish` | start a package to publish; check and publish a tagged version |

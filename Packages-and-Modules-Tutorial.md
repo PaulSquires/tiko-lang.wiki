@@ -740,7 +740,7 @@ but the time to compile again.
 ## 12. Packages from the index
 
 `wordkit` lived beside `app` on your disk. A package someone else wrote and published comes from the
-**index**, the public list at [index.tiko-lang.net](https://index.tiko-lang.net/). Search it:
+**index**, the public list at [packages.tiko-lang.net](https://packages.tiko-lang.net/). Search it:
 
 ```
 tiko search toml

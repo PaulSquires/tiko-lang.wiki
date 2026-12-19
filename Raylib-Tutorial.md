@@ -4,7 +4,7 @@
 
 > 📘 **Start with:** [Using C Libraries](Using-C-Libraries-Tutorial), the ideas these steps rely on.
 >
-> 📖 **In the book:** [Chapter 31, raylib](https://tiko-lang.net/book/ch31-c-libraries.html#raylib). `vendor/raylib6` (raylib 6.2) measured on Windows and Linux; your own build (step 7) measured with raylib 6.0.
+> 📖 **In the book:** [Chapter 32, raylib](https://tiko-lang.net/book/ch32-c-libraries.html#raylib). `vendor/raylib6` (raylib 6.2) measured on Windows and Linux; your own build (step 7) measured with raylib 6.0.
 
 [raylib](https://www.raylib.com) is a library for making games. It has one header and 600 functions with plain names, and nothing to set up before your first window. It covers 2D and 3D drawing, textures, fonts, keyboard, mouse, gamepads and sound.
 

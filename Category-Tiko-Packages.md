@@ -3,7 +3,7 @@
 # Packages from the index
 
 A package someone else published comes from the **index**, the public list at
-[index.tiko-lang.net](https://index.tiko-lang.net/). `tiko add` writes it into `tiko.toml`, the first build
+[packages.tiko-lang.net](https://packages.tiko-lang.net/). `tiko add` writes it into `tiko.toml`, the first build
 fetches it into the **package store**, and `tiko.lock` pins the exact version and content hash of
 everything the program uses. Every later build, on any machine, gets the same bytes.
 
@@ -42,7 +42,7 @@ demo on port 8080
 
 The [Packages and Modules Tutorial](Packages-and-Modules-Tutorial#12-packages-from-the-index) walks
 through this step by step; the book's
-[Modules and Packages](https://tiko-lang.net/book/ch15-modules-packages.html#packages-from-the-index)
+[The Package Manager](https://tiko-lang.net/book/ch16-package-manager.html)
 chapter explains it. This page is the reference.
 
 ## The commands
@@ -147,7 +147,7 @@ id = "paulsquires/toml"
 [[package]]
 id = "paulsquires/toml"
 kind = "index"
-index = "https://index.tiko-lang.net/"
+index = "https://packages.tiko-lang.net/"
 version = "1.0.0"
 source = "https://github.com/PaulSquires/tiko-toml/archive/refs/tags/v1.0.0.tar.gz"
 tree = "sha256-tree1:04b900d8…"
@@ -349,7 +349,7 @@ checkout of the index instead of opening a pull request.
 
 | Variable | Does |
 |---|---|
-| `TIKO_INDEX` | the index, as `--index` gives it; `https://index.tiko-lang.net/` by default |
+| `TIKO_INDEX` | the index, as `--index` gives it; `https://packages.tiko-lang.net/` by default |
 | `TIKO_PKGSTORE` | the package store's directory |
 | `TIKO_FETCH=curl` | download through `curl`, for a proxy |
 

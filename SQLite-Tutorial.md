@@ -4,7 +4,7 @@
 
 > 📘 **Start with:** [Using C Libraries](Using-C-Libraries-Tutorial), the ideas these steps rely on.
 >
-> 📖 **In the book:** [Chapter 31, SQLite](https://tiko-lang.net/book/ch31-c-libraries.html#sqlite). Measured with SQLite 3.54.0 and tiko, on Windows and Linux.
+> 📖 **In the book:** [Chapter 32, SQLite](https://tiko-lang.net/book/ch32-c-libraries.html#sqlite). Measured with SQLite 3.54.0 and tiko, on Windows and Linux.
 
 [SQLite](https://sqlite.org) is a complete SQL database in a library. There is no server, and a database is one ordinary file.
 
